@@ -3,70 +3,100 @@
   <diagram id="page-1" name="Page-1">
     <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
+        <object label="" id="0" autonumber="true">
+          <mxCell/>
+        </object>
         <mxCell id="1" parent="0"/>
-        <mxCell id="n-frame-7" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=none;width=50;height=20;" vertex="1" parent="1">
-          <mxGeometry x="84" y="242" width="226" height="182" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-frame-7-condition" value="[cached]" style="text;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="139" y="242" width="166" height="20" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-frame-7-section-9" value="[fresh]" style="line;strokeWidth=1;dashed=1;dashPattern=8 4;fillColor=none;labelPosition=center;verticalLabelPosition=bottom;align=left;verticalAlign=top;spacingLeft=6;html=1;" vertex="1" parent="1">
-          <mxGeometry x="84" y="337" width="226" height="2" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-User" value="User" style="shape=umlLifeline;perimeter=lifelinePerimeter;participant=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
-          <mxGeometry x="20" y="20" width="150" height="473" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-API" value="API" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
-          <mxGeometry x="220" y="20" width="150" height="473" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-DB" value="DB" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
-          <mxGeometry x="420" y="20" width="150" height="473" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-note-13" value="read replica" style="shape=note;size=14;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="270" y="434" width="250" height="39" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-activation-0" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;" vertex="1" parent="n-API">
-          <mxGeometry x="70" y="120" width="10" height="274" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-activation-1" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;" vertex="1" parent="n-DB">
-          <mxGeometry x="70" y="168" width="10" height="44" as="geometry"/>
-        </mxCell>
-        <mxCell id="e-msg-1" value="1. GET /orders" style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-User" target="n-API">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="190" y="140"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e-msg-3" value="2. SELECT" style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-API" target="n-DB">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="392" y="186"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e-msg-5" value="3. rows" style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-DB" target="n-API">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="398" y="232"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e-msg-8" value="4. 304" style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-API" target="n-User">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="196" y="323"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e-msg-10" value="5. 200 JSON" style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-API" target="n-User">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="196" y="414"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
+        <object label="alt" id="n-frame-7" kind="seq.fragment" conditions="[&quot;cached&quot;,&quot;fresh&quot;]" operator="alt" order="7">
+          <mxCell style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=none;width=50;height=20;" vertex="1" parent="1">
+            <mxGeometry x="84" y="242" width="226" height="182" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="[cached]" id="n-frame-7-condition" kind="seq.operand" condition="cached" fragment="7" operand="0">
+          <mxCell style="text;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="139" y="242" width="166" height="20" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="[fresh]" id="n-frame-7-section-9" kind="seq.operand" condition="fresh" fragment="7" operand="1">
+          <mxCell style="line;strokeWidth=1;dashed=1;dashPattern=8 4;fillColor=none;labelPosition=center;verticalLabelPosition=bottom;align=left;verticalAlign=top;spacingLeft=6;html=1;" vertex="1" parent="1">
+            <mxGeometry x="84" y="337" width="226" height="2" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="User" id="n-User" kind="seq.participant" name="User" order="0" type="actor">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;participant=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+            <mxGeometry x="20" y="20" width="150" height="473" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="API" id="n-API" kind="seq.participant" name="API" order="1" type="participant">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+            <mxGeometry x="220" y="20" width="150" height="473" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="DB" id="n-DB" kind="seq.participant" name="DB" order="2" type="participant">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+            <mxGeometry x="420" y="20" width="150" height="473" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="read replica" id="n-note-13" kind="note" order="13" participants="[&quot;API&quot;,&quot;DB&quot;]" placement="over">
+          <mxCell style="shape=note;size=14;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+            <mxGeometry x="270" y="434" width="250" height="39" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="" id="n-activation-0" kind="seq.activation" participant="API">
+          <mxCell style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;" vertex="1" parent="n-API">
+            <mxGeometry x="70" y="120" width="10" height="274" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="" id="n-activation-1" kind="seq.activation" participant="DB">
+          <mxCell style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;" vertex="1" parent="n-DB">
+            <mxGeometry x="70" y="168" width="10" height="44" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="1. GET /orders" id="e-msg-1" kind="seq.message" activate="true" number="1" order="1" text="GET /orders" type="solid">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-User" target="n-API">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="190" y="140"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="2. SELECT" id="e-msg-3" kind="seq.message" activate="true" number="2" order="3" text="SELECT" type="solid">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-API" target="n-DB">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="392" y="186"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="3. rows" id="e-msg-5" kind="seq.message" number="3" order="5" text="rows" type="dotted">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-DB" target="n-API">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="398" y="232"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="4. 304" id="e-msg-8" kind="seq.message" fragment="7" number="4" operand="0" order="8" text="304" type="dotted">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-API" target="n-User">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="196" y="323"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="5. 200 JSON" id="e-msg-10" kind="seq.message" fragment="7" number="5" operand="1" order="10" text="200 JSON" type="dotted">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-API" target="n-User">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="196" y="414"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
       </root>
     </mxGraphModel>
   </diagram>

@@ -8,11 +8,15 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/028.mmd
   <diagram id="page-1" name="Page-1">
     <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
+        <object label="" id="0" direction="RL">
+          <mxCell/>
+        </object>
         <mxCell id="1" parent="0"/>
-        <mxCell id="n-Bike" value="Bike" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="22.66" y="205" width="117.8" height="135" as="geometry"/>
-        </mxCell>
+        <object label="Bike" id="n-Bike" kind="uml.class" attributes="[{&quot;id&quot;:&quot;id : int&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;-id : int&quot;,&quot;visibility&quot;:&quot;-&quot;},{&quot;id&quot;:&quot;name : string&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;-name : string&quot;,&quot;visibility&quot;:&quot;-&quot;}]" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="22.66" y="205" width="117.8" height="135" as="geometry"/>
+          </mxCell>
+        </object>
         <mxCell id="n-Bike-s0r0" value="-id : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Bike">
           <mxGeometry x="0" y="26" width="117.8" height="46.5" as="geometry"/>
         </mxCell>
@@ -22,9 +26,11 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/028.mmd
         <mxCell id="n-Bike-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Bike">
           <mxGeometry x="0" y="119" width="117.8" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="n-IdCard" value="IdCard" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="20" y="20" width="123.12" height="135" as="geometry"/>
-        </mxCell>
+        <object label="IdCard" id="n-IdCard" kind="uml.class" attributes="[{&quot;id&quot;:&quot;id : int&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;-id : int&quot;,&quot;visibility&quot;:&quot;-&quot;},{&quot;id&quot;:&quot;name : string&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;-name : string&quot;,&quot;visibility&quot;:&quot;-&quot;}]" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="20" y="20" width="123.12" height="135" as="geometry"/>
+          </mxCell>
+        </object>
         <mxCell id="n-IdCard-s0r0" value="-id : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-IdCard">
           <mxGeometry x="0" y="26" width="123.12" height="46.5" as="geometry"/>
         </mxCell>
@@ -34,22 +40,26 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/028.mmd
         <mxCell id="n-IdCard-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-IdCard">
           <mxGeometry x="0" y="119" width="123.12" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Student" value="Student" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="233.16" y="123" width="137.12" height="114" as="geometry"/>
-        </mxCell>
+        <object label="Student" id="n-Student" kind="uml.class" attributes="[{&quot;id&quot;:&quot;idCard : IdCard&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;-idCard : IdCard&quot;,&quot;visibility&quot;:&quot;-&quot;}]" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="233.16" y="123" width="137.12" height="114" as="geometry"/>
+          </mxCell>
+        </object>
         <mxCell id="n-Student-s0r0" value="-idCard : IdCard" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Student">
           <mxGeometry x="0" y="26" width="137.12" height="72" as="geometry"/>
         </mxCell>
         <mxCell id="n-Student-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Student">
           <mxGeometry x="0" y="98" width="137.12" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="e-0" value="carries" style="edgeStyle=none;rounded=0;html=1;endArrow=diamondThin;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Student" target="n-IdCard">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="188.14" y="87.5"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
+        <object label="carries" id="e-0" kind="uml.relation" end.source="none" end.target="aggregation" line="solid" multiplicity.source="1" multiplicity.target="1" relation="aggregation">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=diamondThin;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Student" target="n-IdCard">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="188.14" y="87.5"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
         <mxCell id="l-src-0" value="1" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;" vertex="1" connectable="0" parent="e-0">
           <mxGeometry x="-1" relative="1" as="geometry">
             <mxPoint as="offset"/>
@@ -60,13 +70,15 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/028.mmd
             <mxPoint as="offset"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e-1" value="rides" style="edgeStyle=none;rounded=0;html=1;endArrow=diamondThin;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Student" target="n-Bike">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="188.14" y="272.5"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
+        <object label="rides" id="e-1" kind="uml.relation" end.source="none" end.target="aggregation" line="solid" multiplicity.source="1" multiplicity.target="1" relation="aggregation">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=diamondThin;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Student" target="n-Bike">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="188.14" y="272.5"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
         <mxCell id="l-src-1" value="1" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;" vertex="1" connectable="0" parent="e-1">
           <mxGeometry x="-1" relative="1" as="geometry">
             <mxPoint as="offset"/>

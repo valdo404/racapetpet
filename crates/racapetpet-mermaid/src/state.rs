@@ -2,9 +2,13 @@
 
 use std::collections::{HashMap, HashSet};
 
-use racapetpet_ir::{Arrow, Diagram, DiagramKind, Edge, LineStyle, Node, NodeId, Shape, Style};
+use racapetpet_ir::{
+    Arrow, CustomShape, Diagram, DiagramKind, Edge, LineStyle, Node, NodeId, Semantics, Shape,
+    Style, kinds,
+};
 use serde::Deserialize;
 
+use crate::props::{self, Rest};
 use crate::snapshot::{GraphLayout, LayoutNode, Snapshot, inner_points};
 use crate::{Conversion, Error, css, label};
 
@@ -14,6 +18,8 @@ struct Semantic {
     nodes: Vec<SemNode>,
     #[serde(default)]
     edges: Vec<SemEdge>,
+    #[serde(flatten)]
+    rest: Rest,
 }
 
 #[derive(Debug, Deserialize)]
@@ -31,6 +37,8 @@ struct SemNode {
     css_styles: Vec<String>,
     #[serde(default)]
     css_compiled_styles: Vec<String>,
+    #[serde(flatten)]
+    rest: Rest,
 }
 
 #[derive(Debug, Deserialize)]
@@ -40,6 +48,23 @@ struct SemEdge {
     end: String,
     #[serde(default)]
     label: Option<String>,
+    #[serde(flatten)]
+    rest: Rest,
+}
+
+/// State shape → IR kind.
+fn kind_of(shape: &str) -> &'static str {
+    match shape {
+        "stateStart" => kinds::STATE_START,
+        "stateEnd" => kinds::STATE_END,
+        "choice" => kinds::STATE_CHOICE,
+        "fork" => kinds::STATE_FORK,
+        "join" => kinds::STATE_JOIN,
+        "note" => kinds::NOTE,
+        "roundedWithTitle" => kinds::STATE_COMPOSITE,
+        "divider" => kinds::STATE_REGION,
+        _ => kinds::STATE,
+    }
 }
 
 #[expect(
@@ -53,6 +78,9 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
         layout.nodes.iter().map(|n| (n.id.as_str(), n)).collect();
     let mut warnings = Vec::new();
     let mut diagram = Diagram::new(DiagramKind::State);
+    diagram.properties =
+        props::extend(Semantics::new(kinds::GROUP), &semantic.rest, &["type"]).properties;
+    let mut drawings = None;
 
     // A note and its state are wrapped in a `noteGroup` cluster: not drawn, its children are
     // lifted to its parent.
@@ -97,11 +125,21 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
             "divider" => (Shape::Container, String::new()),
             "rect" | "rectWithTitle" => (Shape::RoundedRectangle, text()),
             other => {
-                warnings.push(format!(
-                    "state `{}`: shape `{other}` drawn as a rectangle",
-                    sem.id
-                ));
-                (Shape::RoundedRectangle, text())
+                // Drawn from merman's SVG, as in flowcharts.
+                let drawings =
+                    drawings.get_or_insert_with(|| snapshot.drawings().unwrap_or_default());
+                let mut custom = CustomShape::named(other);
+                let bounds = layout_node.bounds();
+                custom.outline = drawings
+                    .get(&sem.id)
+                    .map(|d| d.centered(bounds.width, bounds.height));
+                if custom.outline.is_none() {
+                    warnings.push(format!(
+                        "state `{}`: shape `{other}` has no drawing, drawn as a rectangle",
+                        sem.id
+                    ));
+                }
+                (Shape::Custom(custom), text())
             }
         };
         let mut node = Node::new(sem.id.as_str(), shape, text, layout_node.bounds());
@@ -115,6 +153,10 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
             style.dashed = true;
         }
         node.style = style;
+        let semantics = Semantics::new(kind_of(&sem.shape))
+            .with("shape", sem.shape.as_str())
+            .with_opt("description", sem.description.clone());
+        node.semantics = props::extend(semantics, &sem.rest, &["domId", "cssClasses"]);
         diagram.nodes.push(node);
     }
 
@@ -132,6 +174,18 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
         if let Some(route) = routes.get(sem.id.as_str()) {
             edge.waypoints = inner_points(&route.points);
         }
+        edge.semantics = props::extend(
+            Semantics::new(kinds::STATE_TRANSITION),
+            &sem.rest,
+            &[
+                "classes",
+                "arrowhead",
+                "arrowTypeEnd",
+                "style",
+                "labelStyle",
+                "thickness",
+            ],
+        );
         diagram.edges.push(edge);
     }
     // Note links exist only in the layout.
@@ -148,7 +202,8 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
             let edge = Edge::new(route.id.as_str(), from.as_str(), to.as_str())
                 .with_arrows(Arrow::None, Arrow::None)
                 .with_line(LineStyle::Dashed)
-                .with_waypoints(inner_points(&route.points));
+                .with_waypoints(inner_points(&route.points))
+                .with_semantics(Semantics::new(kinds::NOTE_LINK));
             diagram.edges.push(edge);
         }
     }

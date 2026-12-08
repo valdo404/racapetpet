@@ -8,11 +8,15 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/004.mmd
   <diagram id="page-1" name="Bank example">
     <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
+        <object label="" id="0" direction="TB">
+          <mxCell/>
+        </object>
         <mxCell id="1" parent="0"/>
-        <mxCell id="n-BankAccount" value="BankAccount" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="20" y="20" width="182.69" height="177" as="geometry"/>
-        </mxCell>
+        <object label="BankAccount" id="n-BankAccount" kind="uml.class" attributes="[{&quot;id&quot;:&quot;String owner&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;+String owner&quot;,&quot;visibility&quot;:&quot;+&quot;},{&quot;id&quot;:&quot;Bigdecimal balance&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;+Bigdecimal balance&quot;,&quot;visibility&quot;:&quot;+&quot;}]" methods="[{&quot;id&quot;:&quot;deposit&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;parameters&quot;:&quot;amount&quot;,&quot;text&quot;:&quot;+deposit(amount)&quot;,&quot;visibility&quot;:&quot;+&quot;},{&quot;id&quot;:&quot;withdrawal&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;parameters&quot;:&quot;amount&quot;,&quot;text&quot;:&quot;+withdrawal(amount)&quot;,&quot;visibility&quot;:&quot;+&quot;}]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="20" y="20" width="182.69" height="177" as="geometry"/>
+          </mxCell>
+        </object>
         <mxCell id="n-BankAccount-s0r0" value="+String owner" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-BankAccount">
           <mxGeometry x="0" y="26" width="182.69" height="35.75" as="geometry"/>
         </mxCell>

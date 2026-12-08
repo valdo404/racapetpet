@@ -4,11 +4,12 @@
 use std::fmt::Write;
 
 use racapetpet_ir::{
-    Arrow, C4Kind, DiagramKind, Edge, LifelineKind, LineStyle, Node, Shape, Style,
+    Arrow, C4Kind, CustomShape, DiagramKind, Edge, LifelineKind, LineStyle, Node, Shape, Style,
 };
 
 use crate::content::header_height;
 use crate::num::fmt_num;
+use crate::stencil::stencil_shape;
 
 /// Ordered `key=value;` list. Keys are appended in insertion order, which keeps output stable.
 #[derive(Debug, Default)]
@@ -29,7 +30,7 @@ impl StyleBuilder {
     }
 }
 
-fn base_shape(shape: Shape) -> &'static str {
+fn base_shape(shape: &Shape) -> &'static str {
     #[allow(clippy::match_same_arms)]
     match shape {
         Shape::Rectangle => "rounded=0;whiteSpace=wrap;html=1;",
@@ -94,7 +95,11 @@ fn base_shape(shape: Shape) -> &'static str {
             "rounded=1;whiteSpace=wrap;html=1;dashed=1;arcSize=2;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;spacing=10;dashPattern=8 4;container=1;collapsible=0;"
         }
         // Built in `node_style`.
-        Shape::Compartments | Shape::Lifeline { .. } | Shape::Frame | Shape::C4 { .. } => "",
+        Shape::Compartments
+        | Shape::Lifeline { .. }
+        | Shape::Frame
+        | Shape::C4 { .. }
+        | Shape::Custom(_) => "",
     }
 }
 
@@ -154,14 +159,44 @@ pub(crate) fn node_style(node: &Node) -> String {
             )
         }
         Shape::C4 { kind, external } => c4_style(kind, external).to_owned(),
-        shape => base_shape(shape).to_owned(),
+        Shape::Custom(ref custom) => custom_style(custom),
+        ref shape => base_shape(shape).to_owned(),
     };
     let mut builder = StyleBuilder::base(&base);
     apply_common(&mut builder, &node.style, true);
     if node.style.dashed {
         builder.set("dashed", 1);
     }
+    apply_extra(&mut builder, &node.style);
     builder.finish()
+}
+
+/// Back-end key of [`CustomShape::styles`] and [`Style::extra`].
+pub(crate) const BACKEND: &str = "drawio";
+
+/// A custom shape: its draw.io style, else a stencil of its outline, else a rectangle.
+fn custom_style(custom: &CustomShape) -> String {
+    if let Some(style) = custom.styles.get(BACKEND) {
+        let mut style = style.clone();
+        if !style.is_empty() && !style.ends_with(';') {
+            style.push(';');
+        }
+        return style;
+    }
+    match &custom.outline {
+        Some(outline) => format!(
+            "shape={};whiteSpace=wrap;html=1;",
+            stencil_shape(&custom.name, outline)
+        ),
+        None => base_shape(&Shape::Rectangle).to_owned(),
+    }
+}
+
+/// Raw draw.io entries; later keys win in draw.io, so they override derived ones.
+fn apply_extra(builder: &mut StyleBuilder, style: &Style) {
+    for (key, value) in style.extra.get(BACKEND).into_iter().flatten() {
+        builder.set(key, value);
+    }
 }
 
 /// draw.io's C4 library styles (`Sidebar-C4.js`); external elements are grey.
@@ -263,6 +298,7 @@ pub(crate) fn edge_style(edge: &Edge, kind: &DiagramKind) -> String {
         }
     }
     apply_common(&mut builder, &edge.style, false);
+    apply_extra(&mut builder, &edge.style);
     builder.finish()
 }
 
@@ -289,11 +325,36 @@ mod tests {
                 bold: true,
                 italic: true,
                 dashed: true,
+                extra: [(
+                    BACKEND.to_owned(),
+                    [("rounded".to_owned(), "1".to_owned())].into(),
+                )]
+                .into(),
             });
         assert_eq!(
             node_style(&node),
-            "rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=3;dashed=1;"
+            "rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=3;dashed=1;rounded=1;"
         );
+    }
+
+    #[test]
+    fn custom_shapes() {
+        let rect = Rect::new(0.0, 0.0, 1.0, 1.0);
+        let mut custom = CustomShape::named("bolt");
+        let plain = Node::new("a", Shape::Custom(custom.clone()), "A", rect);
+        assert_eq!(node_style(&plain), "rounded=0;whiteSpace=wrap;html=1;");
+        custom.outline = Some(racapetpet_ir::Outline {
+            width: 1.0,
+            height: 1.0,
+            paths: Vec::new(),
+        });
+        let drawn = Node::new("a", Shape::Custom(custom.clone()), "A", rect);
+        assert!(node_style(&drawn).starts_with("shape=stencil("));
+        custom
+            .styles
+            .insert(BACKEND.to_owned(), "shape=mxgraph.basic.flash".to_owned());
+        let native = Node::new("a", Shape::Custom(custom), "A", rect);
+        assert_eq!(node_style(&native), "shape=mxgraph.basic.flash;");
     }
 
     #[test]

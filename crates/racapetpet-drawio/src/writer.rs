@@ -3,7 +3,7 @@ use std::io::Write;
 
 use quick_xml::Writer;
 use quick_xml::events::{BytesDecl, BytesEnd, BytesStart, BytesText, Event};
-use racapetpet_ir::{Diagram, Edge, Node, NodeId, Point, Rect};
+use racapetpet_ir::{Diagram, Edge, Node, NodeId, Point, Rect, Semantics, Value, kinds};
 
 use crate::content::{children, html_label, node_value};
 use crate::num::fmt_num;
@@ -24,6 +24,9 @@ pub struct Options {
     pub margin: Option<f64>,
     /// Indent the XML (ignored inside compressed payloads).
     pub pretty: bool,
+    /// Keep element semantics as cell data (`<object kind="uml.class" …>`, shown by draw.io's
+    /// "Edit Data"), so the diagram can be read back or converted further.
+    pub semantics: bool,
 }
 
 impl Default for Options {
@@ -32,6 +35,7 @@ impl Default for Options {
             compress: false,
             margin: Some(20.0),
             pretty: true,
+            semantics: true,
         }
     }
 }
@@ -124,6 +128,7 @@ fn write_nodes<W: Write>(
     w: &mut Writer<W>,
     diagram: &Diagram,
     (dx, dy): (f64, f64),
+    semantics: bool,
 ) -> Result<(), Error> {
     let by_id: HashMap<&NodeId, &Node> = diagram.nodes.iter().map(|n| (&n.id, n)).collect();
     for node in ordered_nodes(diagram) {
@@ -135,8 +140,9 @@ fn write_nodes<W: Write>(
         let geometry =
             Geometry::Vertex(Rect::new(b.x - origin.0, b.y - origin.1, b.width, b.height));
         let id = node_cell_id(&node.id);
-        cell(
+        data_cell(
             w,
+            semantics.then_some(&node.semantics),
             &[
                 ("id", &id),
                 ("value", &node_value(node)),
@@ -198,20 +204,37 @@ fn write_model<W: Write>(
     model.push_attribute(("shadow", "0"));
     w.write_event(Event::Start(model))?;
     w.write_event(Event::Start(BytesStart::new("root")))?;
-    cell(w, &[("id", ROOT_CELL)], None)?;
+    if options.semantics && !diagram.properties.is_empty() {
+        // Diagram-wide data sits on the root cell, as draw.io's "Edit Data" of the page does.
+        let mut data = Semantics::new(kinds::GROUP);
+        data.properties.clone_from(&diagram.properties);
+        let mut object = BytesStart::new("object");
+        object.push_attribute(("label", ""));
+        object.push_attribute(("id", ROOT_CELL));
+        for (key, value) in data_attributes(&data, false) {
+            object.push_attribute((key.as_str(), value.as_str()));
+        }
+        w.write_event(Event::Start(object))?;
+        cell(w, &[], None)?;
+        w.write_event(Event::End(BytesEnd::new("object")))?;
+    } else {
+        cell(w, &[("id", ROOT_CELL)], None)?;
+    }
     cell(w, &[("id", LAYER_CELL), ("parent", ROOT_CELL)], None)?;
 
-    write_nodes(w, diagram, (dx, dy))?;
+    write_nodes(w, diagram, (dx, dy), options.semantics)?;
 
     for edge in &diagram.edges {
         let id = edge_cell_id(edge);
+        let data = options.semantics.then_some(&edge.semantics);
         let points: Vec<Point> = edge
             .waypoints
             .iter()
             .map(|p| Point::new(p.x + dx, p.y + dy))
             .collect();
-        cell(
+        data_cell(
             w,
+            data,
             &[
                 ("id", &id),
                 ("value", &html_label(edge.label.as_deref().unwrap_or(""))),
@@ -243,6 +266,82 @@ fn write_model<W: Write>(
 
     w.write_event(Event::End(BytesEnd::new("root")))?;
     w.write_event(Event::End(BytesEnd::new("mxGraphModel")))?;
+    Ok(())
+}
+
+/// Attribute names that would clash with draw.io's own on `<object>`. `link` and `tooltip`
+/// are not among them: draw.io gives them their meaning (click target, hover text).
+const RESERVED: [&str; 5] = ["id", "label", "placeholders", "kind", "stereotypes"];
+
+/// `<object>` attributes for semantics: `kind`, `stereotypes` (comma-separated) and one
+/// attribute per property; texts as they are, other values as JSON. Names that are not XML
+/// names or clash with draw.io's are prefixed with `prop.` and sanitized.
+fn data_attributes(data: &Semantics, with_kind: bool) -> Vec<(String, String)> {
+    let mut out = Vec::new();
+    if with_kind {
+        out.push(("kind".to_owned(), data.kind.to_string()));
+    }
+    if !data.stereotypes.is_empty() {
+        out.push(("stereotypes".to_owned(), data.stereotypes.join(",")));
+    }
+    for (key, value) in &data.properties {
+        out.push((attribute_name(key), Value::to_text(value)));
+    }
+    out
+}
+
+fn attribute_name(key: &str) -> String {
+    let clean: String = key
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() || matches!(c, '_' | '-' | '.') {
+                c
+            } else {
+                '_'
+            }
+        })
+        .collect();
+    let starts_ok = clean.starts_with(|c: char| c.is_ascii_alphabetic() || c == '_');
+    if starts_ok && !RESERVED.contains(&clean.as_str()) && !clean.starts_with("xml") {
+        clean
+    } else {
+        format!("prop.{clean}")
+    }
+}
+
+/// A cell carrying semantics: `<object id label …data><mxCell …/></object>`. Untyped
+/// elements without data stay plain cells.
+fn data_cell<W: Write>(
+    w: &mut Writer<W>,
+    data: Option<&Semantics>,
+    attributes: &[(&str, &str)],
+    geometry: Option<Geometry<'_>>,
+) -> Result<(), Error> {
+    let data = data.filter(|d| {
+        !(d.kind.is(kinds::NODE) || d.kind.is(kinds::EDGE))
+            || !d.stereotypes.is_empty()
+            || !d.properties.is_empty()
+    });
+    let Some(data) = data else {
+        return cell(w, attributes, geometry);
+    };
+    let mut object = BytesStart::new("object");
+    let find = |name: &str| attributes.iter().find(|(k, _)| *k == name).map(|(_, v)| *v);
+    object.push_attribute(("label", find("value").unwrap_or("")));
+    if let Some(id) = find("id") {
+        object.push_attribute(("id", id));
+    }
+    for (key, value) in data_attributes(data, true) {
+        object.push_attribute((key.as_str(), value.as_str()));
+    }
+    w.write_event(Event::Start(object))?;
+    let rest: Vec<(&str, &str)> = attributes
+        .iter()
+        .copied()
+        .filter(|(k, _)| *k != "id" && *k != "value")
+        .collect();
+    cell(w, &rest, geometry)?;
+    w.write_event(Event::End(BytesEnd::new("object")))?;
     Ok(())
 }
 

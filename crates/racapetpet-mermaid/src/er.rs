@@ -3,10 +3,12 @@
 use std::collections::{BTreeMap, HashMap};
 
 use racapetpet_ir::{
-    Arrow, Detail, Diagram, DiagramKind, Edge, LineStyle, Node, Shape, Style, TextLine,
+    Arrow, Detail, Diagram, DiagramKind, Edge, LineStyle, Node, Semantics, Shape, Style, TextLine,
+    Value, kinds,
 };
 use serde::Deserialize;
 
+use crate::props::{self, Rest};
 use crate::snapshot::{GraphLayout, LayoutNode, Snapshot, inner_points};
 use crate::{Conversion, Error, css, label};
 
@@ -18,6 +20,8 @@ struct Semantic {
     relationships: Vec<Relationship>,
     #[serde(default)]
     subgraphs: Vec<Subgraph>,
+    #[serde(flatten)]
+    rest: Rest,
 }
 
 #[derive(Debug, Deserialize)]
@@ -42,6 +46,8 @@ struct Entity {
     attributes: Vec<Attribute>,
     #[serde(default)]
     css_styles: Vec<String>,
+    #[serde(flatten)]
+    rest: Rest,
 }
 
 #[derive(Debug, Deserialize)]
@@ -63,6 +69,8 @@ struct Relationship {
     rel_spec: RelSpec,
     #[serde(default)]
     role_a: Option<String>,
+    #[serde(flatten)]
+    rest: Rest,
 }
 
 #[derive(Debug, Deserialize)]
@@ -87,6 +95,28 @@ fn cardinality(name: &str) -> Arrow {
         "MD_PARENT" => Arrow::BlockHollow,
         _ => Arrow::None,
     }
+}
+
+/// Attribute as a property value: `type`, `name`, `keys`, `comment`.
+fn attribute_value(attribute: &Attribute) -> Value {
+    let mut map = BTreeMap::new();
+    map.insert("type".to_owned(), Value::from(attribute.kind.as_str()));
+    map.insert("name".to_owned(), Value::from(attribute.name.as_str()));
+    if !attribute.keys.is_empty() {
+        map.insert("keys".to_owned(), Value::from(attribute.keys.clone()));
+    }
+    if !attribute.comment.is_empty() {
+        map.insert(
+            "comment".to_owned(),
+            Value::from(attribute.comment.as_str()),
+        );
+    }
+    Value::Map(map)
+}
+
+/// `ONLY_ONE` → `only-one`.
+fn cardinality_name(name: &str) -> String {
+    name.to_ascii_lowercase().replace('_', "-")
 }
 
 fn row(attribute: &Attribute) -> TextLine {
@@ -115,6 +145,12 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
         layout.nodes.iter().map(|n| (n.id.as_str(), n)).collect();
     let mut warnings = Vec::new();
     let mut diagram = Diagram::new(DiagramKind::EntityRelationship);
+    diagram.properties = props::extend(
+        Semantics::new(kinds::GROUP),
+        &semantic.rest,
+        &["entities", "relationships", "type", "classes"],
+    )
+    .properties;
 
     // Subgraphs are listed innermost first, so the first one claiming a member is its parent.
     let mut parents: HashMap<&str, &str> = HashMap::new();
@@ -140,6 +176,7 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
             area.bounds(),
         );
         node.parent = parents.get(subgraph.id.as_str()).map(|p| (*p).into());
+        node.semantics = Semantics::new(kinds::GROUP);
         diagram.nodes.push(node);
     }
 
@@ -181,6 +218,17 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
             warnings.push(format!("entity `{name}`: style `{ignored}` ignored"));
         }
         node.style = style;
+        let semantics = Semantics::new(kinds::ER_ENTITY)
+            .with("name", name.as_str())
+            .with(
+                "attributes",
+                entity
+                    .attributes
+                    .iter()
+                    .map(attribute_value)
+                    .collect::<Vec<_>>(),
+            );
+        node.semantics = props::extend(semantics, &entity.rest, &["label"]);
         diagram.nodes.push(node);
     }
 
@@ -205,6 +253,13 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
             .as_deref()
             .filter(|r| !r.trim().is_empty())
             .map(|r| label::plain(r, false));
+        let spec = &relationship.rel_spec;
+        let semantics = Semantics::new(kinds::ER_RELATIONSHIP)
+            .with("cardinality.source", cardinality_name(&spec.card_b))
+            .with("cardinality.target", cardinality_name(&spec.card_a))
+            .with("identifying", spec.rel_type != "NON_IDENTIFYING")
+            .with_opt("role", edge.label.clone());
+        edge.semantics = props::extend(semantics, &relationship.rest, &[]);
         if let Some(route) = routes.get(id.as_str()) {
             edge.waypoints = inner_points(&route.points);
             // The layout knows which marker ends up where, even for self-relationships.

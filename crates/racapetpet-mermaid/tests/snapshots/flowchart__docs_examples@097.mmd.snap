@@ -1,6 +1,6 @@
 ---
 source: crates/racapetpet-mermaid/tests/flowchart.rs
-expression: xml
+expression: "common::convert_fixture(path)"
 input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/097.mmd
 ---
 <?xml version="1.0" encoding="UTF-8"?>
@@ -8,60 +8,84 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/097.mmd
   <diagram id="page-1" name="Page-1">
     <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="918" pageHeight="1100" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
+        <object label="" id="0" direction="LR" keyword="flowchart">
+          <mxCell/>
+        </object>
         <mxCell id="1" parent="0"/>
-        <mxCell id="n-subgraph1" value="subgraph1" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="222" y="20" width="222" height="240" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-subgraph2" value="subgraph2" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="494" y="237.5" width="404" height="115" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-outside" value="outside" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="20" y="195" width="152" height="45" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-top1" value="top" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-subgraph1">
-          <mxGeometry x="35" y="37.5" width="152" height="45" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-bottom1" value="bottom" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-subgraph1">
-          <mxGeometry x="35" y="157.5" width="152" height="45" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-top2" value="top" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-subgraph2">
-          <mxGeometry x="25" y="35" width="152" height="45" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-bottom2" value="bottom" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-subgraph2">
-          <mxGeometry x="227" y="35" width="152" height="45" as="geometry"/>
-        </mxCell>
-        <mxCell id="e-L_top1_bottom1_0" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-top1" target="n-bottom1">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="333" y="140"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e-L_top2_bottom2_0" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-top2" target="n-bottom2">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="696" y="295"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e-L_outside_subgraph1_0" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-outside" target="n-subgraph1">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="197" y="140"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e-L_outside_top2_0" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-outside" target="n-top2">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="197" y="295"/>
-              <mxPoint x="333" y="295"/>
-              <mxPoint x="469" y="295"/>
-              <mxPoint x="494" y="295"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
+        <object label="subgraph1" id="n-subgraph1" kind="flow.group" classes="[]" collapsed="false" dir="TB">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="222" y="20" width="222" height="240" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="subgraph2" id="n-subgraph2" kind="flow.group" classes="[]" collapsed="false" dir="TB">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="494" y="237.5" width="404" height="115" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="outside" id="n-outside" kind="flow.node" classes="[]" shape="squareRect">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="20" y="195" width="152" height="45" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="top" id="n-top1" kind="flow.node" classes="[]" shape="square">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-subgraph1">
+            <mxGeometry x="35" y="37.5" width="152" height="45" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="bottom" id="n-bottom1" kind="flow.node" classes="[]" shape="square">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-subgraph1">
+            <mxGeometry x="35" y="157.5" width="152" height="45" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="top" id="n-top2" kind="flow.node" classes="[]" shape="square">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-subgraph2">
+            <mxGeometry x="25" y="35" width="152" height="45" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="bottom" id="n-bottom2" kind="flow.node" classes="[]" shape="square">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-subgraph2">
+            <mxGeometry x="227" y="35" width="152" height="45" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="" id="e-L_top1_bottom1_0" kind="flow.link" arrow="--&gt;" classes="[]" length="1" stroke="normal" type="arrow_point">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-top1" target="n-bottom1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="333" y="140"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="e-L_top2_bottom2_0" kind="flow.link" arrow="--&gt;" classes="[]" length="1" stroke="normal" type="arrow_point">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-top2" target="n-bottom2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="696" y="295"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="e-L_outside_subgraph1_0" kind="flow.link" arrow="--&gt;" classes="[]" length="1" stroke="normal" type="arrow_point">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-outside" target="n-subgraph1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="197" y="140"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" id="e-L_outside_top2_0" kind="flow.link" arrow="---&gt;" classes="[]" length="2" stroke="normal" type="arrow_point">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-outside" target="n-top2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="197" y="295"/>
+                <mxPoint x="333" y="295"/>
+                <mxPoint x="469" y="295"/>
+                <mxPoint x="494" y="295"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
       </root>
     </mxGraphModel>
   </diagram>

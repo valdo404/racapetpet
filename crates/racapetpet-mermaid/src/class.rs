@@ -3,10 +3,12 @@
 use std::collections::{BTreeMap, HashMap};
 
 use racapetpet_ir::{
-    Arrow, Detail, Diagram, DiagramKind, Edge, LineStyle, Node, Shape, Style, TextLine,
+    Arrow, Detail, Diagram, DiagramKind, Edge, LineStyle, Node, Semantics, Shape, Style, TextLine,
+    Value, kinds,
 };
 use serde::Deserialize;
 
+use crate::props::{self, Rest};
 use crate::snapshot::{GraphLayout, LayoutNode, Snapshot, inner_points};
 use crate::{Conversion, Error, css, label};
 
@@ -22,6 +24,8 @@ struct Semantic {
     notes: Vec<Note>,
     #[serde(default)]
     interfaces: Vec<Interface>,
+    #[serde(flatten)]
+    rest: Rest,
 }
 
 #[derive(Debug, Deserialize)]
@@ -39,6 +43,8 @@ struct Class {
     /// Inline styles, with `classDef` styles already merged in.
     #[serde(default)]
     styles: Vec<String>,
+    #[serde(flatten)]
+    rest: Rest,
 }
 
 #[derive(Debug, Deserialize)]
@@ -47,6 +53,30 @@ struct Member {
     display_text: String,
     #[serde(default)]
     classifier: String,
+    #[serde(flatten)]
+    rest: Rest,
+}
+
+impl Member {
+    /// Everything merman knows about the member (visibility, type, parameters…).
+    fn value(&self) -> Value {
+        let mut map = BTreeMap::new();
+        map.insert("text".to_owned(), Value::from(self.display_text.as_str()));
+        if !self.classifier.is_empty() {
+            map.insert(
+                "classifier".to_owned(),
+                Value::from(self.classifier.as_str()),
+            );
+        }
+        for (key, json) in &self.rest {
+            if key != "cssStyle"
+                && let Some(value) = props::value(json)
+            {
+                map.insert(key.clone(), value);
+            }
+        }
+        Value::Map(map)
+    }
 }
 
 #[derive(Debug, Deserialize)]
@@ -62,6 +92,8 @@ struct Relation {
     relation_title1: Option<String>,
     #[serde(default)]
     relation_title2: Option<String>,
+    #[serde(flatten)]
+    rest: Rest,
 }
 
 #[derive(Debug, Deserialize)]
@@ -99,6 +131,41 @@ struct Interface {
     label: String,
 }
 
+/// Name of a Mermaid `relationType` end.
+fn end_name(kind: i32) -> &'static str {
+    match kind {
+        0 => "aggregation",
+        1 => "extension",
+        2 => "composition",
+        3 => "dependency",
+        4 => "lollipop",
+        _ => "none",
+    }
+}
+
+/// UML name of a relation, from both ends and the line.
+fn relation_name(kind: &RelationKind) -> &'static str {
+    let ends = [kind.type1, kind.type2];
+    let dashed = kind.line_type == 1;
+    if ends.contains(&1) {
+        if dashed {
+            "realization"
+        } else {
+            "generalization"
+        }
+    } else if ends.contains(&2) {
+        "composition"
+    } else if ends.contains(&0) {
+        "aggregation"
+    } else if ends.contains(&4) {
+        "lollipop"
+    } else if ends.contains(&3) || dashed {
+        "dependency"
+    } else {
+        "association"
+    }
+}
+
 /// Mermaid `relationType`: aggregation 0, extension 1, composition 2, dependency 3,
 /// lollipop 4, none -1.
 fn marker(kind: i32) -> Arrow {
@@ -133,6 +200,19 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
     };
     let mut warnings = Vec::new();
     let mut diagram = Diagram::new(DiagramKind::Class);
+    diagram.properties = props::extend(
+        Semantics::new(kinds::GROUP),
+        &semantic.rest,
+        &[
+            "classes",
+            "relations",
+            "namespaces",
+            "notes",
+            "interfaces",
+            "type",
+        ],
+    )
+    .properties;
 
     let mut parents: HashMap<&str, &str> = HashMap::new();
     for namespace in semantic.namespaces.values() {
@@ -148,6 +228,7 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
             bounds(&namespace.id)?,
         );
         node.parent = namespace.parent.as_deref().map(Into::into);
+        node.semantics = Semantics::new(kinds::UML_NAMESPACE);
         diagram.nodes.push(node);
     }
 
@@ -174,17 +255,42 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
         });
         node.parent = parents.get(class.id.as_str()).map(|p| (*p).into());
         node.style = styled(&class.styles, &mut warnings, &class.id);
+        let mut semantics = Semantics::new(kinds::UML_CLASS)
+            .with(
+                "attributes",
+                class.members.iter().map(Member::value).collect::<Vec<_>>(),
+            )
+            .with(
+                "methods",
+                class.methods.iter().map(Member::value).collect::<Vec<_>>(),
+            );
+        semantics.stereotypes.clone_from(&class.annotations);
+        node.semantics = props::extend(
+            semantics,
+            &class.rest,
+            &[
+                "domId",
+                "cssClasses",
+                "callbackEffective",
+                "label",
+                "parent",
+                "text",
+            ],
+        );
         diagram.nodes.push(node);
     }
 
     // Lollipop interfaces are small circles linked to their class.
     for interface in &semantic.interfaces {
-        diagram.nodes.push(Node::new(
-            interface.id.as_str(),
-            Shape::Ellipse,
-            label::plain(&interface.label, false),
-            bounds(&interface.id)?,
-        ));
+        diagram.nodes.push(
+            Node::new(
+                interface.id.as_str(),
+                Shape::Ellipse,
+                label::plain(&interface.label, false),
+                bounds(&interface.id)?,
+            )
+            .with_semantics(Semantics::new(kinds::UML_INTERFACE)),
+        );
     }
 
     let routes: HashMap<&str, _> = layout.edges.iter().map(|e| (e.id.as_str(), e)).collect();
@@ -207,21 +313,41 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
         if let Some(route) = routes.get(relation.id.as_str()) {
             edge.waypoints = inner_points(&route.points);
         }
+        let kind = &relation.relation;
+        let semantics = Semantics::new(kinds::UML_RELATION)
+            .with("relation", relation_name(kind))
+            .with("end.source", end_name(kind.type1))
+            .with("end.target", end_name(kind.type2))
+            .with(
+                "line",
+                if kind.line_type == 1 {
+                    "dashed"
+                } else {
+                    "solid"
+                },
+            )
+            .with_opt("multiplicity.source", edge.source_label.clone())
+            .with_opt("multiplicity.target", edge.target_label.clone());
+        edge.semantics = props::extend(semantics, &relation.rest, &[]);
         diagram.edges.push(edge);
     }
 
     for (index, note) in semantic.notes.iter().enumerate() {
-        diagram.nodes.push(Node::new(
-            note.id.as_str(),
-            Shape::Note,
-            label::plain(&note.text, false),
-            bounds(&note.id)?,
-        ));
+        diagram.nodes.push(
+            Node::new(
+                note.id.as_str(),
+                Shape::Note,
+                label::plain(&note.text, false),
+                bounds(&note.id)?,
+            )
+            .with_semantics(Semantics::new(kinds::NOTE)),
+        );
         if let Some(class) = &note.class {
             let id = format!("edgeNote{index}");
             let mut edge = Edge::new(id.as_str(), note.id.as_str(), class.as_str())
                 .with_arrows(Arrow::None, Arrow::None)
-                .with_line(LineStyle::Dashed);
+                .with_line(LineStyle::Dashed)
+                .with_semantics(Semantics::new(kinds::NOTE_LINK));
             if let Some(route) = routes.get(id.as_str()) {
                 edge.waypoints = inner_points(&route.points);
             }
@@ -255,6 +381,21 @@ mod tests {
         assert_eq!(marker(3), Arrow::Open);
         assert_eq!(marker(4), Arrow::None);
         assert_eq!(marker(-1), Arrow::None);
+    }
+
+    #[test]
+    fn relation_names() {
+        let kind = |type1, type2, line_type| RelationKind {
+            type1,
+            type2,
+            line_type,
+        };
+        assert_eq!(relation_name(&kind(1, -1, 0)), "generalization");
+        assert_eq!(relation_name(&kind(-1, 1, 1)), "realization");
+        assert_eq!(relation_name(&kind(2, -1, 0)), "composition");
+        assert_eq!(relation_name(&kind(-1, 3, 1)), "dependency");
+        assert_eq!(relation_name(&kind(-1, -1, 1)), "dependency");
+        assert_eq!(relation_name(&kind(-1, -1, 0)), "association");
     }
 
     #[test]

@@ -3,11 +3,15 @@
   <diagram id="page-1" name="Page-1">
     <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
+        <object label="" id="0" direction="TB">
+          <mxCell/>
+        </object>
         <mxCell id="1" parent="0"/>
-        <mxCell id="n-Animal" value="&amp;laquo;interface&amp;raquo;&lt;br&gt;Animal" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="23.57" y="20" width="134.74" height="156" as="geometry"/>
-        </mxCell>
+        <object label="&amp;laquo;interface&amp;raquo;&lt;br&gt;Animal" id="n-Animal" kind="uml.class" stereotypes="interface" attributes="[{&quot;id&quot;:&quot;String name&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;+String name&quot;,&quot;visibility&quot;:&quot;+&quot;}]" methods="[{&quot;classifier&quot;:&quot;*&quot;,&quot;id&quot;:&quot;eat&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;returnType&quot;:&quot;void&quot;,&quot;text&quot;:&quot;+eat() : void&quot;,&quot;visibility&quot;:&quot;+&quot;}]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="23.57" y="20" width="134.74" height="156" as="geometry"/>
+          </mxCell>
+        </object>
         <mxCell id="n-Animal-s0r0" value="+String name" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Animal">
           <mxGeometry x="0" y="40" width="134.74" height="54" as="geometry"/>
         </mxCell>
@@ -17,41 +21,51 @@
         <mxCell id="n-Animal-s1r0" value="&lt;i&gt;+eat() : void&lt;/i&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Animal">
           <mxGeometry x="0" y="102" width="134.74" height="54" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Dog" value="Dog" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="35.61" y="226" width="110.66" height="120" as="geometry"/>
-        </mxCell>
+        <object label="Dog" id="n-Dog" kind="uml.class" attributes="[]" methods="[{&quot;id&quot;:&quot;bark&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;returnType&quot;:&quot;void&quot;,&quot;text&quot;:&quot;+bark() : void&quot;,&quot;visibility&quot;:&quot;+&quot;}]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="35.61" y="226" width="110.66" height="120" as="geometry"/>
+          </mxCell>
+        </object>
         <mxCell id="n-Dog-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Dog">
           <mxGeometry x="0" y="34" width="110.66" height="8" as="geometry"/>
         </mxCell>
         <mxCell id="n-Dog-s1r0" value="+bark() : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Dog">
           <mxGeometry x="0" y="42" width="110.66" height="78" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Food" value="Food" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="114.44" y="417" width="50.46" height="81" as="geometry"/>
-        </mxCell>
+        <object label="Food" id="n-Food" kind="uml.class" attributes="[]" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="114.44" y="417" width="50.46" height="81" as="geometry"/>
+          </mxCell>
+        </object>
         <mxCell id="n-Food-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Food">
           <mxGeometry x="0" y="34" width="50.46" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Leg" value="Leg" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="20" y="417" width="44.44" height="81" as="geometry"/>
-        </mxCell>
+        <object label="Leg" id="n-Leg" kind="uml.class" attributes="[]" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="20" y="417" width="44.44" height="81" as="geometry"/>
+          </mxCell>
+        </object>
         <mxCell id="n-Leg-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Leg">
           <mxGeometry x="0" y="34" width="44.44" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="e-0" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=block;startFill=0;" edge="1" parent="1" source="n-Animal" target="n-Dog">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="90.95" y="201"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e-1" value="has" style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=diamondThin;startFill=1;" edge="1" parent="1" source="n-Dog" target="n-Leg">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="42.22" y="381.5"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
+        <object label="" id="e-0" kind="uml.relation" end.source="extension" end.target="none" line="solid" relation="generalization">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=block;startFill=0;" edge="1" parent="1" source="n-Animal" target="n-Dog">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="90.95" y="201"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="has" id="e-1" kind="uml.relation" end.source="composition" end.target="none" line="solid" multiplicity.source="1" multiplicity.target="4" relation="composition">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=diamondThin;startFill=1;" edge="1" parent="1" source="n-Dog" target="n-Leg">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="42.22" y="381.5"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
         <mxCell id="l-src-1" value="1" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;" vertex="1" connectable="0" parent="e-1">
           <mxGeometry x="-1" relative="1" as="geometry">
             <mxPoint as="offset"/>
@@ -62,13 +76,15 @@
             <mxPoint as="offset"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e-2" value="eats" style="edgeStyle=none;rounded=0;html=1;endArrow=open;endFill=0;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-Dog" target="n-Food">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="139.67" y="381.5"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
+        <object label="eats" id="e-2" kind="uml.relation" end.source="none" end.target="dependency" line="dashed" relation="dependency">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=open;endFill=0;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-Dog" target="n-Food">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="139.67" y="381.5"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
       </root>
     </mxGraphModel>
   </diagram>

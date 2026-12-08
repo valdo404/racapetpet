@@ -1,6 +1,6 @@
 ---
 source: crates/racapetpet-mermaid/tests/flowchart.rs
-expression: xml
+expression: "common::convert_fixture(path)"
 input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/040.mmd
 ---
 <?xml version="1.0" encoding="UTF-8"?>
@@ -8,11 +8,15 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/040.mmd
   <diagram id="page-1" name="Page-1">
     <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
+        <object label="" id="0" direction="TB" keyword="flowchart">
+          <mxCell/>
+        </object>
         <mxCell id="1" parent="0"/>
-        <mxCell id="n-A" value="Lined process" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="20" y="20" width="160" height="45" as="geometry"/>
-        </mxCell>
+        <object label="Lined process" id="n-A" kind="flow.node" classes="[]" shape="lin-rect">
+          <mxCell style="shape=stencil(nZXdcsIgEIWfJpdlAksMvbb2PTDSyhiJQ+JP377ExSjoYJI7djnAl7MbyGDZbuVBZSw3cq8y+MoYq7X5sKrq3NDlz5ikixzjLca8wFC2h156zZ2k1XJdK5xpO9vs1FlvOr9Em62y+rotrDJYVo0xbq1uTJuxb8ytZbX7tc3RbDA+yH51P9o3px7zgnsJPOMPI0TzWzj8B+HAPV3qP/Gldq4ycbyYJwzPdoO7ZS6I/fxprApiXdfD4hlmV0eLSoqTC0py6uU0MODCvMuUkxy8hIUSiAsBL44M2ZL1jenu4iFBWBnxDRqfAEYK/gYwLEKaMNQ+IdKSfLKQ8vav3RDLgggeQg4SCLtuBN8Uusg+4IRG9kXmMSDAk2j5WLJkZRlhi2TbcVLQZNOJ0VgTfgfx1G4iqqWImg1ImeRKVVJMqGREBpSwNJnry2K8Y8E9hC/B41x8DbkUvkOw+gc=);whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="20" y="20" width="160" height="45" as="geometry"/>
+          </mxCell>
+        </object>
       </root>
     </mxGraphModel>
   </diagram>

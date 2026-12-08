@@ -7,8 +7,9 @@ native, editable draw.io shapes. See [PLAN.md](PLAN.md) for the design and miles
 
 | Path | Content |
 |---|---|
-| `crates/racapetpet-ir` | Positioned, source-independent diagram IR and its validation |
-| `crates/racapetpet-drawio` | IR → `.drawio` (`mxfile`) writer, plain or compressed |
+| `crates/racapetpet-ir` | Source-independent diagram IR: free-form semantics (open `kind`, stereotypes, typed properties) and drawing (shape, bounds, style) |
+| `crates/racapetpet-drawio` | IR → `.drawio` (`mxfile`) writer, plain or compressed; semantics kept as cell data, custom shapes as stencils |
+| `crates/racapetpet-svg` | Vector outlines of elements from a renderer's SVG (shapes without a native counterpart) |
 | `crates/racapetpet-mermaid` | Mermaid → IR, through merman's layout snapshot (flowchart, class, state, ER, sequence, C4) |
 | `crates/racapetpet-cli` | `racapetpet` binary |
 | `examples/` | Sample inputs and outputs (kept up to date by tests) |

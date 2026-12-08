@@ -1,6 +1,8 @@
+use std::collections::BTreeMap;
 use std::fmt;
 
 use crate::geometry::{Point, Rect};
+use crate::semantics::{Semantics, Value, kinds};
 
 /// Identifier of a node, unique within a diagram (shared namespace with edges).
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -77,9 +79,9 @@ pub struct SourceRef {
     pub text: String,
 }
 
-/// Generic node outline. Semantic kinds (UML class, lifeline, C4 element…) are added with the
-/// milestones that need them.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+/// How a node is drawn. What it *is* lives in [`Node::semantics`]; a shape the IR does not
+/// name is a [`Shape::Custom`].
+#[derive(Debug, Clone, PartialEq)]
 pub enum Shape {
     /// Plain rectangle.
     Rectangle,
@@ -170,16 +172,79 @@ pub enum Shape {
     },
     /// C4 boundary (enterprise, system, container); a container.
     C4Boundary,
+    /// Any other outline, drawn from a back-end style or from its own geometry.
+    Custom(CustomShape),
 }
 
 impl Shape {
     /// Whether nodes may have this node as parent.
-    pub fn is_container(self) -> bool {
+    pub fn is_container(&self) -> bool {
         matches!(
             self,
             Shape::Container | Shape::Lifeline { .. } | Shape::C4Boundary
         )
     }
+}
+
+/// A shape outside the IR's vocabulary.
+///
+/// Back ends use, in order: their own style for it ([`CustomShape::styles`]), its
+/// [`Outline`], then a plain rectangle.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct CustomShape {
+    /// Source name of the shape (`bolt`, `braces`…).
+    pub name: String,
+    /// Native styles per back end (`"drawio"` → `shape=mxgraph.basic.flash`…).
+    pub styles: BTreeMap<String, String>,
+    /// Vector outline, when the source renderer provides one.
+    pub outline: Option<Outline>,
+}
+
+impl CustomShape {
+    /// A named custom shape without styles or outline.
+    pub fn named(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            ..Self::default()
+        }
+    }
+}
+
+/// Vector drawing of a shape in its own `width` × `height` box, scaled to the node bounds.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Outline {
+    /// Width of the drawing box.
+    pub width: f64,
+    /// Height of the drawing box.
+    pub height: f64,
+    /// Paths, painted in order.
+    pub paths: Vec<OutlinePath>,
+}
+
+/// One path of an [`Outline`].
+#[derive(Debug, Clone, PartialEq)]
+pub struct OutlinePath {
+    /// Segments, absolute coordinates in the outline box.
+    pub segments: Vec<PathSegment>,
+    /// Painted with the node fill.
+    pub fill: bool,
+    /// Painted with the node stroke.
+    pub stroke: bool,
+}
+
+/// Path command, absolute coordinates.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum PathSegment {
+    /// Starts a sub-path.
+    MoveTo(Point),
+    /// Straight line.
+    LineTo(Point),
+    /// Quadratic Bézier curve: control point, end.
+    QuadTo(Point, Point),
+    /// Cubic Bézier curve: two control points, end.
+    CubicTo(Point, Point, Point),
+    /// Closes the sub-path.
+    Close,
 }
 
 /// Header of a sequence-diagram life line.
@@ -289,6 +354,9 @@ pub struct Style {
     pub italic: bool,
     /// Dashed outline (nodes; edges use [`LineStyle`]).
     pub dashed: bool,
+    /// Raw, back-end specific entries passed through as they are, keyed by back end
+    /// (`"drawio"` → `{"rounded": "1"}`); they override what the writer derives.
+    pub extra: BTreeMap<String, BTreeMap<String, String>>,
 }
 
 /// A CSS-style hex color, `#rrggbb`.
@@ -333,6 +401,8 @@ pub struct Node {
     pub style: Style,
     /// Content beyond the label.
     pub detail: Detail,
+    /// What the node is.
+    pub semantics: Semantics,
 }
 
 impl Node {
@@ -351,7 +421,15 @@ impl Node {
             bounds,
             style: Style::default(),
             detail: Detail::None,
+            semantics: Semantics::new(kinds::NODE),
         }
+    }
+
+    /// Sets the semantics.
+    #[must_use]
+    pub fn with_semantics(mut self, semantics: Semantics) -> Self {
+        self.semantics = semantics;
+        self
     }
 
     /// Sets the enclosing container.
@@ -449,6 +527,8 @@ pub struct Edge {
     pub label_above: bool,
     /// Visual overrides (fill is ignored).
     pub style: Style,
+    /// What the edge is.
+    pub semantics: Semantics,
 }
 
 impl Edge {
@@ -472,7 +552,15 @@ impl Edge {
             curved: false,
             label_above: false,
             style: Style::default(),
+            semantics: Semantics::new(kinds::EDGE),
         }
+    }
+
+    /// Sets the semantics.
+    #[must_use]
+    pub fn with_semantics(mut self, semantics: Semantics) -> Self {
+        self.semantics = semantics;
+        self
     }
 
     /// Sets the middle label.
@@ -537,6 +625,8 @@ pub struct Diagram {
     pub edges: Vec<Edge>,
     /// Original source.
     pub source: Option<SourceRef>,
+    /// Diagram-wide properties (direction, autonumbering, theme…).
+    pub properties: BTreeMap<String, Value>,
 }
 
 impl Diagram {
@@ -548,6 +638,7 @@ impl Diagram {
             nodes: Vec::new(),
             edges: Vec::new(),
             source: None,
+            properties: BTreeMap::new(),
         }
     }
 

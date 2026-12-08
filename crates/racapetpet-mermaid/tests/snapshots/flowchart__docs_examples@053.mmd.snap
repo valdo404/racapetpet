@@ -1,6 +1,6 @@
 ---
 source: crates/racapetpet-mermaid/tests/flowchart.rs
-expression: xml
+expression: "common::convert_fixture(path)"
 input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/053.mmd
 ---
 <?xml version="1.0" encoding="UTF-8"?>
@@ -8,11 +8,15 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/053.mmd
   <diagram id="page-1" name="Page-1">
     <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
+        <object label="" id="0" direction="TB" keyword="flowchart">
+          <mxCell/>
+        </object>
         <mxCell id="1" parent="0"/>
-        <mxCell id="n-A" value="Display" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="20" y="20" width="190" height="45" as="geometry"/>
-        </mxCell>
+        <object label="Display" id="n-A" kind="flow.node" classes="[]" shape="curv-trap">
+          <mxCell style="shape=stencil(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);whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="20" y="20" width="190" height="45" as="geometry"/>
+          </mxCell>
+        </object>
       </root>
     </mxGraphModel>
   </diagram>

@@ -18,6 +18,7 @@
 mod codec;
 mod content;
 mod num;
+mod stencil;
 mod style;
 mod writer;
 

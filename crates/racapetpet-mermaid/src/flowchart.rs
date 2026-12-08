@@ -3,10 +3,13 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 use racapetpet_ir::{
-    Arrow, Diagram, DiagramKind, Edge, LineStyle, Node, NodeId, Rect, Shape, Style,
+    Arrow, CustomShape, Diagram, DiagramKind, Edge, LineStyle, Node, NodeId, Rect, Semantics,
+    Shape, Style, kinds,
 };
+use racapetpet_svg::Drawing;
 use serde::Deserialize;
 
+use crate::props::{self, Rest};
 use crate::snapshot::{GraphLayout as Layout, LayoutEdge, LayoutNode, Snapshot, inner_points};
 use crate::{Conversion, Error, css, label};
 
@@ -23,6 +26,10 @@ struct Semantic {
     class_defs: BTreeMap<String, Vec<String>>,
     #[serde(default)]
     edge_defaults: EdgeDefaults,
+    #[serde(default)]
+    tooltips: BTreeMap<String, String>,
+    #[serde(flatten)]
+    rest: Rest,
 }
 
 #[derive(Debug, Deserialize)]
@@ -41,6 +48,8 @@ struct SemNode {
     classes: Vec<String>,
     #[serde(default)]
     styles: Vec<String>,
+    #[serde(flatten)]
+    rest: Rest,
 }
 
 #[derive(Debug, Deserialize)]
@@ -63,6 +72,8 @@ struct SemEdge {
     classes: Vec<String>,
     #[serde(default)]
     style: Vec<String>,
+    #[serde(flatten)]
+    rest: Rest,
 }
 
 #[derive(Debug, Deserialize)]
@@ -79,6 +90,8 @@ struct SemSubgraph {
     classes: Vec<String>,
     #[serde(default)]
     styles: Vec<String>,
+    #[serde(flatten)]
+    rest: Rest,
 }
 
 #[derive(Debug, Default, Deserialize)]
@@ -93,6 +106,25 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
     let semantic: Semantic = snapshot.semantic()?;
     let layout: Layout = snapshot.layout("FlowchartV2")?;
     let mut lowering = Lowering::new(&semantic, &layout);
+    // Shapes without a native counterpart are drawn from merman's own SVG.
+    if semantic
+        .nodes
+        .iter()
+        .any(|n| shape_for(n.shape_name()).is_none())
+    {
+        match snapshot.drawings() {
+            Ok(drawings) => lowering.drawings = drawings,
+            Err(e) => lowering
+                .warnings
+                .push(format!("custom shapes: SVG unavailable ({e})")),
+        }
+    }
+    lowering.diagram.properties = props::extend(
+        Semantics::new(kinds::GROUP),
+        &semantic.rest,
+        &["type", "vertexCalls"],
+    )
+    .properties;
     for subgraph in &semantic.subgraphs {
         lowering.subgraph(subgraph)?;
     }
@@ -130,6 +162,7 @@ struct Lowering<'a> {
     /// Innermost subgraph of each member.
     parents: HashMap<&'a str, &'a str>,
     subgraph_ids: HashSet<&'a str>,
+    drawings: BTreeMap<String, Drawing>,
     diagram: Diagram,
     warnings: Vec<String>,
 }
@@ -151,6 +184,7 @@ impl<'a> Lowering<'a> {
             routes: layout.edges.iter().map(|e| (e.id.as_str(), e)).collect(),
             parents,
             subgraph_ids: semantic.subgraphs.iter().map(|s| s.id.as_str()).collect(),
+            drawings: BTreeMap::new(),
             diagram: Diagram::new(DiagramKind::Flowchart),
             warnings: Vec::new(),
         }
@@ -222,6 +256,10 @@ impl<'a> Lowering<'a> {
             &subgraph.styles,
             &format!("subgraph `{id}`"),
         );
+        let semantics = Semantics::new(kinds::FLOW_GROUP)
+            .with("classes", subgraph.classes.clone())
+            .with("collapsed", !self.is_container(id));
+        node.semantics = props::extend(semantics, &subgraph.rest, &[]);
         self.diagram.nodes.push(node);
         Ok(())
     }
@@ -234,28 +272,38 @@ impl<'a> Lowering<'a> {
             ));
             return Ok(());
         }
-        let shape_name = sem
-            .shape
-            .as_deref()
-            .or(sem.layout_shape.as_deref())
-            .unwrap_or("rect");
-        let shape = shape_for(shape_name).unwrap_or_else(|| {
-            self.warnings.push(format!(
-                "node `{id}`: shape `{shape_name}` drawn as a rectangle"
-            ));
-            Shape::Rectangle
-        });
+        let shape_name = sem.shape_name();
+        let bounds = self.bounds(id)?;
+        let shape =
+            shape_for(shape_name).unwrap_or_else(|| self.custom_shape(id, shape_name, bounds));
         let text = sem.label.as_deref().unwrap_or(id);
         let mut node = Node::new(
             id,
             shape,
             label::plain(text, is_markdown(sem.label_type.as_deref())),
-            self.bounds(id)?,
+            bounds,
         );
         node.parent = self.parent_of(id);
         node.style = self.style(&sem.classes, &sem.styles, &format!("node `{id}`"));
+        let semantics = Semantics::new(kinds::FLOW_NODE)
+            .with("shape", shape_name)
+            .with("classes", sem.classes.clone())
+            .with_opt("tooltip", self.semantic.tooltips.get(id).cloned());
+        node.semantics = props::extend(semantics, &sem.rest, &[]);
         self.diagram.nodes.push(node);
         Ok(())
+    }
+
+    /// A shape the IR does not name: merman's drawing of it, else a rectangle.
+    fn custom_shape(&mut self, id: &str, name: &str, bounds: Rect) -> Shape {
+        let mut custom = CustomShape::named(name);
+        match self.drawings.get(id) {
+            Some(drawing) => custom.outline = Some(drawing.centered(bounds.width, bounds.height)),
+            None => self.warnings.push(format!(
+                "node `{id}`: shape `{name}` has no drawing, drawn as a rectangle"
+            )),
+        }
+        Shape::Custom(custom)
     }
 
     fn edge(&mut self, sem: &SemEdge) {
@@ -268,11 +316,6 @@ impl<'a> Lowering<'a> {
             return;
         }
         let stroke = sem.stroke.as_deref().unwrap_or("normal");
-        if stroke == "invisible" {
-            self.warnings
-                .push(format!("edge `{id}`: invisible link dropped"));
-            return;
-        }
         let (tail, head) = arrows(sem.kind.as_deref().unwrap_or("arrow_point"));
         let mut edge = Edge::new(id, sem.from.as_str(), sem.to.as_str()).with_arrows(tail, head);
         if let Some(text) = sem.label.as_deref().filter(|t| !t.trim().is_empty()) {
@@ -285,8 +328,22 @@ impl<'a> Lowering<'a> {
         match stroke {
             "thick" => edge.style.stroke_width = Some(edge.style.stroke_width.unwrap_or(3.0)),
             "dotted" => edge.line = LineStyle::Dashed,
+            // Kept (it constrains the layout and carries meaning), but not drawn.
+            "invisible" => {
+                edge.style
+                    .extra
+                    .entry("drawio".to_owned())
+                    .or_default()
+                    .insert("strokeColor".to_owned(), "none".to_owned());
+            }
             _ => {}
         }
+        let semantics = Semantics::new(kinds::FLOW_LINK)
+            .with("type", sem.kind.as_deref().unwrap_or("arrow_point"))
+            .with("stroke", stroke)
+            .with("classes", sem.classes.clone())
+            .with_opt("interpolate", sem.interpolate.clone());
+        edge.semantics = props::extend(semantics, &sem.rest, &[]);
         let interpolate = sem
             .interpolate
             .as_deref()
@@ -298,6 +355,16 @@ impl<'a> Lowering<'a> {
             None => self.warnings.push(format!("edge `{id}` has no route")),
         }
         self.diagram.edges.push(edge);
+    }
+}
+
+impl SemNode {
+    /// `@{ shape }` name, else the shape implied by the classic syntax.
+    fn shape_name(&self) -> &str {
+        self.shape
+            .as_deref()
+            .or(self.layout_shape.as_deref())
+            .unwrap_or("rect")
     }
 }
 

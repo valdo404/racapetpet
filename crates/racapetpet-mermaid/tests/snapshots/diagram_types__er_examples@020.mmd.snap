@@ -8,68 +8,98 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/er/020.mmd
   <diagram id="page-1" name="Page-1">
     <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
+        <object label="" id="0" direction="LR">
+          <mxCell/>
+        </object>
         <mxCell id="1" parent="0"/>
-        <mxCell id="n-TOP" value="TOP" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="20" y="201" width="467.58" height="578" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-entity-A-4" value="A" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="100" y="20" width="100" height="81" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-entity-B-6" value="B" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="567.58" y="140.5" width="100" height="81" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-B1" value="B1" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-TOP">
-          <mxGeometry x="40" y="308" width="387.58" height="241" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-B2" value="B2" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-TOP">
-          <mxGeometry x="40" y="29" width="387.58" height="241" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-entity-F1-1" value="F1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-B1">
-          <mxGeometry x="247.58" y="80" width="100" height="81" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-entity-F2-3" value="F2" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-B2">
-          <mxGeometry x="247.58" y="80" width="100" height="81" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-entity-I1-0" value="I1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-B1">
-          <mxGeometry x="40" y="80" width="100" height="81" as="geometry"/>
-        </mxCell>
-        <mxCell id="n-entity-I2-2" value="I2" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-B2">
-          <mxGeometry x="40" y="80" width="100" height="81" as="geometry"/>
-        </mxCell>
-        <mxCell id="e-er-rel-0" value="links" style="edgeStyle=none;rounded=0;html=1;endArrow=ERmandOne;endFill=0;startArrow=ERmandOne;startFill=0;" edge="1" parent="1" source="n-entity-I1-0" target="n-entity-F1-1">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="253.79" y="629.5"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e-er-rel-1" value="links" style="edgeStyle=none;rounded=0;html=1;endArrow=ERmandOne;endFill=0;startArrow=ERmandOne;startFill=0;" edge="1" parent="1" source="n-entity-I2-2" target="n-entity-F2-3">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="253.79" y="350.5"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e-er-rel-2" value="links" style="edgeStyle=none;rounded=0;html=1;endArrow=ERmandOne;endFill=0;startArrow=ERmandOne;startFill=0;" edge="1" parent="1" source="n-entity-A-4" target="n-TOP">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-        <mxCell id="e-er-rel-3" value="links" style="edgeStyle=none;rounded=0;html=1;endArrow=ERmandOne;endFill=0;startArrow=ERmandOne;startFill=0;" edge="1" parent="1" source="n-TOP" target="n-entity-B-6">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="60" y="181"/>
-              <mxPoint x="150" y="181"/>
-              <mxPoint x="253.79" y="181"/>
-              <mxPoint x="357.58" y="181"/>
-              <mxPoint x="447.58" y="181"/>
-              <mxPoint x="487.58" y="181"/>
-              <mxPoint x="527.58" y="181"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e-er-rel-4" value="links" style="edgeStyle=none;rounded=0;html=1;endArrow=ERmandOne;endFill=0;startArrow=ERmandOne;startFill=0;" edge="1" parent="1" source="n-B1" target="n-B2">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
+        <object label="TOP" id="n-TOP" kind="group">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="20" y="201" width="467.58" height="578" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="A" id="n-entity-A-4" kind="er.entity" attributes="[]" name="A" shape="erBox">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="100" y="20" width="100" height="81" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="B" id="n-entity-B-6" kind="er.entity" attributes="[]" name="B" shape="erBox">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="567.58" y="140.5" width="100" height="81" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="B1" id="n-B1" kind="group">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-TOP">
+            <mxGeometry x="40" y="308" width="387.58" height="241" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="B2" id="n-B2" kind="group">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-TOP">
+            <mxGeometry x="40" y="29" width="387.58" height="241" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="F1" id="n-entity-F1-1" kind="er.entity" attributes="[]" name="F1" shape="erBox">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-B1">
+            <mxGeometry x="247.58" y="80" width="100" height="81" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="F2" id="n-entity-F2-3" kind="er.entity" attributes="[]" name="F2" shape="erBox">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-B2">
+            <mxGeometry x="247.58" y="80" width="100" height="81" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="I1" id="n-entity-I1-0" kind="er.entity" attributes="[]" name="I1" shape="erBox">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-B1">
+            <mxGeometry x="40" y="80" width="100" height="81" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="I2" id="n-entity-I2-2" kind="er.entity" attributes="[]" name="I2" shape="erBox">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-B2">
+            <mxGeometry x="40" y="80" width="100" height="81" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="links" id="e-er-rel-0" kind="er.relationship" cardinality.source="only-one" cardinality.target="only-one" identifying="true" role="links">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=ERmandOne;endFill=0;startArrow=ERmandOne;startFill=0;" edge="1" parent="1" source="n-entity-I1-0" target="n-entity-F1-1">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="253.79" y="629.5"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="links" id="e-er-rel-1" kind="er.relationship" cardinality.source="only-one" cardinality.target="only-one" identifying="true" role="links">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=ERmandOne;endFill=0;startArrow=ERmandOne;startFill=0;" edge="1" parent="1" source="n-entity-I2-2" target="n-entity-F2-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="253.79" y="350.5"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="links" id="e-er-rel-2" kind="er.relationship" cardinality.source="only-one" cardinality.target="only-one" identifying="true" role="links">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=ERmandOne;endFill=0;startArrow=ERmandOne;startFill=0;" edge="1" parent="1" source="n-entity-A-4" target="n-TOP">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+        <object label="links" id="e-er-rel-3" kind="er.relationship" cardinality.source="only-one" cardinality.target="only-one" identifying="true" role="links">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=ERmandOne;endFill=0;startArrow=ERmandOne;startFill=0;" edge="1" parent="1" source="n-TOP" target="n-entity-B-6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="60" y="181"/>
+                <mxPoint x="150" y="181"/>
+                <mxPoint x="253.79" y="181"/>
+                <mxPoint x="357.58" y="181"/>
+                <mxPoint x="447.58" y="181"/>
+                <mxPoint x="487.58" y="181"/>
+                <mxPoint x="527.58" y="181"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="links" id="e-er-rel-4" kind="er.relationship" cardinality.source="only-one" cardinality.target="only-one" identifying="true" role="links">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=ERmandOne;endFill=0;startArrow=ERmandOne;startFill=0;" edge="1" parent="1" source="n-B1" target="n-B2">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
       </root>
     </mxGraphModel>
   </diagram>

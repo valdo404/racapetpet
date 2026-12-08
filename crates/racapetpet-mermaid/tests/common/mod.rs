@@ -1,3 +1,5 @@
+#![allow(dead_code, reason = "each test binary uses part of the helpers")]
+
 use racapetpet_ir::{Diagram, Rect};
 
 /// Children must sit inside their container; 1 px of slack for rounding.
@@ -30,6 +32,13 @@ pub fn convert_fixture(path: &std::path::Path) -> String {
     let name = path.file_name().unwrap().to_string_lossy().into_owned();
     let conversion = racapetpet_mermaid::convert(&source).unwrap_or_else(|e| panic!("{name}: {e}"));
     assert_contained(&conversion.diagram, &name);
+    // M1.5 exit criterion: no shape silently falls back to a rectangle.
+    for warning in &conversion.warnings {
+        assert!(
+            !warning.contains("rectangle") && !warning.contains("no drawing"),
+            "{name}: {warning}"
+        );
+    }
     racapetpet_drawio::write(
         &[conversion.diagram],
         &racapetpet_drawio::Options::default(),

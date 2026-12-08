@@ -17,6 +17,7 @@ mod css;
 mod er;
 mod flowchart;
 mod label;
+mod props;
 mod sequence;
 mod snapshot;
 mod state;

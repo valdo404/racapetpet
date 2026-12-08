@@ -97,7 +97,7 @@ const DIVIDER: f64 = 8.0;
 /// Rows and dividers of a [`Shape::Compartments`] node, stacked under the header and stretched
 /// to fill the node's height.
 pub(crate) fn children(node: &Node) -> Vec<Child> {
-    let (Shape::Compartments, Detail::Compartments { sections, .. }) = (node.shape, &node.detail)
+    let (Shape::Compartments, Detail::Compartments { sections, .. }) = (&node.shape, &node.detail)
     else {
         return Vec::new();
     };

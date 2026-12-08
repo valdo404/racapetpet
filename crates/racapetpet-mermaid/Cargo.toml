@@ -9,6 +9,7 @@ publish.workspace = true
 
 [dependencies]
 racapetpet-ir.workspace = true
+racapetpet-svg.workspace = true
 merman.workspace = true
 serde.workspace = true
 serde_json.workspace = true

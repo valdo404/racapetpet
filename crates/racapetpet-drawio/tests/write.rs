@@ -16,29 +16,41 @@ struct Cell {
     geometry: HashMap<String, String>,
 }
 
-/// Parses every `mxCell` (with its `mxGeometry` attributes) of an uncompressed document.
+/// Parses every `mxCell` (with its `mxGeometry` attributes) of an uncompressed document;
+/// the attributes of an enclosing `<object>` (id, data, `label` as `value`) are merged in.
 fn cells(xml: &str) -> Vec<Cell> {
     let mut reader = Reader::from_str(xml);
     let mut cells = Vec::new();
     let mut in_cell = false;
+    let mut object: Option<HashMap<String, String>> = None;
+    let read_attrs = |e: &quick_xml::events::BytesStart<'_>| -> HashMap<String, String> {
+        e.attributes()
+            .map(|a| {
+                let a = a.unwrap();
+                let key = a.key.as_ref().to_owned();
+                (
+                    key,
+                    a.normalized_value(XmlVersion::Implicit1_0)
+                        .unwrap()
+                        .into_owned(),
+                )
+            })
+            .collect()
+    };
     loop {
         let event = reader.read_event().expect("well-formed XML");
         let is_start = matches!(event, Event::Start(_));
         match event {
+            Event::Start(e) if e.name().as_ref() == "object" => {
+                let mut attrs = read_attrs(&e);
+                if let Some(label) = attrs.remove("label") {
+                    attrs.insert("value".to_owned(), label);
+                }
+                object = Some(attrs);
+            }
             Event::Start(e) | Event::Empty(e) if e.name().as_ref() == "mxCell" => {
-                let attrs = e
-                    .attributes()
-                    .map(|a| {
-                        let a = a.unwrap();
-                        let key = a.key.as_ref().to_owned();
-                        (
-                            key,
-                            a.normalized_value(XmlVersion::Implicit1_0)
-                                .unwrap()
-                                .into_owned(),
-                        )
-                    })
-                    .collect();
+                let mut attrs = read_attrs(&e);
+                attrs.extend(object.take().unwrap_or_default());
                 cells.push(Cell {
                     attrs,
                     geometry: HashMap::new(),
@@ -197,4 +209,63 @@ fn committed_examples_are_up_to_date() {
         compressed,
         include_str!("../../../examples/m0-sample-compressed.drawio")
     );
+}
+
+#[test]
+fn semantics_become_cell_data() {
+    use racapetpet_ir::{Semantics, Value};
+    let mut d = Diagram::new(DiagramKind::Class);
+    d.properties.insert("direction".into(), Value::from("LR"));
+    d.nodes.push(
+        Node::new(
+            "a",
+            Shape::Rectangle,
+            "A & B",
+            Rect::new(0.0, 0.0, 10.0, 10.0),
+        )
+        .with_semantics(
+            Semantics::new("custom.widget")
+                .with_stereotype("boundary")
+                .with("label", "clashes with draw.io")
+                .with("2d size", vec![1u32, 2])
+                .with("link", "https://example.org"),
+        ),
+    );
+    d.nodes.push(Node::new(
+        "b",
+        Shape::Rectangle,
+        "B",
+        Rect::new(50.0, 0.0, 10.0, 10.0),
+    ));
+    d.edges
+        .push(Edge::new("e", "a", "b").with_semantics(Semantics::new("uml.relation")));
+    let xml = write(&[d.clone()], &Options::default()).unwrap();
+    assert!(
+        xml.contains(r#"<object label="" id="0" direction="LR">"#),
+        "{xml}"
+    );
+    assert!(
+        xml.contains(
+            r#"<object label="A &amp;amp; B" id="n-a" kind="custom.widget" stereotypes="boundary" prop.2d_size="[1,2]" prop.label="clashes with draw.io" link="https://example.org">"#
+        ),
+        "{xml}"
+    );
+    assert!(xml.contains(r#"<object label="" id="e-e" kind="uml.relation">"#));
+    // Untyped elements stay plain cells, and every cell keeps its id somewhere.
+    assert!(xml.contains(r#"<mxCell id="n-b" value="B""#));
+    let parsed = cells(&xml);
+    let ids: HashSet<&str> = parsed.iter().map(|c| c.attrs["id"].as_str()).collect();
+    for id in ["0", "1", "n-a", "n-b", "e-e"] {
+        assert!(ids.contains(id), "{id} in {ids:?}");
+    }
+
+    let plain = write(
+        &[d],
+        &Options {
+            semantics: false,
+            ..Options::default()
+        },
+    )
+    .unwrap();
+    assert!(!plain.contains("<object"));
 }

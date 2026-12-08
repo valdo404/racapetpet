@@ -8,29 +8,39 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/032.mmd
   <diagram id="page-1" name="Page-1">
     <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
+        <object label="" id="0" direction="TB">
+          <mxCell/>
+        </object>
         <mxCell id="1" parent="0"/>
-        <mxCell id="n-Class01" value="Class01" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="20" y="20" width="70.06" height="81" as="geometry"/>
-        </mxCell>
+        <object label="Class01" id="n-Class01" kind="uml.class" attributes="[]" callback="{&quot;function&quot;:&quot;callbackFunction&quot;}" methods="[]" tooltip="Callback tooltip">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="20" y="20" width="70.06" height="81" as="geometry"/>
+          </mxCell>
+        </object>
         <mxCell id="n-Class01-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Class01">
           <mxGeometry x="0" y="34" width="70.06" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Class02" value="Class02" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="140.06" y="20" width="70.06" height="81" as="geometry"/>
-        </mxCell>
+        <object label="Class02" id="n-Class02" kind="uml.class" attributes="[]" link="https://www.github.com/" linkTarget="_blank" methods="[]" tooltip="This is a link">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="140.06" y="20" width="70.06" height="81" as="geometry"/>
+          </mxCell>
+        </object>
         <mxCell id="n-Class02-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Class02">
           <mxGeometry x="0" y="34" width="70.06" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Class03" value="Class03" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="260.12" y="20" width="70.06" height="81" as="geometry"/>
-        </mxCell>
+        <object label="Class03" id="n-Class03" kind="uml.class" attributes="[]" callback="{&quot;function&quot;:&quot;callbackFunction&quot;}" methods="[]" tooltip="Callback tooltip">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="260.12" y="20" width="70.06" height="81" as="geometry"/>
+          </mxCell>
+        </object>
         <mxCell id="n-Class03-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Class03">
           <mxGeometry x="0" y="34" width="70.06" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Class04" value="Class04" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="380.18" y="20" width="70.06" height="81" as="geometry"/>
-        </mxCell>
+        <object label="Class04" id="n-Class04" kind="uml.class" attributes="[]" link="https://www.github.com/" linkTarget="_blank" methods="[]" tooltip="This is a link">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+            <mxGeometry x="380.18" y="20" width="70.06" height="81" as="geometry"/>
+          </mxCell>
+        </object>
         <mxCell id="n-Class04-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Class04">
           <mxGeometry x="0" y="34" width="70.06" height="8" as="geometry"/>
         </mxCell>

@@ -101,19 +101,37 @@ specs/                                 # submodules
 
 Indépendant de la source et de draw.io :
 
-- `Diagram { kind, title, nodes, edges, source }` ; `kind` : flowchart, sequence, class,
-  state, ER, component, C4.
-- `Node { id, parent, shape, label, bounds, style, detail }` :
+- Deux faces par élément : **sémantique libre** (`Semantics { kind, stereotypes,
+  properties }`) et **dessin** (`shape`, `bounds`, `style`, `detail`).
+  - `Kind` : nom pointé à vocabulaire ouvert (`flow.node`, `uml.class`, `seq.message`,
+    `c4.container`, `custom.…`) ; `kinds` liste ceux émis par nos front ends, sans être
+    limitatif.
+  - `properties` : `Value` typées (texte, nombre, booléen, liste, map). Les champs du modèle
+    source sans correspondance explicite sont conservés sous leur nom d'origine (icône,
+    lien, tooltip, `classDef`…) ; les détails de rendu (`domId`, `look`…) sont écartés.
+  - Séquence ordonnée : `order` sur participants et messages, fragments reconstruits du flux
+    de messages (`operator`, `conditions`, fragment parent), `fragment`/`operand` sur chaque
+    élément contenu, numérotation `autonumber`.
+- `Diagram { kind, title, nodes, edges, source, properties }` ; `kind` : flowchart,
+  sequence, class, state, ER, component, C4.
+- `Node { id, parent, shape, label, bounds, style, detail, semantics }` :
   - `Shape` : formes flowchart, plus formes sémantiques `Compartments` (classe/entité),
     `Lifeline { kind: box/actor/boundary/control/entity, header }`, `Activation`, `Frame`,
-    `Separator`, `Note`, `FinalState`, `ForkBar`, `C4 { kind, external }`, `C4Boundary`.
+    `Separator`, `Note`, `FinalState`, `ForkBar`, `C4 { kind, external }`, `C4Boundary`,
+    et `Custom { name, styles par back end, outline vectoriel }` pour toute autre forme.
     Conteneurs : `Container`, `Lifeline`, `C4Boundary`.
   - `Detail` : `Compartments { stereotype, sections: [[TextLine{gras, italique, souligné}]] }`
     ou `C4 { type_label, technology, description }`.
 - `Edge { id, source, target, waypoints, label, source_label, target_label, tail, head,
-  line, curved, label_above, style }` ; flèches incluant losanges, cercles, croix et
+  line, curved, label_above, style, semantics }` ; flèches incluant losanges, cercles, croix et
   cardinalités ER (`ErOne`, `ErZeroOrOne`, `ErOneOrMore`, `ErZeroOrMore`).
+- `Style::extra` : entrées brutes par back end (`drawio` → `strokeColor=none`…).
 - Coordonnées en px, origine en haut à gauche, comme draw.io.
+
+Côté draw.io, la sémantique devient des données de cellule (`<object kind="uml.class"
+attributes="[…]" …>`, visibles et éditables via « Edit Data » ; `link`/`tooltip` gardent leur
+sens natif) ; les propriétés du diagramme vont sur la cellule racine. `Options::semantics`
+les désactive.
 
 ### 3.2 Écrivain draw.io (`racapetpet-drawio`)
 
@@ -196,8 +214,8 @@ Bilan M3/M4/M5 côté Mermaid (classe, état, ER, séquence, C4) :
   `Rel_Back`, technologie entre crochets ; styles de `Sidebar-C4.js`.
 - Tous les exemples de la doc Mermaid 12.4.1 passent (classe 38, état 22, ER 25,
   séquence 38, C4 6) ; exemples commités `examples/m3-*.drawio`.
-- Non repris : positions fines des étiquettes, styles `UpdateElementStyle`/`UpdateRelStyle`
-  C4, `classDef` des états, liens `click`, mise en forme markdown riche.
+- Non repris : positions fines des étiquettes, `classDef` des états, mise en forme markdown
+  riche. Liens `click` et tooltips conservés (attributs `link`/`tooltip` draw.io).
 
 ### 3.6 Formes libres et éléments non sémantiques
 
@@ -250,7 +268,7 @@ Ce que ça impose, à anticiper dès maintenant :
 |---|---|---|
 | M0 ✅ | Workspace, CI (fmt, clippy, test), submodules, `racapetpet-ir`, écrivain draw.io minimal (vertex/edge/geometry, compression) | Un `.drawio` écrit à la main en IR s'ouvre dans draw.io (`examples/m0-sample*.drawio`, ouverture à confirmer à la main) |
 | M1 ✅ | Mermaid flowchart (formes, subgraphs, styles de liens, `classDef`/`style`) | Les 108 exemples flowchart de la doc Mermaid 12.4.1 convertis, snapshots stables (voir §3.3) |
-| M1.5 | Refonte IR : sémantique/layout séparés, modèle séquence ordonné, `Shape::Custom` + `Style::extra`, formes Mermaid manquantes via table draw.io puis stencils SVG | Plus aucun repli rectangle silencieux sur les 237 exemples Mermaid |
+| M1.5 (✅ sauf séparation layout) | Refonte IR : sémantique/layout séparés, modèle séquence ordonné, `Shape::Custom` + `Style::extra`, formes Mermaid manquantes via table draw.io puis stencils SVG | Plus aucun repli rectangle silencieux sur les 237 exemples Mermaid (vérifié par les tests). Reste : rendre la géométrie optionnelle, à faire avec les émetteurs texte (M7) |
 | M2 | Fork plantuml-rs + extraction positionnée ; PlantUML activity + class | Idem sur les fixtures plantuml-rs |
 | M3 (Mermaid ✅) | Sequence (les deux langages) : lifelines, messages, activations, fragments, notes | Oracle : mêmes participants/messages que draw.io |
 | M4 (Mermaid ✅, + classe) | State, ER (Mermaid), component/usecase (PlantUML) | idem |

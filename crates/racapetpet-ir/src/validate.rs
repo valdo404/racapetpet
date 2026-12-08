@@ -44,6 +44,31 @@ pub enum ValidationError {
     /// An edge has a non-finite bend point.
     #[error("edge `{0}` has a non-finite waypoint")]
     InvalidWaypoint(String),
+    /// A custom shape's outline has a non-positive box or non-finite points.
+    #[error("node `{0}` has an invalid outline")]
+    InvalidOutline(String),
+    /// An element kind is empty.
+    #[error("element `{0}` has an empty kind")]
+    EmptyKind(String),
+}
+
+fn outline_is_valid(outline: &crate::model::Outline) -> bool {
+    use crate::model::PathSegment;
+    let finite = |p: &crate::geometry::Point| p.x.is_finite() && p.y.is_finite();
+    outline.width.is_finite()
+        && outline.height.is_finite()
+        && outline.width > 0.0
+        && outline.height > 0.0
+        && outline
+            .paths
+            .iter()
+            .flat_map(|p| &p.segments)
+            .all(|s| match s {
+                PathSegment::MoveTo(a) | PathSegment::LineTo(a) => finite(a),
+                PathSegment::QuadTo(c, a) => finite(c) && finite(a),
+                PathSegment::CubicTo(c1, c2, a) => finite(c1) && finite(c2) && finite(a),
+                PathSegment::Close => true,
+            })
 }
 
 impl Diagram {
@@ -72,6 +97,17 @@ impl Diagram {
         for node in &self.nodes {
             if !node.bounds.is_valid() {
                 errors.push(ValidationError::InvalidBounds(node.id.to_string()));
+            }
+            if let crate::model::Shape::Custom(custom) = &node.shape
+                && custom
+                    .outline
+                    .as_ref()
+                    .is_some_and(|o| !outline_is_valid(o))
+            {
+                errors.push(ValidationError::InvalidOutline(node.id.to_string()));
+            }
+            if node.semantics.kind.as_str().is_empty() {
+                errors.push(ValidationError::EmptyKind(node.id.to_string()));
             }
             let Some(parent_id) = &node.parent else {
                 continue;
@@ -105,6 +141,9 @@ impl Diagram {
         }
 
         for edge in &self.edges {
+            if edge.semantics.kind.as_str().is_empty() {
+                errors.push(ValidationError::EmptyKind(edge.id.to_string()));
+            }
             for end in [&edge.source, &edge.target] {
                 if !nodes.contains_key(end) {
                     errors.push(ValidationError::UnknownEndpoint {
@@ -202,5 +241,25 @@ mod tests {
         let errors = d.validate().unwrap_err();
         assert!(errors.contains(&ValidationError::ParentCycle("x".into())));
         assert!(errors.contains(&ValidationError::ParentCycle("y".into())));
+    }
+
+    #[test]
+    fn detects_bad_outlines_and_kinds() {
+        use crate::model::{CustomShape, Outline};
+        use crate::semantics::Semantics;
+        let mut custom = CustomShape::named("blob");
+        custom.outline = Some(Outline {
+            width: 0.0,
+            height: 10.0,
+            paths: Vec::new(),
+        });
+        let mut d = Diagram::new(DiagramKind::Flowchart);
+        d.nodes
+            .push(Node::new("a", Shape::Custom(custom), "A", rect()));
+        d.nodes
+            .push(Node::new("b", Shape::Rectangle, "B", rect()).with_semantics(Semantics::new("")));
+        let errors = d.validate().unwrap_err();
+        assert!(errors.contains(&ValidationError::InvalidOutline("a".into())));
+        assert!(errors.contains(&ValidationError::EmptyKind("b".into())));
     }
 }

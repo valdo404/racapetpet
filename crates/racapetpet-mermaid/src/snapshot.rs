@@ -4,6 +4,9 @@
 //! fields do not break deserialization.
 
 use merman::{OperationControl, RenderOutput, RenderRequest, Renderer, SvgRequest};
+use std::collections::BTreeMap;
+
+use racapetpet_svg::Drawing;
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
 
@@ -14,6 +17,9 @@ pub(crate) struct Snapshot {
     pub meta: Meta,
     pub semantic: serde_json::Value,
     pub layout: serde_json::Value,
+    /// Mermaid source, to render SVG on demand.
+    #[serde(skip)]
+    pub source: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -41,7 +47,26 @@ impl Snapshot {
             .layout()
             .write_json(&mut json)
             .map_err(|e| Error::Mermaid(e.to_string()))?;
-        serde_json::from_slice(&json).map_err(|e| Error::Snapshot(e.to_string()))
+        let mut snapshot: Self =
+            serde_json::from_slice(&json).map_err(|e| Error::Snapshot(e.to_string()))?;
+        source.clone_into(&mut snapshot.source);
+        Ok(snapshot)
+    }
+
+    /// Drawings of the rendered SVG's elements, keyed by Mermaid id (`data-id`). Rendered on
+    /// demand: only shapes without a native counterpart need it.
+    pub fn drawings(&self) -> Result<BTreeMap<String, Drawing>, Error> {
+        let output = Renderer::new()
+            .render(RenderRequest::svg(
+                &self.source,
+                OperationControl::new(),
+                SvgRequest::default(),
+            ))
+            .map_err(|e| Error::Mermaid(e.to_string()))?;
+        let RenderOutput::Svg(Some(svg)) = output else {
+            return Err(Error::NoDiagram);
+        };
+        racapetpet_svg::drawings_by(svg.svg(), "data-id").map_err(|e| Error::Mermaid(e.to_string()))
     }
 
     pub fn semantic<T: DeserializeOwned>(&self) -> Result<T, Error> {
