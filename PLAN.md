@@ -157,7 +157,7 @@ Markdown : extraction des blocs ```mermaid / ```plantuml (une page draw.io par b
 
 | # | Contenu | Critère de sortie |
 |---|---|---|
-| M0 | Workspace, CI (fmt, clippy, test), submodules, `racapetpet-ir`, écrivain draw.io minimal (vertex/edge/geometry, compression) | Un `.drawio` écrit à la main en IR s'ouvre dans draw.io |
+| M0 ✅ | Workspace, CI (fmt, clippy, test), submodules, `racapetpet-ir`, écrivain draw.io minimal (vertex/edge/geometry, compression) | Un `.drawio` écrit à la main en IR s'ouvre dans draw.io (`examples/m0-sample*.drawio`, ouverture à confirmer à la main) |
 | M1 | Mermaid flowchart (formes, subgraphs, styles de liens, `classDef`/`style`) | Fixtures flowchart de `specs/mermaid` converties, snapshots stables |
 | M2 | Fork plantuml-rs + extraction positionnée ; PlantUML activity + class | Idem sur les fixtures plantuml-rs |
 | M3 | Sequence (les deux langages) : lifelines, messages, activations, fragments, notes | Oracle : mêmes participants/messages que draw.io |

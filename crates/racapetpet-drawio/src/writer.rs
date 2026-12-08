@@ -1,0 +1,325 @@
+use std::collections::HashMap;
+use std::io::Write;
+
+use quick_xml::Writer;
+use quick_xml::events::{BytesDecl, BytesEnd, BytesStart, BytesText, Event};
+use racapetpet_ir::{Diagram, Edge, Node, NodeId, Point, Rect};
+
+use crate::num::fmt_num;
+use crate::{Error, codec, style};
+
+/// Id of draw.io's mandatory root cell.
+const ROOT_CELL: &str = "0";
+/// Id of the default layer, parent of every top-level cell.
+const LAYER_CELL: &str = "1";
+
+/// Output settings.
+#[derive(Debug, Clone)]
+pub struct Options {
+    /// Store each page as draw.io's compressed payload instead of plain XML.
+    pub compress: bool,
+    /// Translate each page so its content starts at (`margin`, `margin`); `None` keeps
+    /// coordinates as they are.
+    pub margin: Option<f64>,
+    /// Indent the XML (ignored inside compressed payloads).
+    pub pretty: bool,
+}
+
+impl Default for Options {
+    fn default() -> Self {
+        Self {
+            compress: false,
+            margin: Some(20.0),
+            pretty: true,
+        }
+    }
+}
+
+/// Writes diagrams as a draw.io document, one page per diagram.
+///
+/// # Errors
+///
+/// [`Error::Invalid`] when a diagram fails [`Diagram::validate`].
+pub fn write(diagrams: &[Diagram], options: &Options) -> Result<String, Error> {
+    for diagram in diagrams {
+        diagram.validate().map_err(Error::Invalid)?;
+    }
+    let mut w = new_writer(options.pretty);
+    w.write_event(Event::Decl(BytesDecl::new("1.0", Some("UTF-8"), None)))?;
+    let mut mxfile = BytesStart::new("mxfile");
+    mxfile.push_attribute(("host", "racapetpet"));
+    mxfile.push_attribute(("agent", concat!("racapetpet/", env!("CARGO_PKG_VERSION"))));
+    mxfile.push_attribute((
+        "compressed",
+        if options.compress { "true" } else { "false" },
+    ));
+    w.write_event(Event::Start(mxfile))?;
+    for (index, diagram) in diagrams.iter().enumerate() {
+        let page = index + 1;
+        let mut tag = BytesStart::new("diagram");
+        tag.push_attribute(("id", format!("page-{page}").as_str()));
+        let name = diagram
+            .title
+            .clone()
+            .unwrap_or_else(|| format!("Page-{page}"));
+        tag.push_attribute(("name", name.as_str()));
+        w.write_event(Event::Start(tag))?;
+        if options.compress {
+            let mut inner = new_writer(false);
+            write_model(&mut inner, diagram, options)?;
+            let xml = into_string(inner.into_inner())?;
+            w.write_event(Event::Text(BytesText::new(&codec::compress(&xml)?)))?;
+        } else {
+            write_model(&mut w, diagram, options)?;
+        }
+        w.write_event(Event::End(BytesEnd::new("diagram")))?;
+    }
+    w.write_event(Event::End(BytesEnd::new("mxfile")))?;
+    let mut bytes = w.into_inner();
+    bytes.push(b'\n');
+    into_string(bytes)
+}
+
+/// quick-xml only writes what it is given, and everything given here is `&str`.
+fn into_string(bytes: Vec<u8>) -> Result<String, Error> {
+    String::from_utf8(bytes)
+        .map_err(|e| Error::Io(std::io::Error::new(std::io::ErrorKind::InvalidData, e)))
+}
+
+fn new_writer(pretty: bool) -> Writer<Vec<u8>> {
+    if pretty {
+        Writer::new_with_indent(Vec::new(), b' ', 2)
+    } else {
+        Writer::new(Vec::new())
+    }
+}
+
+fn node_cell_id(id: &NodeId) -> String {
+    format!("n-{id}")
+}
+
+fn edge_cell_id(edge: &Edge) -> String {
+    format!("e-{}", edge.id)
+}
+
+/// Escapes plain text for a `html=1` label: markup characters, then line breaks as `<br>`.
+fn html_label(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for c in text.chars() {
+        match c {
+            '&' => out.push_str("&amp;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            '"' => out.push_str("&quot;"),
+            '\n' => out.push_str("<br>"),
+            '\r' => {}
+            c => out.push(c),
+        }
+    }
+    out
+}
+
+/// Parents before children, otherwise in input order.
+fn ordered_nodes(diagram: &Diagram) -> Vec<&Node> {
+    let by_id: HashMap<&NodeId, &Node> = diagram.nodes.iter().map(|n| (&n.id, n)).collect();
+    let depth = |node: &Node| {
+        let mut depth = 0usize;
+        let mut current = node.parent.as_ref();
+        while let Some(id) = current {
+            depth += 1;
+            current = by_id.get(id).and_then(|n| n.parent.as_ref());
+        }
+        depth
+    };
+    let mut nodes: Vec<(usize, &Node)> = diagram.nodes.iter().map(|n| (depth(n), n)).collect();
+    nodes.sort_by_key(|(depth, _)| *depth);
+    nodes.into_iter().map(|(_, n)| n).collect()
+}
+
+fn write_model<W: Write>(
+    w: &mut Writer<W>,
+    diagram: &Diagram,
+    options: &Options,
+) -> Result<(), Error> {
+    let bounds = diagram.bounds().unwrap_or(Rect::new(0.0, 0.0, 0.0, 0.0));
+    let (dx, dy) = match options.margin {
+        Some(margin) => (margin - bounds.x, margin - bounds.y),
+        None => (0.0, 0.0),
+    };
+    let margin = options.margin.unwrap_or(0.0);
+    // Page at least A4-ish landscape, grown to fit the content.
+    let page_width = (bounds.width + 2.0 * margin).max(850.0).ceil();
+    let page_height = (bounds.height + 2.0 * margin).max(1100.0).ceil();
+
+    let mut model = BytesStart::new("mxGraphModel");
+    for (key, value) in [
+        ("grid", "1"),
+        ("gridSize", "10"),
+        ("guides", "1"),
+        ("tooltips", "1"),
+        ("connect", "1"),
+        ("arrows", "1"),
+        ("fold", "1"),
+        ("page", "1"),
+        ("pageScale", "1"),
+    ] {
+        model.push_attribute((key, value));
+    }
+    model.push_attribute(("pageWidth", fmt_num(page_width).as_str()));
+    model.push_attribute(("pageHeight", fmt_num(page_height).as_str()));
+    model.push_attribute(("math", "0"));
+    model.push_attribute(("shadow", "0"));
+    w.write_event(Event::Start(model))?;
+    w.write_event(Event::Start(BytesStart::new("root")))?;
+    cell(w, &[("id", ROOT_CELL)], None)?;
+    cell(w, &[("id", LAYER_CELL), ("parent", ROOT_CELL)], None)?;
+
+    let by_id: HashMap<&NodeId, &Node> = diagram.nodes.iter().map(|n| (&n.id, n)).collect();
+    for node in ordered_nodes(diagram) {
+        let (parent_cell, origin) = match node.parent.as_ref().and_then(|p| by_id.get(p)) {
+            Some(parent) => (node_cell_id(&parent.id), (parent.bounds.x, parent.bounds.y)),
+            None => (LAYER_CELL.to_owned(), (-dx, -dy)),
+        };
+        let b = node.bounds;
+        let geometry =
+            Geometry::Vertex(Rect::new(b.x - origin.0, b.y - origin.1, b.width, b.height));
+        cell(
+            w,
+            &[
+                ("id", &node_cell_id(&node.id)),
+                ("value", &html_label(&node.label)),
+                ("style", &style::node_style(node)),
+                ("vertex", "1"),
+                ("parent", &parent_cell),
+            ],
+            Some(geometry),
+        )?;
+    }
+
+    for edge in &diagram.edges {
+        let id = edge_cell_id(edge);
+        let points: Vec<Point> = edge
+            .waypoints
+            .iter()
+            .map(|p| Point::new(p.x + dx, p.y + dy))
+            .collect();
+        cell(
+            w,
+            &[
+                ("id", &id),
+                ("value", &html_label(edge.label.as_deref().unwrap_or(""))),
+                ("style", &style::edge_style(edge)),
+                ("edge", "1"),
+                ("parent", LAYER_CELL),
+                ("source", &node_cell_id(&edge.source)),
+                ("target", &node_cell_id(&edge.target)),
+            ],
+            Some(Geometry::Edge(&points)),
+        )?;
+        for (at_source, label) in [(true, &edge.source_label), (false, &edge.target_label)] {
+            let Some(label) = label else { continue };
+            let label_id = format!("l-{}-{}", if at_source { "src" } else { "dst" }, edge.id);
+            cell(
+                w,
+                &[
+                    ("id", &label_id),
+                    ("value", &html_label(label)),
+                    ("style", &style::end_label_style(at_source)),
+                    ("vertex", "1"),
+                    ("connectable", "0"),
+                    ("parent", &id),
+                ],
+                Some(Geometry::EndLabel { at_source }),
+            )?;
+        }
+    }
+
+    w.write_event(Event::End(BytesEnd::new("root")))?;
+    w.write_event(Event::End(BytesEnd::new("mxGraphModel")))?;
+    Ok(())
+}
+
+enum Geometry<'a> {
+    /// Parent-relative bounds.
+    Vertex(Rect),
+    /// Absolute bend points.
+    Edge(&'a [Point]),
+    /// Label pinned to one end of its parent edge.
+    EndLabel { at_source: bool },
+}
+
+fn cell<W: Write>(
+    w: &mut Writer<W>,
+    attributes: &[(&str, &str)],
+    geometry: Option<Geometry<'_>>,
+) -> Result<(), Error> {
+    let mut start = BytesStart::new("mxCell");
+    for &attribute in attributes {
+        start.push_attribute(attribute);
+    }
+    let Some(geometry) = geometry else {
+        w.write_event(Event::Empty(start))?;
+        return Ok(());
+    };
+    w.write_event(Event::Start(start))?;
+    let mut geo = BytesStart::new("mxGeometry");
+    match geometry {
+        Geometry::Vertex(r) => {
+            for (key, value) in [
+                ("x", r.x),
+                ("y", r.y),
+                ("width", r.width),
+                ("height", r.height),
+            ] {
+                geo.push_attribute((key, fmt_num(value).as_str()));
+            }
+            geo.push_attribute(("as", "geometry"));
+            w.write_event(Event::Empty(geo))?;
+        }
+        Geometry::Edge(points) => {
+            geo.push_attribute(("relative", "1"));
+            geo.push_attribute(("as", "geometry"));
+            if points.is_empty() {
+                w.write_event(Event::Empty(geo))?;
+            } else {
+                w.write_event(Event::Start(geo))?;
+                let mut array = BytesStart::new("Array");
+                array.push_attribute(("as", "points"));
+                w.write_event(Event::Start(array))?;
+                for p in points {
+                    let mut point = BytesStart::new("mxPoint");
+                    point.push_attribute(("x", fmt_num(p.x).as_str()));
+                    point.push_attribute(("y", fmt_num(p.y).as_str()));
+                    w.write_event(Event::Empty(point))?;
+                }
+                w.write_event(Event::End(BytesEnd::new("Array")))?;
+                w.write_event(Event::End(BytesEnd::new("mxGeometry")))?;
+            }
+        }
+        Geometry::EndLabel { at_source } => {
+            geo.push_attribute(("x", if at_source { "-1" } else { "1" }));
+            geo.push_attribute(("relative", "1"));
+            geo.push_attribute(("as", "geometry"));
+            w.write_event(Event::Start(geo))?;
+            let mut offset = BytesStart::new("mxPoint");
+            offset.push_attribute(("as", "offset"));
+            w.write_event(Event::Empty(offset))?;
+            w.write_event(Event::End(BytesEnd::new("mxGeometry")))?;
+        }
+    }
+    w.write_event(Event::End(BytesEnd::new("mxCell")))?;
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::html_label;
+
+    #[test]
+    fn html_label_escapes_markup_and_breaks_lines() {
+        assert_eq!(
+            html_label("a < b & \"c\"\r\nd"),
+            "a &lt; b &amp; &quot;c&quot;<br>d"
+        );
+    }
+}

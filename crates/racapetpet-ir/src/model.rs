@@ -1,0 +1,402 @@
+use std::fmt;
+
+use crate::geometry::{Point, Rect};
+
+/// Identifier of a node, unique within a diagram (shared namespace with edges).
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct NodeId(pub String);
+
+/// Identifier of an edge, unique within a diagram (shared namespace with nodes).
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct EdgeId(pub String);
+
+macro_rules! id_impls {
+    ($t:ident) => {
+        impl $t {
+            /// The identifier as text.
+            pub fn as_str(&self) -> &str {
+                &self.0
+            }
+        }
+        impl From<&str> for $t {
+            fn from(s: &str) -> Self {
+                Self(s.to_owned())
+            }
+        }
+        impl From<String> for $t {
+            fn from(s: String) -> Self {
+                Self(s)
+            }
+        }
+        impl fmt::Display for $t {
+            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+                f.write_str(&self.0)
+            }
+        }
+    };
+}
+id_impls!(NodeId);
+id_impls!(EdgeId);
+
+/// What the diagram represents; drives back-end conventions (shape libraries, defaults).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum DiagramKind {
+    /// Mermaid flowchart, PlantUML activity.
+    Flowchart,
+    /// Sequence diagram.
+    Sequence,
+    /// UML class diagram.
+    Class,
+    /// State machine.
+    State,
+    /// Entity-relationship diagram.
+    EntityRelationship,
+    /// Component, use case or deployment diagram.
+    Component,
+    /// C4 model diagram.
+    C4,
+    /// Anything else, named by the front end.
+    Other(String),
+}
+
+/// Language a diagram was converted from.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SourceLanguage {
+    /// Mermaid.
+    Mermaid,
+    /// `PlantUML`.
+    PlantUml,
+}
+
+/// Original source text, kept so back ends can embed it for re-editing.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SourceRef {
+    /// Source language.
+    pub language: SourceLanguage,
+    /// Source text, verbatim.
+    pub text: String,
+}
+
+/// Generic node outline. Semantic kinds (UML class, lifeline, C4 element…) are added with the
+/// milestones that need them.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Shape {
+    /// Plain rectangle.
+    Rectangle,
+    /// Rectangle with rounded corners.
+    RoundedRectangle,
+    /// Rectangle with fully rounded ends.
+    Stadium,
+    /// Ellipse (a circle when width equals height).
+    Ellipse,
+    /// Decision diamond.
+    Diamond,
+    /// Hexagon.
+    Hexagon,
+    /// Parallelogram.
+    Parallelogram,
+    /// Database cylinder.
+    Cylinder,
+    /// Titled group that contains other nodes (subgraph, package, boundary…).
+    Container,
+    /// Text without outline.
+    Text,
+}
+
+/// Visual overrides; `None` means "back-end default".
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Style {
+    /// Fill color.
+    pub fill: Option<Color>,
+    /// Stroke color.
+    pub stroke: Option<Color>,
+    /// Stroke width in pixels.
+    pub stroke_width: Option<f64>,
+    /// Text color.
+    pub font_color: Option<Color>,
+    /// Bold text.
+    pub bold: bool,
+    /// Italic text.
+    pub italic: bool,
+}
+
+/// A CSS-style hex color, `#rrggbb`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Color(String);
+
+impl Color {
+    /// Parses `#rgb` or `#rrggbb` (case-insensitive) into the normalized `#rrggbb` form.
+    pub fn hex(s: &str) -> Option<Self> {
+        let digits = s.strip_prefix('#')?;
+        if !digits.chars().all(|c| c.is_ascii_hexdigit()) {
+            return None;
+        }
+        let full = match digits.len() {
+            3 => digits.chars().flat_map(|c| [c, c]).collect(),
+            6 => digits.to_owned(),
+            _ => return None,
+        };
+        Some(Self(format!("#{}", full.to_ascii_lowercase())))
+    }
+
+    /// The normalized `#rrggbb` text.
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+/// A shape placed on the canvas.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Node {
+    /// Unique identifier.
+    pub id: NodeId,
+    /// Enclosing container, if any. Its bounds should contain this node's.
+    pub parent: Option<NodeId>,
+    /// Outline.
+    pub shape: Shape,
+    /// Plain-text label; `\n` separates lines.
+    pub label: String,
+    /// Absolute bounds.
+    pub bounds: Rect,
+    /// Visual overrides.
+    pub style: Style,
+}
+
+impl Node {
+    /// Creates a top-level node with the default style.
+    pub fn new(
+        id: impl Into<NodeId>,
+        shape: Shape,
+        label: impl Into<String>,
+        bounds: Rect,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            parent: None,
+            shape,
+            label: label.into(),
+            bounds,
+            style: Style::default(),
+        }
+    }
+
+    /// Sets the enclosing container.
+    #[must_use]
+    pub fn in_container(mut self, parent: impl Into<NodeId>) -> Self {
+        self.parent = Some(parent.into());
+        self
+    }
+
+    /// Sets the style.
+    #[must_use]
+    pub fn with_style(mut self, style: Style) -> Self {
+        self.style = style;
+        self
+    }
+}
+
+/// Arrow head drawn at an edge end.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Arrow {
+    /// No marker.
+    #[default]
+    None,
+    /// Open "V" arrow.
+    Open,
+    /// Filled triangle.
+    Block,
+    /// Hollow triangle (UML generalization).
+    BlockHollow,
+    /// Filled diamond (UML composition).
+    Diamond,
+    /// Hollow diamond (UML aggregation).
+    DiamondHollow,
+    /// Filled circle.
+    Circle,
+    /// Hollow circle.
+    CircleHollow,
+    /// Cross.
+    Cross,
+}
+
+/// Stroke pattern of an edge.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum LineStyle {
+    /// Continuous line.
+    #[default]
+    Solid,
+    /// Dashed line.
+    Dashed,
+    /// Dotted line.
+    Dotted,
+}
+
+/// A connector between two nodes.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Edge {
+    /// Unique identifier.
+    pub id: EdgeId,
+    /// Node the edge starts from.
+    pub source: NodeId,
+    /// Node the edge ends at.
+    pub target: NodeId,
+    /// Intermediate bend points, absolute, endpoints excluded.
+    pub waypoints: Vec<Point>,
+    /// Label at the middle of the edge.
+    pub label: Option<String>,
+    /// Label near the source end (multiplicity, role…).
+    pub source_label: Option<String>,
+    /// Label near the target end.
+    pub target_label: Option<String>,
+    /// Marker at the source end.
+    pub tail: Arrow,
+    /// Marker at the target end.
+    pub head: Arrow,
+    /// Stroke pattern.
+    pub line: LineStyle,
+    /// Visual overrides (fill is ignored).
+    pub style: Style,
+}
+
+impl Edge {
+    /// Creates a solid edge with a filled arrow head and no labels.
+    pub fn new(
+        id: impl Into<EdgeId>,
+        source: impl Into<NodeId>,
+        target: impl Into<NodeId>,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            source: source.into(),
+            target: target.into(),
+            waypoints: Vec::new(),
+            label: None,
+            source_label: None,
+            target_label: None,
+            tail: Arrow::None,
+            head: Arrow::Block,
+            line: LineStyle::Solid,
+            style: Style::default(),
+        }
+    }
+
+    /// Sets the middle label.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+
+    /// Sets the end labels.
+    #[must_use]
+    pub fn with_end_labels(
+        mut self,
+        source: Option<impl Into<String>>,
+        target: Option<impl Into<String>>,
+    ) -> Self {
+        self.source_label = source.map(Into::into);
+        self.target_label = target.map(Into::into);
+        self
+    }
+
+    /// Sets the end markers.
+    #[must_use]
+    pub fn with_arrows(mut self, tail: Arrow, head: Arrow) -> Self {
+        self.tail = tail;
+        self.head = head;
+        self
+    }
+
+    /// Sets the stroke pattern.
+    #[must_use]
+    pub fn with_line(mut self, line: LineStyle) -> Self {
+        self.line = line;
+        self
+    }
+
+    /// Sets the bend points.
+    #[must_use]
+    pub fn with_waypoints(mut self, waypoints: Vec<Point>) -> Self {
+        self.waypoints = waypoints;
+        self
+    }
+}
+
+/// One diagram: what a single draw.io page shows.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Diagram {
+    /// What the diagram represents.
+    pub kind: DiagramKind,
+    /// Title, used as page name.
+    pub title: Option<String>,
+    /// Nodes; containers may appear in any order relative to their children.
+    pub nodes: Vec<Node>,
+    /// Edges.
+    pub edges: Vec<Edge>,
+    /// Original source.
+    pub source: Option<SourceRef>,
+}
+
+impl Diagram {
+    /// Creates an empty diagram.
+    pub fn new(kind: DiagramKind) -> Self {
+        Self {
+            kind,
+            title: None,
+            nodes: Vec::new(),
+            edges: Vec::new(),
+            source: None,
+        }
+    }
+
+    /// Looks a node up by id.
+    pub fn node(&self, id: &NodeId) -> Option<&Node> {
+        self.nodes.iter().find(|n| &n.id == id)
+    }
+
+    /// Bounds of all nodes and waypoints, if the diagram is not empty.
+    pub fn bounds(&self) -> Option<Rect> {
+        let nodes = self.nodes.iter().map(|n| n.bounds);
+        let points = self
+            .edges
+            .iter()
+            .flat_map(|e| e.waypoints.iter().copied())
+            .map(|p| Rect::new(p.x, p.y, 0.0, 0.0));
+        nodes.chain(points).reduce(|a, b| a.union(&b))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn color_parsing() {
+        assert_eq!(Color::hex("#ABC").unwrap().as_str(), "#aabbcc");
+        assert_eq!(Color::hex("#12aB9f").unwrap().as_str(), "#12ab9f");
+        assert!(Color::hex("12ab9f").is_none());
+        assert!(Color::hex("#12ab9").is_none());
+        assert!(Color::hex("#ggg").is_none());
+    }
+
+    #[test]
+    fn bounds_include_waypoints() {
+        let mut d = Diagram::new(DiagramKind::Flowchart);
+        d.nodes.push(Node::new(
+            "a",
+            Shape::Rectangle,
+            "A",
+            Rect::new(0.0, 0.0, 10.0, 10.0),
+        ));
+        d.nodes.push(Node::new(
+            "b",
+            Shape::Rectangle,
+            "B",
+            Rect::new(50.0, 0.0, 10.0, 10.0),
+        ));
+        d.edges
+            .push(Edge::new("e", "a", "b").with_waypoints(vec![Point::new(30.0, 40.0)]));
+        assert_eq!(d.bounds(), Some(Rect::new(0.0, 0.0, 60.0, 40.0)));
+        assert_eq!(Diagram::new(DiagramKind::Class).bounds(), None);
+    }
+}

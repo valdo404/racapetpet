@@ -1,0 +1,22 @@
+[package]
+name = "racapetpet-drawio"
+description = "Writes racapetpet IR diagrams as draw.io (mxfile) documents"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+racapetpet-ir.workspace = true
+quick-xml.workspace = true
+flate2.workspace = true
+base64.workspace = true
+percent-encoding.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+insta.workspace = true
+
+[lints]
+workspace = true
