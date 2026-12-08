@@ -74,6 +74,10 @@ Il n'existe pas de grammaire formelle PlantUML : la référence est le code Java
    proposés en amont.
 4. **Périmètre MVP** : flowchart/activity, sequence, class, state, ER, component/usecase, **C4**.
 5. **Oracle** : les convertisseurs JS de draw.io servent de référence dans les tests.
+6. **Formes libres** : rien ne doit tomber silencieusement en rectangle ; toute forme ou
+   tout élément non sémantique reste fidèle visuellement et éditable (§3.6).
+7. **Interop Mermaid ↔ PlantUML** (après le MVP) : l'IR porte la sémantique indépendamment
+   de la géométrie, pour pouvoir réémettre du texte source (§3.7).
 
 ---
 
@@ -83,7 +87,8 @@ Workspace Cargo :
 
 ```
 crates/
-  racapetpet-ir        # IR de diagramme commun, positionné
+  racapetpet-ir        # IR commun : sémantique + layout optionnel
+  racapetpet-svg       # SVG -> formes libres / primitives (stencils, images)
   racapetpet-drawio    # IR -> mxfile (quick-xml), styles, compression, repli image
   racapetpet-mermaid   # merman -> IR
   racapetpet-plantuml  # fork plantuml-rs -> IR
@@ -194,17 +199,64 @@ Bilan M3/M4/M5 côté Mermaid (classe, état, ER, séquence, C4) :
 - Non repris : positions fines des étiquettes, styles `UpdateElementStyle`/`UpdateRelStyle`
   C4, `classDef` des états, liens `click`, mise en forme markdown riche.
 
+### 3.6 Formes libres et éléments non sémantiques
+
+Cas visés : formes Mermaid sans équivalent (`bolt`, `braces`, `lin-rect`, `icon`, `image`…),
+styles arbitraires, et côté PlantUML sprites, `skinparam`, creole, `rectangle`/`card`/`cloud`
+libres, `salt`, `ditaa`, diagrammes non pris en charge (gantt, mindmap, pie…).
+
+Trois niveaux, du plus au moins sémantique :
+
+1. **Natif** : forme connue → style draw.io dédié (état actuel).
+2. **Libre éditable** : `Shape::Custom { name, drawio: Option<String> }` + `Style::extra`
+   (clés/valeurs passées telles quelles). Ordre de résolution :
+   a. table forme source → forme draw.io existante (`mxgraph.basic.*`, `mxgraph.flowchart.*`,
+      `image`, `cloud`…) ;
+   b. sinon **stencil** : le chemin SVG de la forme (pris dans le SVG de merman /
+      plantuml-rs, joint par id) converti en stencil draw.io (`shape=stencil(...)`, XML
+      compressé) → forme vectorielle exacte, redimensionnable, texte éditable ;
+   c. icônes/images/sprites → `shape=image` (data-URI).
+3. **Primitives** : pour un diagramme sans mapping sémantique, le SVG complet est découpé en
+   primitives draw.io (rect, ellipse, path→stencil, texte, groupes `<g>` → groupes) au lieu
+   d'une image unique. Éditable mais sans sémantique. L'image + `mermaidData`/`plantUmlData`
+   (M6) reste le dernier recours.
+
+Un module commun `racapetpet-svg` (parse SVG → primitives IR, `usvg`/`roxmltree`) sert aux deux
+langages. Chaque repli émet un avertissement nommant l'élément et le niveau utilisé.
+
+### 3.7 Vers Mermaid ↔ PlantUML
+
+Ce que ça impose, à anticiper dès maintenant :
+
+- **Séparer sémantique et géométrie** : `Diagram` = modèle sémantique + `Layout` optionnel
+  (bornes, waypoints). Un diagramme sans layout reste valide (sortie texte) ; l'écrivain
+  draw.io exige un layout ou en calcule un.
+- **Modèles par famille** là où le graphe ne suffit pas, surtout la **séquence** : participants
+  ordonnés, messages ordonnés, activations, fragments en arbre (`alt`/`else`/`loop`…). Aujourd'hui
+  ces informations ne sont que géométriques (frames, y des messages) : à remonter du sémantique
+  de merman, pas du layout.
+- **Attributs non portables** conservés dans `extensions: Map<lang, …>` (ex. `skinparam`,
+  `classDef`, directives Mermaid) pour un aller-retour sans perte dans un même langage.
+- **Émetteurs texte** : `racapetpet-mermaid::emit` et `racapetpet-plantuml::emit` (IR → source),
+  avec rapport de pertes (ce qui ne s'exprime pas dans la cible).
+- **Lecture draw.io** (plus tard) : mxfile → IR, pour draw.io → Mermaid/PlantUML, au moins
+  pour les fichiers produits par racapetpet (ids et styles connus).
+- Tests : aller-retour `source → IR → source → IR` égal sur le sémantique ; croisé
+  Mermaid → PlantUML → rendu, comparaison d'invariants (nœuds, liens, étiquettes).
+
 ## 4. Jalons
 
 | # | Contenu | Critère de sortie |
 |---|---|---|
 | M0 ✅ | Workspace, CI (fmt, clippy, test), submodules, `racapetpet-ir`, écrivain draw.io minimal (vertex/edge/geometry, compression) | Un `.drawio` écrit à la main en IR s'ouvre dans draw.io (`examples/m0-sample*.drawio`, ouverture à confirmer à la main) |
 | M1 ✅ | Mermaid flowchart (formes, subgraphs, styles de liens, `classDef`/`style`) | Les 108 exemples flowchart de la doc Mermaid 12.4.1 convertis, snapshots stables (voir §3.3) |
+| M1.5 | Refonte IR : sémantique/layout séparés, modèle séquence ordonné, `Shape::Custom` + `Style::extra`, formes Mermaid manquantes via table draw.io puis stencils SVG | Plus aucun repli rectangle silencieux sur les 237 exemples Mermaid |
 | M2 | Fork plantuml-rs + extraction positionnée ; PlantUML activity + class | Idem sur les fixtures plantuml-rs |
 | M3 (Mermaid ✅) | Sequence (les deux langages) : lifelines, messages, activations, fragments, notes | Oracle : mêmes participants/messages que draw.io |
 | M4 (Mermaid ✅, + classe) | State, ER (Mermaid), component/usecase (PlantUML) | idem |
 | M5 (Mermaid ✅) | C4 (Mermaid `C4Context`… et C4-PlantUML via stdlib) | Shapes C4 natives draw.io |
-| M6 | Repli image SVG + `mermaidData`/`plantUmlData`, extraction Markdown, binaire release | Tous les types non pris en charge produisent une image ré-éditable |
+| M6 | Niveau primitives SVG (`racapetpet-svg`) puis repli image SVG + `mermaidData`/`plantUmlData`, extraction Markdown, binaire release | Tous les types non pris en charge produisent une image ré-éditable |
+| M7 | Émetteurs Mermaid et PlantUML (IR → texte), rapport de pertes, aller-retour testé ; lecture draw.io en option | Conversion croisée flowchart/séquence/classe/état |
 
 ---
 
