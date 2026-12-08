@@ -183,9 +183,10 @@ traduction. Deux sources, croisées :
   étiquette centrale et étiquettes d'extrémité à leur position (`offset` relatif au milieu du
   tracé), rayon d'angle (`absoluteArcSize`), zone de texte (`spacing*` depuis `labelBounds`),
   relations C4 depuis leurs points de départ/arrivée.
-- Apparence depuis le SVG rendu par merman, styles résolus par un moteur CSS maison
-  (`racapetpet-svg` : sélecteurs, spécificité, `!important`, style inline, attributs de
-  présentation, héritage, `em`/`%`) : couleurs du thème (hex, `rgb[a]`, `hsl[a]`, noms CSS,
+- Apparence depuis le SVG rendu par merman, styles résolus dans `racapetpet-svg` :
+  analyse `cssparser`, sélecteurs et spécificité `selectors` (Servo), couleurs
+  `cssparser-color` ; seuls la cascade (`!important`, style inline, attributs de
+  présentation), l'héritage et `em`/`%` sont propres au projet : couleurs du thème (hex, `rgb[a]`, `hsl[a]`, noms CSS,
   alpha composé sur blanc), épaisseurs, motifs de tirets (motifs Mermaid « dimensionnés au
   tracé » ramenés à leur unité), ombre, opacité, police (famille, taille, couleur, graisse,
   style, alignement), fond d'étiquette, rayon CSS `rx`. Les labels HTML (`foreignObject`)

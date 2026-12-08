@@ -11,6 +11,10 @@ publish.workspace = true
 racapetpet-ir.workspace = true
 roxmltree.workspace = true
 svgtypes.workspace = true
+selectors.workspace = true
+cssparser.workspace = true
+cssparser-color.workspace = true
+precomputed-hash.workspace = true
 
 [lints]
 workspace = true

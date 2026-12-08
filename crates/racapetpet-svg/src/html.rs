@@ -62,8 +62,8 @@ fn kept_style(node: Node<'_, '_>) -> String {
         .map(crate::css::parse_declarations)
         .unwrap_or_default()
         .into_iter()
-        .filter(|(name, _, _)| KEPT_STYLES.contains(&name.as_str()))
-        .map(|(name, value, _)| format!("{name}: {value}"))
+        .filter(|d| KEPT_STYLES.contains(&d.name.as_str()))
+        .map(|d| format!("{}: {}", d.name, d.value))
         .collect::<Vec<_>>()
         .join("; ")
 }
