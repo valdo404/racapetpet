@@ -1,0 +1,34 @@
+---
+source: crates/racapetpet-mermaid/tests/diagram_types.rs
+expression: "common::convert_fixture(path)"
+input_file: crates/racapetpet-mermaid/tests/fixtures/class/004.mmd
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="racapetpet" agent="racapetpet/0.1.0" compressed="false">
+  <diagram id="page-1" name="Bank example">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n-BankAccount" value="BankAccount" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="182.69" height="177" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-BankAccount-s0r0" value="+String owner" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-BankAccount">
+          <mxGeometry x="0" y="26" width="182.69" height="35.75" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-BankAccount-s0r1" value="+Bigdecimal balance" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-BankAccount">
+          <mxGeometry x="0" y="61.75" width="182.69" height="35.75" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-BankAccount-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-BankAccount">
+          <mxGeometry x="0" y="97.5" width="182.69" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-BankAccount-s1r0" value="+deposit(amount)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-BankAccount">
+          <mxGeometry x="0" y="105.5" width="182.69" height="35.75" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-BankAccount-s1r1" value="+withdrawal(amount)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-BankAccount">
+          <mxGeometry x="0" y="141.25" width="182.69" height="35.75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

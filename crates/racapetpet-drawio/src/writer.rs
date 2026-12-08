@@ -5,6 +5,7 @@ use quick_xml::Writer;
 use quick_xml::events::{BytesDecl, BytesEnd, BytesStart, BytesText, Event};
 use racapetpet_ir::{Diagram, Edge, Node, NodeId, Point, Rect};
 
+use crate::content::{children, html_label, node_value};
 use crate::num::fmt_num;
 use crate::{Error, codec, style};
 
@@ -102,23 +103,6 @@ fn edge_cell_id(edge: &Edge) -> String {
     format!("e-{}", edge.id)
 }
 
-/// Escapes plain text for a `html=1` label: markup characters, then line breaks as `<br>`.
-fn html_label(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    for c in text.chars() {
-        match c {
-            '&' => out.push_str("&amp;"),
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
-            '"' => out.push_str("&quot;"),
-            '\n' => out.push_str("<br>"),
-            '\r' => {}
-            c => out.push(c),
-        }
-    }
-    out
-}
-
 /// Parents before children, otherwise in input order.
 fn ordered_nodes(diagram: &Diagram) -> Vec<&Node> {
     let by_id: HashMap<&NodeId, &Node> = diagram.nodes.iter().map(|n| (&n.id, n)).collect();
@@ -134,6 +118,49 @@ fn ordered_nodes(diagram: &Diagram) -> Vec<&Node> {
     let mut nodes: Vec<(usize, &Node)> = diagram.nodes.iter().map(|n| (depth(n), n)).collect();
     nodes.sort_by_key(|(depth, _)| *depth);
     nodes.into_iter().map(|(_, n)| n).collect()
+}
+
+fn write_nodes<W: Write>(
+    w: &mut Writer<W>,
+    diagram: &Diagram,
+    (dx, dy): (f64, f64),
+) -> Result<(), Error> {
+    let by_id: HashMap<&NodeId, &Node> = diagram.nodes.iter().map(|n| (&n.id, n)).collect();
+    for node in ordered_nodes(diagram) {
+        let (parent_cell, origin) = match node.parent.as_ref().and_then(|p| by_id.get(p)) {
+            Some(parent) => (node_cell_id(&parent.id), (parent.bounds.x, parent.bounds.y)),
+            None => (LAYER_CELL.to_owned(), (-dx, -dy)),
+        };
+        let b = node.bounds;
+        let geometry =
+            Geometry::Vertex(Rect::new(b.x - origin.0, b.y - origin.1, b.width, b.height));
+        let id = node_cell_id(&node.id);
+        cell(
+            w,
+            &[
+                ("id", &id),
+                ("value", &node_value(node)),
+                ("style", &style::node_style(node)),
+                ("vertex", "1"),
+                ("parent", &parent_cell),
+            ],
+            Some(geometry),
+        )?;
+        for child in children(node) {
+            cell(
+                w,
+                &[
+                    ("id", &format!("{id}-{}", child.suffix)),
+                    ("value", &child.value),
+                    ("style", child.style),
+                    ("vertex", "1"),
+                    ("parent", &id),
+                ],
+                Some(Geometry::Vertex(child.bounds)),
+            )?;
+        }
+    }
+    Ok(())
 }
 
 fn write_model<W: Write>(
@@ -174,27 +201,7 @@ fn write_model<W: Write>(
     cell(w, &[("id", ROOT_CELL)], None)?;
     cell(w, &[("id", LAYER_CELL), ("parent", ROOT_CELL)], None)?;
 
-    let by_id: HashMap<&NodeId, &Node> = diagram.nodes.iter().map(|n| (&n.id, n)).collect();
-    for node in ordered_nodes(diagram) {
-        let (parent_cell, origin) = match node.parent.as_ref().and_then(|p| by_id.get(p)) {
-            Some(parent) => (node_cell_id(&parent.id), (parent.bounds.x, parent.bounds.y)),
-            None => (LAYER_CELL.to_owned(), (-dx, -dy)),
-        };
-        let b = node.bounds;
-        let geometry =
-            Geometry::Vertex(Rect::new(b.x - origin.0, b.y - origin.1, b.width, b.height));
-        cell(
-            w,
-            &[
-                ("id", &node_cell_id(&node.id)),
-                ("value", &html_label(&node.label)),
-                ("style", &style::node_style(node)),
-                ("vertex", "1"),
-                ("parent", &parent_cell),
-            ],
-            Some(geometry),
-        )?;
-    }
+    write_nodes(w, diagram, (dx, dy))?;
 
     for edge in &diagram.edges {
         let id = edge_cell_id(edge);
@@ -208,7 +215,7 @@ fn write_model<W: Write>(
             &[
                 ("id", &id),
                 ("value", &html_label(edge.label.as_deref().unwrap_or(""))),
-                ("style", &style::edge_style(edge)),
+                ("style", &style::edge_style(edge, &diagram.kind)),
                 ("edge", "1"),
                 ("parent", LAYER_CELL),
                 ("source", &node_cell_id(&edge.source)),
@@ -309,17 +316,4 @@ fn cell<W: Write>(
     }
     w.write_event(Event::End(BytesEnd::new("mxCell")))?;
     Ok(())
-}
-
-#[cfg(test)]
-mod tests {
-    use super::html_label;
-
-    #[test]
-    fn html_label_escapes_markup_and_breaks_lines() {
-        assert_eq!(
-            html_label("a < b & \"c\"\r\nd"),
-            "a &lt; b &amp; &quot;c&quot;<br>d"
-        );
-    }
 }

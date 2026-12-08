@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="racapetpet" agent="racapetpet/0.1.0" compressed="false">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n-frame-7" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=none;width=50;height=20;" vertex="1" parent="1">
+          <mxGeometry x="84" y="242" width="226" height="182" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-frame-7-condition" value="[cached]" style="text;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="139" y="242" width="166" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-frame-7-section-9" value="[fresh]" style="line;strokeWidth=1;dashed=1;dashPattern=8 4;fillColor=none;labelPosition=center;verticalLabelPosition=bottom;align=left;verticalAlign=top;spacingLeft=6;html=1;" vertex="1" parent="1">
+          <mxGeometry x="84" y="337" width="226" height="2" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-User" value="User" style="shape=umlLifeline;perimeter=lifelinePerimeter;participant=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="150" height="473" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-API" value="API" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+          <mxGeometry x="220" y="20" width="150" height="473" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-DB" value="DB" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+          <mxGeometry x="420" y="20" width="150" height="473" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-note-13" value="read replica" style="shape=note;size=14;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="270" y="434" width="250" height="39" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-activation-0" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;" vertex="1" parent="n-API">
+          <mxGeometry x="70" y="120" width="10" height="274" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-activation-1" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;" vertex="1" parent="n-DB">
+          <mxGeometry x="70" y="168" width="10" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-msg-1" value="1. GET /orders" style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-User" target="n-API">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="190" y="140"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-msg-3" value="2. SELECT" style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-API" target="n-DB">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="392" y="186"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-msg-5" value="3. rows" style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-DB" target="n-API">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="398" y="232"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-msg-8" value="4. 304" style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-API" target="n-User">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="196" y="323"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-msg-10" value="5. 200 JSON" style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-API" target="n-User">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="196" y="414"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

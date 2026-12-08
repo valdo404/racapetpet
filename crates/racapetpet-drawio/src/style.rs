@@ -3,8 +3,11 @@
 
 use std::fmt::Write;
 
-use racapetpet_ir::{Arrow, Edge, LineStyle, Node, Shape, Style};
+use racapetpet_ir::{
+    Arrow, C4Kind, DiagramKind, Edge, LifelineKind, LineStyle, Node, Shape, Style,
+};
 
+use crate::content::header_height;
 use crate::num::fmt_num;
 
 /// Ordered `key=value;` list. Keys are appended in insertion order, which keeps output stable.
@@ -27,6 +30,7 @@ impl StyleBuilder {
 }
 
 fn base_shape(shape: Shape) -> &'static str {
+    #[allow(clippy::match_same_arms)]
     match shape {
         Shape::Rectangle => "rounded=0;whiteSpace=wrap;html=1;",
         Shape::RoundedRectangle => "rounded=1;whiteSpace=wrap;html=1;",
@@ -76,6 +80,21 @@ fn base_shape(shape: Shape) -> &'static str {
         Shape::FilledCircle => "ellipse;fillColor=#000000;html=1;",
         Shape::CrossedCircle => "shape=mxgraph.flowchart.summing_function;whiteSpace=wrap;html=1;",
         Shape::Cloud => "ellipse;shape=cloud;whiteSpace=wrap;html=1;",
+        Shape::Note => {
+            "shape=note;size=14;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;"
+        }
+        Shape::FinalState => "ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;",
+        Shape::Activation => {
+            "html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;"
+        }
+        Shape::Separator => {
+            "line;strokeWidth=1;dashed=1;dashPattern=8 4;fillColor=none;labelPosition=center;verticalLabelPosition=bottom;align=left;verticalAlign=top;spacingLeft=6;html=1;"
+        }
+        Shape::C4Boundary => {
+            "rounded=1;whiteSpace=wrap;html=1;dashed=1;arcSize=2;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;spacing=10;dashPattern=8 4;container=1;collapsible=0;"
+        }
+        // Built in `node_style`.
+        Shape::Compartments | Shape::Lifeline { .. } | Shape::Frame | Shape::C4 { .. } => "",
     }
 }
 
@@ -101,12 +120,95 @@ fn apply_common(builder: &mut StyleBuilder, style: &Style, with_fill: bool) {
 
 /// Style of a vertex cell.
 pub(crate) fn node_style(node: &Node) -> String {
-    let mut builder = StyleBuilder::base(base_shape(node.shape));
+    let base = match node.shape {
+        Shape::Compartments => format!(
+            "swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize={};horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;",
+            fmt_num(header_height(node))
+        ),
+        Shape::Lifeline { kind, header } => {
+            let participant = match kind {
+                LifelineKind::Box => "",
+                LifelineKind::Actor => "participant=umlActor;",
+                LifelineKind::Boundary => "participant=umlBoundary;",
+                LifelineKind::Control => "participant=umlControl;",
+                LifelineKind::Entity => "participant=umlEntity;",
+            };
+            let label = if kind == LifelineKind::Box {
+                ""
+            } else {
+                "verticalLabelPosition=bottom;verticalAlign=top;"
+            };
+            format!(
+                "shape=umlLifeline;perimeter=lifelinePerimeter;{participant}{label}whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={{\"curved\":0,\"rounded\":0}};size={header};"
+            )
+        }
+        Shape::Frame => {
+            // The operator sits in the tab; size it to the text.
+            #[expect(clippy::cast_precision_loss, reason = "short labels")]
+            let tab = (node.label.chars().count() as f64)
+                .mul_add(7.0, 20.0)
+                .max(50.0);
+            format!(
+                "shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=none;width={};height=20;",
+                fmt_num(tab)
+            )
+        }
+        Shape::C4 { kind, external } => c4_style(kind, external).to_owned(),
+        shape => base_shape(shape).to_owned(),
+    };
+    let mut builder = StyleBuilder::base(&base);
     apply_common(&mut builder, &node.style, true);
     if node.style.dashed {
         builder.set("dashed", 1);
     }
     builder.finish()
+}
+
+/// draw.io's C4 library styles (`Sidebar-C4.js`); external elements are grey.
+fn c4_style(kind: C4Kind, external: bool) -> &'static str {
+    let (internal, outside) = match kind {
+        C4Kind::Person => (
+            "html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;",
+            "html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#6C6477;strokeColor=#4D4D4D;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;",
+        ),
+        C4Kind::System | C4Kind::Node => (
+            "rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;",
+            "rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;",
+        ),
+        C4Kind::SystemDb => (
+            "shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;strokeColor=#0D5091;",
+            "shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;strokeColor=#736782;",
+        ),
+        C4Kind::SystemQueue => (
+            "shape=cylinder3;size=15;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;strokeColor=#0D5091;",
+            "shape=cylinder3;size=15;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;strokeColor=#736782;",
+        ),
+        C4Kind::Container => (
+            "rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;",
+            "rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#B3B3B3;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#8C8C8C;",
+        ),
+        C4Kind::ContainerDb => (
+            "shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#23A2D9;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;",
+            "shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#B3B3B3;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#8C8C8C;",
+        ),
+        C4Kind::ContainerQueue => (
+            "shape=cylinder3;size=15;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#23A2D9;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;",
+            "shape=cylinder3;size=15;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#B3B3B3;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#8C8C8C;",
+        ),
+        C4Kind::Component => (
+            "rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#63BEF2;fontColor=#ffffff;align=center;arcSize=6;strokeColor=#2086C9;",
+            "rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#CCCCCC;fontColor=#ffffff;align=center;arcSize=6;strokeColor=#A6A6A6;",
+        ),
+        C4Kind::ComponentDb => (
+            "shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#63BEF2;fontColor=#ffffff;align=center;strokeColor=#2086C9;",
+            "shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#CCCCCC;fontColor=#ffffff;align=center;strokeColor=#A6A6A6;",
+        ),
+        C4Kind::ComponentQueue => (
+            "shape=cylinder3;size=15;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#63BEF2;fontColor=#ffffff;align=center;strokeColor=#2086C9;",
+            "shape=cylinder3;size=15;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#CCCCCC;fontColor=#ffffff;align=center;strokeColor=#A6A6A6;",
+        ),
+    };
+    if external { outside } else { internal }
 }
 
 /// draw.io marker name and fill flag.
@@ -121,12 +223,26 @@ fn marker(arrow: Arrow) -> (&'static str, bool) {
         Arrow::Circle => ("oval", true),
         Arrow::CircleHollow => ("oval", false),
         Arrow::Cross => ("cross", false),
+        Arrow::ErOne => ("ERmandOne", false),
+        Arrow::ErZeroOrOne => ("ERzeroToOne", false),
+        Arrow::ErOneOrMore => ("ERoneToMany", false),
+        Arrow::ErZeroOrMore => ("ERzeroToMany", false),
     }
 }
 
 /// Style of an edge cell.
-pub(crate) fn edge_style(edge: &Edge) -> String {
-    let mut builder = StyleBuilder::base("edgeStyle=none;rounded=0;html=1;");
+pub(crate) fn edge_style(edge: &Edge, kind: &DiagramKind) -> String {
+    let base = match kind {
+        // draw.io's C4 relationship look.
+        DiagramKind::C4 => {
+            "edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;"
+        }
+        _ => "edgeStyle=none;rounded=0;html=1;",
+    };
+    let mut builder = StyleBuilder::base(base);
+    if edge.label_above {
+        builder.set("verticalAlign", "bottom");
+    }
     if edge.curved {
         builder.set("curved", 1);
     }
@@ -186,7 +302,7 @@ mod tests {
             .with_arrows(Arrow::DiamondHollow, Arrow::BlockHollow)
             .with_line(LineStyle::Dotted);
         assert_eq!(
-            edge_style(&edge),
+            edge_style(&edge, &DiagramKind::Flowchart),
             "edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=0;startArrow=diamondThin;startFill=0;dashed=1;dashPattern=1 4;"
         );
     }

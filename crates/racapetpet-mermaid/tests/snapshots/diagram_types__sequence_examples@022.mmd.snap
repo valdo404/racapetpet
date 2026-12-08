@@ -1,0 +1,22 @@
+---
+source: crates/racapetpet-mermaid/tests/diagram_types.rs
+expression: "common::convert_fixture(path)"
+input_file: crates/racapetpet-mermaid/tests/fixtures/sequence/022.mmd
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="racapetpet" agent="racapetpet/0.1.0" compressed="false">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n-John" value="John" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="150" height="143" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-note-0" value="Text in note" style="shape=note;size=14;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="120" y="104" width="150" height="39" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

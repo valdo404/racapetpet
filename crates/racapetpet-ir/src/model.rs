@@ -141,6 +141,135 @@ pub enum Shape {
     CrossedCircle,
     /// Cloud.
     Cloud,
+    /// Sticky note with a folded corner.
+    Note,
+    /// Bull's-eye (UML final state).
+    FinalState,
+    /// Box with a header and compartments ([`Detail::Compartments`]): UML class, ER entity.
+    Compartments,
+    /// Sequence-diagram participant: header box (or stick figure) and a dashed life line
+    /// down to the bottom of the bounds. A container for its activations.
+    Lifeline {
+        /// Header figure.
+        kind: LifelineKind,
+        /// Height of the header in pixels.
+        header: u32,
+    },
+    /// Activation bar on a life line.
+    Activation,
+    /// Combined fragment (`loop`, `alt`, `opt`…); the label is the operator, drawn in the tab.
+    Frame,
+    /// Dashed horizontal divider (fragment operand, concurrent region); label below the line.
+    Separator,
+    /// C4 model element; name in the label, the rest in [`Detail::C4`].
+    C4 {
+        /// Element kind.
+        kind: C4Kind,
+        /// Outside the system being described.
+        external: bool,
+    },
+    /// C4 boundary (enterprise, system, container); a container.
+    C4Boundary,
+}
+
+impl Shape {
+    /// Whether nodes may have this node as parent.
+    pub fn is_container(self) -> bool {
+        matches!(
+            self,
+            Shape::Container | Shape::Lifeline { .. } | Shape::C4Boundary
+        )
+    }
+}
+
+/// Header of a sequence-diagram life line.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum LifelineKind {
+    /// Labelled box.
+    #[default]
+    Box,
+    /// Stick figure.
+    Actor,
+    /// UML boundary symbol.
+    Boundary,
+    /// UML control symbol.
+    Control,
+    /// UML entity symbol.
+    Entity,
+}
+
+/// C4 element kinds.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum C4Kind {
+    /// Person.
+    Person,
+    /// Software system.
+    System,
+    /// Software system, as a database.
+    SystemDb,
+    /// Software system, as a queue.
+    SystemQueue,
+    /// Container.
+    Container,
+    /// Container, as a database.
+    ContainerDb,
+    /// Container, as a queue.
+    ContainerQueue,
+    /// Component.
+    Component,
+    /// Component, as a database.
+    ComponentDb,
+    /// Component, as a queue.
+    ComponentQueue,
+    /// Deployment node.
+    Node,
+}
+
+/// One line of text with inline emphasis.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct TextLine {
+    /// Plain text.
+    pub text: String,
+    /// Bold.
+    pub bold: bool,
+    /// Italic (UML abstract).
+    pub italic: bool,
+    /// Underlined (UML static, primary key).
+    pub underline: bool,
+}
+
+impl TextLine {
+    /// Plain line without emphasis.
+    pub fn plain(text: impl Into<String>) -> Self {
+        Self {
+            text: text.into(),
+            ..Self::default()
+        }
+    }
+}
+
+/// Content beyond the label, for semantic shapes.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub enum Detail {
+    /// Nothing more than the label.
+    #[default]
+    None,
+    /// Header (stereotype above the label) and compartments of lines, top to bottom.
+    Compartments {
+        /// Stereotype without guillemets (`interface`, `abstract`…).
+        stereotype: Option<String>,
+        /// Compartments; an empty one is still drawn.
+        sections: Vec<Vec<TextLine>>,
+    },
+    /// C4 element or boundary text.
+    C4 {
+        /// Type shown in brackets (`Person`, `Container`, `System Boundary`…).
+        type_label: String,
+        /// Technology.
+        technology: Option<String>,
+        /// Description.
+        description: Option<String>,
+    },
 }
 
 /// Visual overrides; `None` means "back-end default".
@@ -202,6 +331,8 @@ pub struct Node {
     pub bounds: Rect,
     /// Visual overrides.
     pub style: Style,
+    /// Content beyond the label.
+    pub detail: Detail,
 }
 
 impl Node {
@@ -219,6 +350,7 @@ impl Node {
             label: label.into(),
             bounds,
             style: Style::default(),
+            detail: Detail::None,
         }
     }
 
@@ -233,6 +365,13 @@ impl Node {
     #[must_use]
     pub fn with_style(mut self, style: Style) -> Self {
         self.style = style;
+        self
+    }
+
+    /// Sets the detail.
+    #[must_use]
+    pub fn with_detail(mut self, detail: Detail) -> Self {
+        self.detail = detail;
         self
     }
 }
@@ -259,6 +398,14 @@ pub enum Arrow {
     CircleHollow,
     /// Cross.
     Cross,
+    /// ER: exactly one (`||`).
+    ErOne,
+    /// ER: zero or one (`|o`).
+    ErZeroOrOne,
+    /// ER: one or more (`|{`).
+    ErOneOrMore,
+    /// ER: zero or more (`o{`).
+    ErZeroOrMore,
 }
 
 /// Stroke pattern of an edge.
@@ -298,6 +445,8 @@ pub struct Edge {
     pub line: LineStyle,
     /// Smooth the path through its waypoints instead of drawing straight segments.
     pub curved: bool,
+    /// Put the middle label above the line instead of on it (sequence messages).
+    pub label_above: bool,
     /// Visual overrides (fill is ignored).
     pub style: Style,
 }
@@ -321,6 +470,7 @@ impl Edge {
             head: Arrow::Block,
             line: LineStyle::Solid,
             curved: false,
+            label_above: false,
             style: Style::default(),
         }
     }

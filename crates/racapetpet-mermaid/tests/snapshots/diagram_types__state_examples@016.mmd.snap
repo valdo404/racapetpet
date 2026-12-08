@@ -1,0 +1,55 @@
+---
+source: crates/racapetpet-mermaid/tests/diagram_types.rs
+expression: "common::convert_fixture(path)"
+input_file: crates/racapetpet-mermaid/tests/fixtures/state/016.mmd
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="racapetpet" agent="racapetpet/0.1.0" compressed="false">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n-State1" value="The state with a note" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="92" y="27" width="136" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-State1----note-0" value="Important information! You can write&lt;br&gt;            notes." style="shape=note;size=14;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="20" y="192" width="150" height="114" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-State2" value="State2" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="305" y="230.5" width="136" height="37" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-State2----note-2" value="This is the note to the left." style="shape=note;size=14;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="363" y="20" width="150" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-State1-State1----note-0" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-State1" target="n-State1----note-0">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="95" y="117"/>
+              <mxPoint x="95" y="142"/>
+              <mxPoint x="95" y="167"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-edge1" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-State1" target="n-State2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="266.5" y="117"/>
+              <mxPoint x="266.5" y="142"/>
+              <mxPoint x="266.5" y="167"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-State2----note-2-State2" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-State2----note-2" target="n-State2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="438" y="117"/>
+              <mxPoint x="438" y="142"/>
+              <mxPoint x="438" y="167"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,4 +1,5 @@
-//! Lowers Mermaid diagrams into [`racapetpet_ir::Diagram`]s.
+//! Lowers Mermaid diagrams into [`racapetpet_ir::Diagram`]s: flowchart, class, state,
+//! entity-relationship, sequence and C4.
 //!
 //! [merman](https://github.com/Latias94/merman) parses and lays the source out (Mermaid 12.4.1
 //! semantics, dagre layout, deterministic text measurement). Its layout snapshot carries the
@@ -10,10 +11,15 @@
 //! assert_eq!(conversion.diagram.edges.len(), 1);
 //! ```
 
+mod c4;
+mod class;
 mod css;
+mod er;
 mod flowchart;
 mod label;
+mod sequence;
 mod snapshot;
+mod state;
 
 use racapetpet_ir::{Diagram, SourceLanguage, SourceRef};
 
@@ -52,6 +58,11 @@ pub fn convert(source: &str) -> Result<Conversion, Error> {
     let snapshot = snapshot::Snapshot::render(source)?;
     let mut conversion = match snapshot.meta.diagram_type.as_str() {
         "flowchart-v2" | "flowchart" | "graph" => flowchart::lower(&snapshot)?,
+        "classDiagram" | "class" => class::lower(&snapshot)?,
+        "stateDiagram" | "state" => state::lower(&snapshot)?,
+        "er" | "erDiagram" => er::lower(&snapshot)?,
+        "sequence" | "sequenceDiagram" => sequence::lower(&snapshot)?,
+        "c4" => c4::lower(&snapshot)?,
         other => return Err(Error::Unsupported(other.to_owned())),
     };
     conversion.diagram.title = snapshot.meta.title.clone().filter(|t| !t.is_empty());

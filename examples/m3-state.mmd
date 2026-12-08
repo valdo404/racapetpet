@@ -1,0 +1,10 @@
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Running : start
+  state Running {
+    [*] --> Working
+    Working --> Paused : pause
+    Paused --> Working : resume
+  }
+  Running --> Idle : stop
+  Running --> [*] : crash

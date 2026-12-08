@@ -63,3 +63,54 @@ pub(crate) struct Point {
     pub x: f64,
     pub y: f64,
 }
+
+/// Layout payload shared by the dagre-based families (flowchart, class, state, ER).
+#[derive(Debug, Deserialize)]
+pub(crate) struct GraphLayout {
+    pub nodes: Vec<LayoutNode>,
+    pub edges: Vec<LayoutEdge>,
+}
+
+/// Position is the center of the node, as dagre reports it.
+#[derive(Debug, Deserialize)]
+pub(crate) struct LayoutNode {
+    pub id: String,
+    pub x: f64,
+    pub y: f64,
+    pub width: f64,
+    pub height: f64,
+    #[serde(default)]
+    pub is_cluster: bool,
+}
+
+impl LayoutNode {
+    pub fn bounds(&self) -> racapetpet_ir::Rect {
+        racapetpet_ir::Rect::from_center(self.x, self.y, self.width, self.height)
+    }
+}
+
+#[derive(Debug, Deserialize)]
+pub(crate) struct LayoutEdge {
+    pub id: String,
+    #[serde(default)]
+    pub from: Option<String>,
+    #[serde(default)]
+    pub to: Option<String>,
+    #[serde(default)]
+    pub points: Vec<Point>,
+    #[serde(default)]
+    pub start_marker: Option<String>,
+    #[serde(default)]
+    pub end_marker: Option<String>,
+}
+
+/// Route without its endpoints, which lie on the node outlines: draw.io computes its own.
+pub(crate) fn inner_points(points: &[Point]) -> Vec<racapetpet_ir::Point> {
+    if points.len() <= 2 {
+        return Vec::new();
+    }
+    points[1..points.len() - 1]
+        .iter()
+        .map(|p| racapetpet_ir::Point::new(p.x, p.y))
+        .collect()
+}

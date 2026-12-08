@@ -1,0 +1,40 @@
+---
+source: crates/racapetpet-mermaid/tests/diagram_types.rs
+expression: "common::convert_fixture(path)"
+input_file: crates/racapetpet-mermaid/tests/fixtures/c4/005.mmd
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="racapetpet" agent="racapetpet/0.1.0" compressed="false">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n-b" value="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;API Application&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[CONTAINER]&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;arcSize=2;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;spacing=10;dashPattern=8 4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="288.52" width="632" height="259.76" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-c4" value="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Database&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Container]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Stores user registration information, hashed authentication credentials, access logs, etc.&lt;/font&gt;&lt;/div&gt;" style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#23A2D9;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="216" height="162.52" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-c1" value="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Single-Page Application&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Container]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Provides all of the Internet banking functionality to customers via their web browser.&lt;/font&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;" vertex="1" parent="1">
+          <mxGeometry x="336" y="20" width="216" height="110.83" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-c3" value="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Security Component&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Component]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Provides functionality Related to signing in, changing passwords, etc.&lt;/font&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#63BEF2;fontColor=#ffffff;align=center;arcSize=6;strokeColor=#2086C9;" vertex="1" parent="n-b">
+          <mxGeometry x="50" y="100" width="216" height="98.21" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-c2" value="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Sign In Controller&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Component]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Allows users to sign in to the Internet Banking System.&lt;/font&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#63BEF2;fontColor=#ffffff;align=center;arcSize=6;strokeColor=#2086C9;" vertex="1" parent="n-b">
+          <mxGeometry x="366" y="100" width="216" height="109.76" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-rel-c1-c2-0" value="1: Submits credentials to&lt;br&gt;[JSON/HTTPS]" style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-c1" target="n-c2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-rel-c2-c3-0" value="2: Calls isAuthenticated() on" style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-c2" target="n-c3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-rel-c3-c4-0" value="3: select * from users where username = ?&lt;br&gt;[JDBC]" style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-c3" target="n-c4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

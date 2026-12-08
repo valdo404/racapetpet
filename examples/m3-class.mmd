@@ -1,0 +1,12 @@
+classDiagram
+  class Animal {
+    <<interface>>
+    +String name
+    +eat()* void
+  }
+  class Dog {
+    +bark() void
+  }
+  Animal <|-- Dog
+  Dog "1" *-- "4" Leg : has
+  Dog ..> Food : eats

@@ -2,44 +2,16 @@
 //! (`specs/mermaid/packages/mermaid/src/docs/syntax/flowchart.md`, extracted to
 //! `tests/fixtures/flowchart/`) and checks the result.
 
-use racapetpet_drawio::Options;
-use racapetpet_ir::{Arrow, Diagram, LineStyle, Rect, Shape};
+mod common;
 
-/// Children must sit inside their container; 1 px of slack for rounding.
-fn assert_contained(diagram: &Diagram, name: &str) {
-    let inside = |inner: &Rect, outer: &Rect| {
-        inner.x >= outer.x - 1.0
-            && inner.y >= outer.y - 1.0
-            && inner.right() <= outer.right() + 1.0
-            && inner.bottom() <= outer.bottom() + 1.0
-    };
-    for node in &diagram.nodes {
-        let Some(parent) = node.parent.as_ref().and_then(|p| diagram.node(p)) else {
-            continue;
-        };
-        assert_eq!(parent.shape, Shape::Container, "{name}: {}", node.id);
-        assert!(
-            inside(&node.bounds, &parent.bounds),
-            "{name}: `{}` {:?} outside `{}` {:?}",
-            node.id,
-            node.bounds,
-            parent.id,
-            parent.bounds
-        );
-    }
-}
+use common::assert_contained;
+use racapetpet_drawio::Options;
+use racapetpet_ir::{Arrow, LineStyle, Shape};
 
 #[test]
 fn docs_examples() {
     insta::glob!("fixtures/flowchart/*.mmd", |path| {
-        let source = std::fs::read_to_string(path).unwrap();
-        let name = path.file_name().unwrap().to_string_lossy().into_owned();
-        let conversion =
-            racapetpet_mermaid::convert(&source).unwrap_or_else(|e| panic!("{name}: {e}"));
-        assert_contained(&conversion.diagram, &name);
-        let xml = racapetpet_drawio::write(&[conversion.diagram], &Options::default())
-            .unwrap_or_else(|e| panic!("{name}: {e}"));
-        insta::assert_snapshot!(xml);
+        insta::assert_snapshot!(common::convert_fixture(path));
     });
 }
 
@@ -90,9 +62,9 @@ fn rich_flowchart_mapping() {
 
 #[test]
 fn unsupported_and_empty_sources() {
-    // Families without a native conversion are not even compiled into merman yet.
-    let error = racapetpet_mermaid::convert("sequenceDiagram\n  A->>B: hi").unwrap_err();
-    assert!(error.to_string().contains("sequence"), "{error}");
+    // Families without a native conversion are reported as unsupported.
+    let error = racapetpet_mermaid::convert("pie\n  \"a\" : 1").unwrap_err();
+    assert!(error.to_string().contains("pie"), "{error}");
     assert!(racapetpet_mermaid::convert("").is_err());
 }
 

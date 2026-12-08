@@ -1,0 +1,11 @@
+C4Container
+  title Online shop
+  Person(customer, "Customer", "Buys things")
+  System_Boundary(shop, "Shop") {
+    Container(web, "Web app", "Rust", "Serves the UI")
+    ContainerDb(db, "Database", "PostgreSQL")
+  }
+  System_Ext(pay, "Payment provider")
+  Rel(customer, web, "Uses", "HTTPS")
+  Rel(web, db, "Reads/writes", "SQL")
+  Rel(web, pay, "Charges", "REST")

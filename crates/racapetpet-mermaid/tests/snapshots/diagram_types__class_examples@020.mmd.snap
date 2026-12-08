@@ -1,0 +1,71 @@
+---
+source: crates/racapetpet-mermaid/tests/diagram_types.rs
+expression: "common::convert_fixture(path)"
+input_file: crates/racapetpet-mermaid/tests/fixtures/class/020.mmd
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="racapetpet" agent="racapetpet/0.1.0" compressed="false">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n-Company" value="Company" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="541.19" height="631" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Company.Engineering" value="Engineering" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-Company">
+          <mxGeometry x="37.5" y="35" width="466.19" height="561" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Company.Engineering.Backend" value="Backend" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-Company.Engineering">
+          <mxGeometry x="20" y="291" width="196.13" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Company.Engineering.Frontend" value="Frontend" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-Company.Engineering">
+          <mxGeometry x="236.13" y="291" width="210.06" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-TechLead" value="TechLead" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-Company.Engineering">
+          <mxGeometry x="167.42" y="50" width="124.38" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-TechLead-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-TechLead">
+          <mxGeometry x="0" y="34" width="124.38" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-TechLead-s1r0" value="+planSprint()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-TechLead">
+          <mxGeometry x="0" y="42" width="124.38" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Designer" value="Designer" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-Company.Engineering.Frontend">
+          <mxGeometry x="35" y="50" width="140.06" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Designer-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Designer">
+          <mxGeometry x="0" y="34" width="140.06" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Designer-s1r0" value="+createMockup()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Designer">
+          <mxGeometry x="0" y="42" width="140.06" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Developer" value="Developer" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-Company.Engineering.Backend">
+          <mxGeometry x="35" y="50" width="126.13" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Developer-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Developer">
+          <mxGeometry x="0" y="34" width="126.13" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Developer-s1r0" value="+writeCode()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Developer">
+          <mxGeometry x="0" y="42" width="126.13" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-0" value="leads" style="edgeStyle=none;rounded=0;html=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-TechLead" target="n-Developer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="175.57" y="285.5"/>
+              <mxPoint x="175.57" y="346"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-1" value="leads" style="edgeStyle=none;rounded=0;html=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-TechLead" target="n-Designer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="398.66" y="285.5"/>
+              <mxPoint x="398.66" y="346"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -10,7 +10,7 @@ mod validate;
 
 pub use geometry::{Point, Rect};
 pub use model::{
-    Arrow, Color, Diagram, DiagramKind, Edge, EdgeId, LineStyle, Node, NodeId, Shape,
-    SourceLanguage, SourceRef, Style,
+    Arrow, C4Kind, Color, Detail, Diagram, DiagramKind, Edge, EdgeId, LifelineKind, LineStyle,
+    Node, NodeId, Shape, SourceLanguage, SourceRef, Style, TextLine,
 };
 pub use validate::ValidationError;

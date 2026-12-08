@@ -1,0 +1,14 @@
+sequenceDiagram
+  autonumber
+  actor User
+  participant API
+  participant DB
+  User->>+API: GET /orders
+  API->>+DB: SELECT
+  DB-->>-API: rows
+  alt cached
+    API-->>User: 304
+  else fresh
+    API-->>-User: 200 JSON
+  end
+  Note over API,DB: read replica

@@ -1,6 +1,6 @@
 use std::collections::{HashMap, HashSet};
 
-use crate::model::{Diagram, NodeId, Shape};
+use crate::model::{Diagram, NodeId};
 
 /// A structural problem that would produce a broken or misleading output.
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
@@ -81,7 +81,7 @@ impl Diagram {
                     node: node.id.to_string(),
                     parent: parent_id.to_string(),
                 }),
-                Some(parent) if parent.shape != Shape::Container => {
+                Some(parent) if !parent.shape.is_container() => {
                     errors.push(ValidationError::ParentNotContainer {
                         node: node.id.to_string(),
                         parent: parent_id.to_string(),

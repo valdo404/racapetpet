@@ -96,13 +96,18 @@ specs/                                 # submodules
 
 Indépendant de la source et de draw.io :
 
-- `Diagram { kind, nodes, edges, containers, notes, bounds, source: SourceRef }`
-- `Node { id, kind (Process, Decision, Class{compartments}, State, Entity{attrs}, Actor,
-  Component, C4{level, techno, description}, Lifeline…), label (texte riche minimal),
-  geometry, style hints (couleurs, bordure, stéréotypes), parent }`
-- `Edge { id, source, target, ports?, waypoints, labels (milieu, extrémités),
-  arrows (head/tail: none/open/block/diamond/crow's foot…), line (solid/dashed/dotted) }`
-- `Container` (subgraph, package, swimlane, boundary C4, fragment de séquence alt/loop/opt)
+- `Diagram { kind, title, nodes, edges, source }` ; `kind` : flowchart, sequence, class,
+  state, ER, component, C4.
+- `Node { id, parent, shape, label, bounds, style, detail }` :
+  - `Shape` : formes flowchart, plus formes sémantiques `Compartments` (classe/entité),
+    `Lifeline { kind: box/actor/boundary/control/entity, header }`, `Activation`, `Frame`,
+    `Separator`, `Note`, `FinalState`, `ForkBar`, `C4 { kind, external }`, `C4Boundary`.
+    Conteneurs : `Container`, `Lifeline`, `C4Boundary`.
+  - `Detail` : `Compartments { stereotype, sections: [[TextLine{gras, italique, souligné}]] }`
+    ou `C4 { type_label, technology, description }`.
+- `Edge { id, source, target, waypoints, label, source_label, target_label, tail, head,
+  line, curved, label_above, style }` ; flèches incluant losanges, cercles, croix et
+  cardinalités ER (`ErOne`, `ErZeroOrOne`, `ErOneOrMore`, `ErZeroOrMore`).
 - Coordonnées en px, origine en haut à gauche, comme draw.io.
 
 ### 3.2 Écrivain draw.io (`racapetpet-drawio`)
@@ -168,6 +173,27 @@ Markdown : extraction des blocs ```mermaid / ```plantuml (une page draw.io par b
 
 ---
 
+Bilan M3/M4/M5 côté Mermaid (classe, état, ER, séquence, C4) :
+- Classe : `swimlane` + `stackLayout`, une ligne par attribut/méthode, séparateur entre
+  sections, stéréotype `«…»`, abstrait en italique, statique souligné ; namespaces →
+  conteneurs ; relations (héritage, composition, agrégation, dépendance, réalisation,
+  lollipop) avec cardinalités aux extrémités ; notes reliées en pointillés.
+- État : début/fin, choix, fork/join, états composites (conteneurs), concurrence (`--`),
+  notes ; transitions courbes.
+- ER : entités en compartiments (`type nom PK/FK/UK "commentaire"`, PK souligné), alias,
+  cardinalités `ERmandOne`/`ERzeroToOne`/`ERoneToMany`/`ERzeroToMany`, relations non
+  identifiantes en pointillés, sous-graphes.
+- Séquence : lifelines (`umlLifeline`, acteur/boundary/control/entity), activations,
+  messages (plein/pointillé, croix, ouvert, bidirectionnel, asynchrone), auto-messages,
+  `autonumber`, notes, `box`, `rect`, fragments `umlFrame` avec conditions et séparateurs
+  de sections.
+- C4 : Person/System/Container/Component (+ Db, Queue, `_Ext`), boundaries, `Rel`/`BiRel`/
+  `Rel_Back`, technologie entre crochets ; styles de `Sidebar-C4.js`.
+- Tous les exemples de la doc Mermaid 12.4.1 passent (classe 38, état 22, ER 25,
+  séquence 38, C4 6) ; exemples commités `examples/m3-*.drawio`.
+- Non repris : positions fines des étiquettes, styles `UpdateElementStyle`/`UpdateRelStyle`
+  C4, `classDef` des états, liens `click`, mise en forme markdown riche.
+
 ## 4. Jalons
 
 | # | Contenu | Critère de sortie |
@@ -175,9 +201,9 @@ Markdown : extraction des blocs ```mermaid / ```plantuml (une page draw.io par b
 | M0 ✅ | Workspace, CI (fmt, clippy, test), submodules, `racapetpet-ir`, écrivain draw.io minimal (vertex/edge/geometry, compression) | Un `.drawio` écrit à la main en IR s'ouvre dans draw.io (`examples/m0-sample*.drawio`, ouverture à confirmer à la main) |
 | M1 ✅ | Mermaid flowchart (formes, subgraphs, styles de liens, `classDef`/`style`) | Les 108 exemples flowchart de la doc Mermaid 12.4.1 convertis, snapshots stables (voir §3.3) |
 | M2 | Fork plantuml-rs + extraction positionnée ; PlantUML activity + class | Idem sur les fixtures plantuml-rs |
-| M3 | Sequence (les deux langages) : lifelines, messages, activations, fragments, notes | Oracle : mêmes participants/messages que draw.io |
-| M4 | State, ER (Mermaid), component/usecase (PlantUML) | idem |
-| M5 | C4 (Mermaid `C4Context`… et C4-PlantUML via stdlib) | Shapes C4 natives draw.io |
+| M3 (Mermaid ✅) | Sequence (les deux langages) : lifelines, messages, activations, fragments, notes | Oracle : mêmes participants/messages que draw.io |
+| M4 (Mermaid ✅, + classe) | State, ER (Mermaid), component/usecase (PlantUML) | idem |
+| M5 (Mermaid ✅) | C4 (Mermaid `C4Context`… et C4-PlantUML via stdlib) | Shapes C4 natives draw.io |
 | M6 | Repli image SVG + `mermaidData`/`plantUmlData`, extraction Markdown, binaire release | Tous les types non pris en charge produisent une image ré-éditable |
 
 ---

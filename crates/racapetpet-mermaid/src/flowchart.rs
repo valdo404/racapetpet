@@ -3,11 +3,11 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 use racapetpet_ir::{
-    Arrow, Diagram, DiagramKind, Edge, LineStyle, Node, NodeId, Point, Rect, Shape, Style,
+    Arrow, Diagram, DiagramKind, Edge, LineStyle, Node, NodeId, Rect, Shape, Style,
 };
 use serde::Deserialize;
 
-use crate::snapshot::{self, Snapshot};
+use crate::snapshot::{GraphLayout as Layout, LayoutEdge, LayoutNode, Snapshot, inner_points};
 use crate::{Conversion, Error, css, label};
 
 #[derive(Debug, Deserialize)]
@@ -87,31 +87,6 @@ struct EdgeDefaults {
     interpolate: Option<String>,
     #[serde(default)]
     style: Vec<String>,
-}
-
-#[derive(Debug, Deserialize)]
-struct Layout {
-    nodes: Vec<LayoutNode>,
-    edges: Vec<LayoutEdge>,
-}
-
-/// Position is the center of the node, as dagre reports it.
-#[derive(Debug, Deserialize)]
-struct LayoutNode {
-    id: String,
-    x: f64,
-    y: f64,
-    width: f64,
-    height: f64,
-    #[serde(default)]
-    is_cluster: bool,
-}
-
-#[derive(Debug, Deserialize)]
-struct LayoutEdge {
-    id: String,
-    #[serde(default)]
-    points: Vec<snapshot::Point>,
 }
 
 pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
@@ -319,14 +294,7 @@ impl<'a> Lowering<'a> {
             .unwrap_or("basis");
         edge.curved = !matches!(interpolate, "linear" | "step" | "stepBefore" | "stepAfter");
         match self.routes.get(id) {
-            // Endpoints lie on the node outlines; draw.io computes its own.
-            Some(route) if route.points.len() > 2 => {
-                edge.waypoints = route.points[1..route.points.len() - 1]
-                    .iter()
-                    .map(|p| Point::new(p.x, p.y))
-                    .collect();
-            }
-            Some(_) => {}
+            Some(route) => edge.waypoints = inner_points(&route.points),
             None => self.warnings.push(format!("edge `{id}` has no route")),
         }
         self.diagram.edges.push(edge);

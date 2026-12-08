@@ -16,6 +16,7 @@
 //! ```
 
 mod codec;
+mod content;
 mod num;
 mod style;
 mod writer;

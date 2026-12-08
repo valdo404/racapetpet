@@ -1,0 +1,65 @@
+---
+source: crates/racapetpet-mermaid/tests/diagram_types.rs
+expression: "common::convert_fixture(path)"
+input_file: crates/racapetpet-mermaid/tests/fixtures/sequence/027.mmd
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="racapetpet" agent="racapetpet/0.1.0" compressed="false">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n-frame-1" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=none;width=50;height=20;" vertex="1" parent="1">
+          <mxGeometry x="84" y="150" width="259" height="182" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-frame-1-condition" value="[is sick]" style="text;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="139" y="150" width="199" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-frame-1-section-3" value="[is well]" style="line;strokeWidth=1;dashed=1;dashPattern=8 4;fillColor=none;labelPosition=center;verticalLabelPosition=bottom;align=left;verticalAlign=top;spacingLeft=6;html=1;" vertex="1" parent="1">
+          <mxGeometry x="84" y="245" width="259" height="2" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-frame-6" value="opt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=none;width=50;height=20;" vertex="1" parent="1">
+          <mxGeometry x="84" y="342" width="259" height="91" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-frame-6-condition" value="[Extra response]" style="text;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="139" y="342" width="199" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Alice" value="Alice" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="150" height="433" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Bob" value="Bob" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+          <mxGeometry x="257" y="20" width="150" height="433" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-msg-0" value="Hello Bob, how are you?" style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Alice" target="n-Bob">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210.5" y="140"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-msg-2" value="Not so good :(" style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Bob" target="n-Alice">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="216.5" y="231"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-msg-4" value="Feeling fresh like a daisy" style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Bob" target="n-Alice">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="216.5" y="322"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-msg-7" value="Thanks for asking" style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Bob" target="n-Alice">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="216.5" y="423"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

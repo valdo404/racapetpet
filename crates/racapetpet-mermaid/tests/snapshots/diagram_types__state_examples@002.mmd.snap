@@ -1,0 +1,77 @@
+---
+source: crates/racapetpet-mermaid/tests/diagram_types.rs
+expression: "common::convert_fixture(path)"
+input_file: crates/racapetpet-mermaid/tests/fixtures/state/002.mmd
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="racapetpet" agent="racapetpet/0.1.0" compressed="false">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n-root_start" value="" style="ellipse;fillColor=#000000;html=1;" vertex="1" parent="1">
+          <mxGeometry x="81" y="20" width="14" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Still" value="Still" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="84" width="136" height="37" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-root_end" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="71" y="345" width="14" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Moving" value="Moving" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="61.5" y="171" width="136" height="37" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Crash" value="Crash" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="61.5" y="258" width="136" height="37" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-edge0" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-root_start" target="n-Still">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="88" y="59"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-edge1" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Still" target="n-root_end">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="26.5" y="146"/>
+              <mxPoint x="26.5" y="189.5"/>
+              <mxPoint x="26.5" y="233"/>
+              <mxPoint x="26.5" y="276.5"/>
+              <mxPoint x="26.5" y="320"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-edge2" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Still" target="n-Moving">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="88" y="146"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-edge3" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Moving" target="n-Still">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="139.5" y="146"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-edge4" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Moving" target="n-Crash">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="129.5" y="233"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-edge5" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Crash" target="n-root_end">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="129.5" y="320"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

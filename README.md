@@ -9,7 +9,7 @@ native, editable draw.io shapes. See [PLAN.md](PLAN.md) for the design and miles
 |---|---|
 | `crates/racapetpet-ir` | Positioned, source-independent diagram IR and its validation |
 | `crates/racapetpet-drawio` | IR → `.drawio` (`mxfile`) writer, plain or compressed |
-| `crates/racapetpet-mermaid` | Mermaid → IR, through merman's layout snapshot (flowchart today) |
+| `crates/racapetpet-mermaid` | Mermaid → IR, through merman's layout snapshot (flowchart, class, state, ER, sequence, C4) |
 | `crates/racapetpet-cli` | `racapetpet` binary |
 | `examples/` | Sample inputs and outputs (kept up to date by tests) |
 | `specs/` | Reference submodules (PlantUML, Mermaid 12.4.1, draw.io, mxGraph) |

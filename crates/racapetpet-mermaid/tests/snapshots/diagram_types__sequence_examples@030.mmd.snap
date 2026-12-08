@@ -1,0 +1,57 @@
+---
+source: crates/racapetpet-mermaid/tests/diagram_types.rs
+expression: "common::convert_fixture(path)"
+input_file: crates/racapetpet-mermaid/tests/fixtures/sequence/030.mmd
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="racapetpet" agent="racapetpet/0.1.0" compressed="false">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n-frame-0" value="critical" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=none;width=76;height=20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="104" width="295" height="363" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-frame-0-condition" value="[Establish a connection to the DB]" style="text;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="101" y="104" width="209" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-frame-0-section-2" value="[Network timeout]" style="line;strokeWidth=1;dashed=1;dashPattern=8 4;fillColor=none;labelPosition=center;verticalLabelPosition=bottom;align=left;verticalAlign=top;spacingLeft=6;html=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="199" width="295" height="2" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-frame-0-section-4" value="[Credentials rejected]" style="line;strokeWidth=1;dashed=1;dashPattern=8 4;fillColor=none;labelPosition=center;verticalLabelPosition=bottom;align=left;verticalAlign=top;spacingLeft=6;html=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="320" width="295" height="2" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Service" value="Service" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+          <mxGeometry x="29" y="20" width="150" height="467" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-DB" value="DB" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+          <mxGeometry x="229" y="20" width="150" height="467" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-msg-1" value="connect" style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=none;endFill=0;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-Service" target="n-DB">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="202.5" y="185"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-msg-3" value="Log error" style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=none;endFill=0;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-Service" target="n-Service">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="145" y="276"/>
+              <mxPoint x="145" y="296"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-msg-5" value="Log different error" style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=none;endFill=0;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-Service" target="n-Service">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="145" y="397"/>
+              <mxPoint x="145" y="417"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

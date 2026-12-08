@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="racapetpet" agent="racapetpet/0.1.0" compressed="false">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n-shop" value="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Shop&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[SYSTEM]&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;arcSize=2;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;spacing=10;dashPattern=8 4;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="297.52" width="632" height="247.46" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-customer" value="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Customer&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Person]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Buys things&lt;/font&gt;&lt;/div&gt;" style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="216" height="171.52" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-pay" value="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Payment provider&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[External Software System]&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;" vertex="1" parent="1">
+          <mxGeometry x="336" y="20" width="216" height="69.95" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-web" value="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Web app&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Container]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Serves the UI&lt;/font&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;" vertex="1" parent="n-shop">
+          <mxGeometry x="50" y="100" width="216" height="85.58" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-db" value="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Database&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Container]&lt;/div&gt;" style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#23A2D9;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;" vertex="1" parent="n-shop">
+          <mxGeometry x="366" y="100" width="216" height="97.46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-rel-customer-web-0" value="Uses&lt;br&gt;[HTTPS]" style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-customer" target="n-web">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-rel-web-db-0" value="Reads/writes&lt;br&gt;[SQL]" style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-web" target="n-db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-rel-web-pay-0" value="Charges&lt;br&gt;[REST]" style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-web" target="n-pay">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

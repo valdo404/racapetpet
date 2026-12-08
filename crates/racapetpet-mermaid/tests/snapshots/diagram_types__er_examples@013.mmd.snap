@@ -1,0 +1,63 @@
+---
+source: crates/racapetpet-mermaid/tests/diagram_types.rs
+expression: "common::convert_fixture(path)"
+input_file: crates/racapetpet-mermaid/tests/fixtures/er/013.mmd
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="racapetpet" agent="racapetpet/0.1.0" compressed="false">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n-entity-CUSTOMER-0" value="CUSTOMER" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="31.34" y="20" width="151.5" height="159" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-entity-CUSTOMER-0-s0r0" value="string name" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-entity-CUSTOMER-0">
+          <mxGeometry x="0" y="26" width="151.5" height="44.33" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-entity-CUSTOMER-0-s0r1" value="string custNumber" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-entity-CUSTOMER-0">
+          <mxGeometry x="0" y="70.33" width="151.5" height="44.33" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-entity-CUSTOMER-0-s0r2" value="string sector" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-entity-CUSTOMER-0">
+          <mxGeometry x="0" y="114.67" width="151.5" height="44.33" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-entity-LINE-ITEM-2" value="LINE-ITEM" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="28.68" y="500.25" width="156.82" height="159" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-entity-LINE-ITEM-2-s0r0" value="string productCode" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-entity-LINE-ITEM-2">
+          <mxGeometry x="0" y="26" width="156.82" height="44.33" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-entity-LINE-ITEM-2-s0r1" value="int quantity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-entity-LINE-ITEM-2">
+          <mxGeometry x="0" y="70.33" width="156.82" height="44.33" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-entity-LINE-ITEM-2-s0r2" value="float pricePerUnit" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-entity-LINE-ITEM-2">
+          <mxGeometry x="0" y="114.67" width="156.82" height="44.33" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-entity-ORDER-1" value="ORDER" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="280" width="174.18" height="119.25" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-entity-ORDER-1-s0r0" value="int orderNumber" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-entity-ORDER-1">
+          <mxGeometry x="0" y="26" width="174.18" height="46.63" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-entity-ORDER-1-s0r1" value="string deliveryAddress" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-entity-ORDER-1">
+          <mxGeometry x="0" y="72.63" width="174.18" height="46.63" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-er-rel-0" value="places" style="edgeStyle=none;rounded=0;html=1;endArrow=ERzeroToMany;endFill=0;startArrow=ERmandOne;startFill=0;" edge="1" parent="1" source="n-entity-CUSTOMER-0" target="n-entity-ORDER-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="107.09" y="229.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-er-rel-1" value="contains" style="edgeStyle=none;rounded=0;html=1;endArrow=ERoneToMany;endFill=0;startArrow=ERmandOne;startFill=0;" edge="1" parent="1" source="n-entity-ORDER-1" target="n-entity-LINE-ITEM-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="107.09" y="449.75"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

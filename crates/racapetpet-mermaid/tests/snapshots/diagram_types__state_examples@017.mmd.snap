@@ -1,0 +1,128 @@
+---
+source: crates/racapetpet-mermaid/tests/diagram_types.rs
+expression: "common::convert_fixture(path)"
+input_file: crates/racapetpet-mermaid/tests/fixtures/state/017.mmd
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="racapetpet" agent="racapetpet/0.1.0" compressed="false">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1161" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n-root_start" value="" style="ellipse;fillColor=#000000;html=1;" vertex="1" parent="1">
+          <mxGeometry x="573" y="20" width="14" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Active" value="Active" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="84" width="1120.01" height="484" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-divider-id-1" value="" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;dashed=1;" vertex="1" parent="n-Active">
+          <mxGeometry x="35" y="37.5" width="311.63" height="409" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-divider-id-2" value="" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;dashed=1;" vertex="1" parent="n-Active">
+          <mxGeometry x="396.63" y="37.5" width="313.31" height="409" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-id-38dvt516gkfs-1" value="" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;dashed=1;" vertex="1" parent="n-Active">
+          <mxGeometry x="759.94" y="37.5" width="325.07" height="409" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-divider-id-1_start" value="" style="ellipse;fillColor=#000000;html=1;" vertex="1" parent="n-divider-id-1">
+          <mxGeometry x="148.81" y="50" width="14" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-NumLockOff" value="NumLockOff" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-divider-id-1">
+          <mxGeometry x="87.81" y="164" width="136" height="37" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-NumLockOn" value="NumLockOn" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-divider-id-1">
+          <mxGeometry x="87.81" y="322" width="136" height="37" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-divider-id-2_start" value="" style="ellipse;fillColor=#000000;html=1;" vertex="1" parent="n-divider-id-2">
+          <mxGeometry x="149.65" y="50" width="14" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-CapsLockOff" value="CapsLockOff" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-divider-id-2">
+          <mxGeometry x="88.65" y="164" width="136" height="37" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-CapsLockOn" value="CapsLockOn" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-divider-id-2">
+          <mxGeometry x="88.65" y="322" width="136" height="37" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-id-38dvt516gkfs-1_start" value="" style="ellipse;fillColor=#000000;html=1;" vertex="1" parent="n-id-38dvt516gkfs-1">
+          <mxGeometry x="155.53" y="50" width="14" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-ScrollLockOff" value="ScrollLockOff" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-id-38dvt516gkfs-1">
+          <mxGeometry x="94.53" y="164" width="136" height="37" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-ScrollLockOn" value="ScrollLockOn" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-id-38dvt516gkfs-1">
+          <mxGeometry x="94.53" y="322" width="136" height="37" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-edge0" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-root_start" target="n-Active">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="59"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-edge1" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-divider-id-1_start" target="n-NumLockOff">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210.81" y="235.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-edge2" value="EvNumLockPressed" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-NumLockOff" target="n-NumLockOn">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="144.6" y="383"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-edge3" value="EvNumLockPressed" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-NumLockOn" target="n-NumLockOff">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="277.02" y="383"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-edge4" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-divider-id-2_start" target="n-CapsLockOff">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="573.28" y="235.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-edge5" value="EvCapsLockPressed" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-CapsLockOff" target="n-CapsLockOn">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="506.51" y="383"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-edge6" value="EvCapsLockPressed" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-CapsLockOn" target="n-CapsLockOff">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640.05" y="383"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-edge7" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-id-38dvt516gkfs-1_start" target="n-ScrollLockOff">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="942.47" y="235.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-edge8" value="EvScrollLockPressed" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-ScrollLockOff" target="n-ScrollLockOn">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="871.78" y="383"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-edge9" value="EvScrollLockPressed" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-ScrollLockOn" target="n-ScrollLockOff">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1013.16" y="383"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
