@@ -1,0 +1,22 @@
+[package]
+name = "racapetpet-mermaid"
+description = "Lowers Mermaid diagrams (parsed and laid out by merman) into racapetpet IR"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+racapetpet-ir.workspace = true
+merman.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+racapetpet-drawio.workspace = true
+insta.workspace = true
+
+[lints]
+workspace = true

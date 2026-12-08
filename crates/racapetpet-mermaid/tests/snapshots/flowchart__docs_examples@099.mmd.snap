@@ -1,0 +1,48 @@
+---
+source: crates/racapetpet-mermaid/tests/flowchart.rs
+expression: xml
+input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/099.mmd
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="racapetpet" agent="racapetpet/0.1.0" compressed="false">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n-One" value="One" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="350.4" width="271.71" height="320.4" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-**Two**" value="Two" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="45.86" y="20" width="220" height="280.4" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-a" value="The cat&lt;br&gt;  in the hat" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-One">
+          <mxGeometry x="60.86" y="37.5" width="150" height="62.4" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-b" value="The dog in the hog" style="shape=hexagon;perimeter=hexagonPerimeter2;fixedSize=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-One">
+          <mxGeometry x="35" y="195.9" width="201.71" height="87" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-c" value="The cat&lt;br&gt;  in the hat" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-**Two**">
+          <mxGeometry x="35" y="37.5" width="150" height="62.4" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-d" value="The dog in the hog" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-**Two**">
+          <mxGeometry x="35" y="195.9" width="150" height="47" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-L_a_b_0" value="edge label" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-a" target="n-b">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="155.86" y="498.3"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-L_c_d_0" value="Bold edge label" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-c" target="n-d">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="155.86" y="167.9"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

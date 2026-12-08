@@ -1,0 +1,14 @@
+flowchart TD
+  A([Start]) --> B{Decide}
+  B -- yes --> C[Do it]
+  B -. no .-> D[(DB)]
+  C ==> E((End))
+  D --o E
+  subgraph G [Group one]
+    C
+    F[/In/] --x C
+  end
+  classDef hot fill:#f96,stroke:#333,stroke-width:2px,color:#fff
+  class C hot
+  style D fill:#bbf
+  E <--> A

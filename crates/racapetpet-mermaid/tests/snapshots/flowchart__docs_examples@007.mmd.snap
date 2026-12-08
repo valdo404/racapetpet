@@ -1,0 +1,95 @@
+---
+source: crates/racapetpet-mermaid/tests/flowchart.rs
+expression: xml
+input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/007.mmd
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="racapetpet" agent="racapetpet/0.1.0" compressed="false">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="940" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n-Client" value="Client" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="429" height="214.4" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Services" value="Services" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="247" y="254.4" width="429" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Storage" value="Storage" style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="726" y="329.32" width="194" height="155.15" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-UI" value="Web app" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-Client">
+          <mxGeometry x="25" y="134.4" width="152" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Cache" value="Local cache" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=15;whiteSpace=wrap;html=1;" vertex="1" parent="n-Client">
+          <mxGeometry x="256" y="35" width="144" height="85.15" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-API" value="API gateway" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-Services">
+          <mxGeometry x="25" y="128.75" width="152" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Auth" value="Auth service" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-Services">
+          <mxGeometry x="252" y="35" width="152" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-Orders" value="Order service" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-Services">
+          <mxGeometry x="252" y="130" width="152" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-DB" value="Orders DB" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=15;whiteSpace=wrap;html=1;" vertex="1" parent="n-Storage">
+          <mxGeometry x="25" y="35" width="144" height="85.15" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-L_UI_API_0" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-UI" target="n-API">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="222" y="205.65"/>
+              <mxPoint x="247" y="205.65"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-L_UI_Cache_0" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-UI" target="n-Cache">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="222" y="97.57"/>
+              <mxPoint x="247" y="97.57"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-L_API_Auth_0" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-API" target="n-Auth">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="449" y="349.4"/>
+              <mxPoint x="474" y="349.4"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-L_API_Orders_0" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-API" target="n-Orders">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="449" y="406.9"/>
+              <mxPoint x="474" y="406.9"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-L_Orders_DB_0" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Orders" target="n-DB">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="676" y="406.9"/>
+              <mxPoint x="701" y="406.9"/>
+              <mxPoint x="726" y="406.9"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-L_Auth_UI_0" value="token" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-Auth" target="n-UI">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="474" y="293.15"/>
+              <mxPoint x="449" y="185.65"/>
+              <mxPoint x="348" y="185.65"/>
+              <mxPoint x="247" y="185.65"/>
+              <mxPoint x="222" y="185.65"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

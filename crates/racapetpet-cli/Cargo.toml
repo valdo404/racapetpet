@@ -1,0 +1,21 @@
+[package]
+name = "racapetpet-cli"
+description = "Command-line converter from Mermaid and PlantUML to draw.io"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "racapetpet"
+path = "src/main.rs"
+
+[dependencies]
+racapetpet-drawio.workspace = true
+racapetpet-mermaid.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+
+[lints]
+workspace = true

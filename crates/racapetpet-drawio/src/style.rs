@@ -46,6 +46,36 @@ fn base_shape(shape: Shape) -> &'static str {
             "swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;"
         }
         Shape::Text => "text;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;",
+        Shape::Subroutine => "shape=process;backgroundOutline=1;whiteSpace=wrap;html=1;",
+        Shape::DoubleCircle => "ellipse;shape=doubleEllipse;whiteSpace=wrap;html=1;",
+        Shape::Trapezoid => {
+            "shape=trapezoid;perimeter=trapezoidPerimeter;fixedSize=1;whiteSpace=wrap;html=1;"
+        }
+        Shape::InvertedTrapezoid => {
+            "shape=trapezoid;perimeter=trapezoidPerimeter;fixedSize=1;flipV=1;whiteSpace=wrap;html=1;"
+        }
+        Shape::ParallelogramLeft => {
+            "shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;flipH=1;whiteSpace=wrap;html=1;"
+        }
+        Shape::Asymmetric => {
+            "shape=step;perimeter=stepPerimeter;fixedSize=1;size=15;flipH=1;whiteSpace=wrap;html=1;"
+        }
+        Shape::Document => "shape=document;boundedLbl=1;whiteSpace=wrap;html=1;",
+        Shape::MultiDocument => "shape=mxgraph.flowchart.multi-document;whiteSpace=wrap;html=1;",
+        Shape::ManualInput => "shape=manualInput;whiteSpace=wrap;html=1;",
+        Shape::Delay => "shape=delay;whiteSpace=wrap;html=1;",
+        Shape::InternalStorage => {
+            "shape=internalStorage;backgroundOutline=1;whiteSpace=wrap;html=1;"
+        }
+        Shape::Triangle => "triangle;direction=north;whiteSpace=wrap;html=1;",
+        Shape::FlippedTriangle => "triangle;direction=south;whiteSpace=wrap;html=1;",
+        Shape::Card => "shape=card;whiteSpace=wrap;html=1;",
+        Shape::Tape => "shape=tape;whiteSpace=wrap;html=1;",
+        Shape::Collate => "shape=collate;whiteSpace=wrap;html=1;",
+        Shape::ForkBar => "rounded=0;fillColor=#000000;strokeColor=none;html=1;",
+        Shape::FilledCircle => "ellipse;fillColor=#000000;html=1;",
+        Shape::CrossedCircle => "shape=mxgraph.flowchart.summing_function;whiteSpace=wrap;html=1;",
+        Shape::Cloud => "ellipse;shape=cloud;whiteSpace=wrap;html=1;",
     }
 }
 
@@ -73,6 +103,9 @@ fn apply_common(builder: &mut StyleBuilder, style: &Style, with_fill: bool) {
 pub(crate) fn node_style(node: &Node) -> String {
     let mut builder = StyleBuilder::base(base_shape(node.shape));
     apply_common(&mut builder, &node.style, true);
+    if node.style.dashed {
+        builder.set("dashed", 1);
+    }
     builder.finish()
 }
 
@@ -94,6 +127,9 @@ fn marker(arrow: Arrow) -> (&'static str, bool) {
 /// Style of an edge cell.
 pub(crate) fn edge_style(edge: &Edge) -> String {
     let mut builder = StyleBuilder::base("edgeStyle=none;rounded=0;html=1;");
+    if edge.curved {
+        builder.set("curved", 1);
+    }
     let (end, end_fill) = marker(edge.head);
     let (start, start_fill) = marker(edge.tail);
     builder
@@ -136,10 +172,11 @@ mod tests {
                 font_color: None,
                 bold: true,
                 italic: true,
+                dashed: true,
             });
         assert_eq!(
             node_style(&node),
-            "rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=3;"
+            "rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=3;dashed=1;"
         );
     }
 

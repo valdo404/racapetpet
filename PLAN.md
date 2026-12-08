@@ -131,7 +131,22 @@ Spike validé (merman-cli 0.12.2, `parse` / `layout`) :
 - **Les `x`/`y` des nœuds sont des centres** → conversion en coin haut-gauche pour draw.io.
 - `sequence` expose aussi `nodes`/`edges`/`clusters`/`bounds` positionnés.
 - `parse` donne le modèle sémantique (type de flèche, `stroke`, `classDefs`, `style`…).
-On utilisera la bibliothèque directement (mêmes structures), pas le CLI.
+On utilise la bibliothèque (`RenderRequest::layout_snapshot`, mesure de texte déterministe) :
+merman garde ses structures typées privées et documente ce snapshot JSON comme interface ; on
+n'en désérialise que les champs utiles.
+
+Bilan M1 (flowchart) :
+- Formes Mermaid de la syntaxe classique et la plupart des `@{ shape }` (alias inclus) mappées ; les autres
+  (`bolt`, `braces`, `lin-rect`, `div-rect`, icônes…) sont dessinées en rectangle avec un
+  avertissement.
+- Subgraphs imbriqués → conteneurs draw.io (coordonnées relatives), directions par subgraph
+  respectées ; subgraph replié (`@{ view: collapsed }`) → nœud simple, ses membres sont omis.
+- Liens : flèches point/cercle/croix, doubles, épais, pointillés, courbes (`curved=1` via les
+  points de dagre), étiquettes ; liens invisibles omis.
+- Styles : `classDef` (dont `default`), `class`, `style`, `linkStyle` → couleurs (hex, `rgb()`,
+  noms courants), épaisseur, gras/italique, contour en tirets.
+- Non repris : positions exactes des étiquettes de liens (draw.io les place au milieu), liens
+  `click`, icônes/images, labels markdown riches (seuls les marqueurs sont retirés).
 
 ### 3.4 PlantUML (`racapetpet-plantuml`)
 
@@ -158,7 +173,7 @@ Markdown : extraction des blocs ```mermaid / ```plantuml (une page draw.io par b
 | # | Contenu | Critère de sortie |
 |---|---|---|
 | M0 ✅ | Workspace, CI (fmt, clippy, test), submodules, `racapetpet-ir`, écrivain draw.io minimal (vertex/edge/geometry, compression) | Un `.drawio` écrit à la main en IR s'ouvre dans draw.io (`examples/m0-sample*.drawio`, ouverture à confirmer à la main) |
-| M1 | Mermaid flowchart (formes, subgraphs, styles de liens, `classDef`/`style`) | Fixtures flowchart de `specs/mermaid` converties, snapshots stables |
+| M1 ✅ | Mermaid flowchart (formes, subgraphs, styles de liens, `classDef`/`style`) | Les 108 exemples flowchart de la doc Mermaid 12.4.1 convertis, snapshots stables (voir §3.3) |
 | M2 | Fork plantuml-rs + extraction positionnée ; PlantUML activity + class | Idem sur les fixtures plantuml-rs |
 | M3 | Sequence (les deux langages) : lifelines, messages, activations, fragments, notes | Oracle : mêmes participants/messages que draw.io |
 | M4 | State, ER (Mermaid), component/usecase (PlantUML) | idem |

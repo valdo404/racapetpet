@@ -1,0 +1,59 @@
+---
+source: crates/racapetpet-mermaid/tests/flowchart.rs
+expression: xml
+input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/101.mmd
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="racapetpet" agent="racapetpet/0.1.0" compressed="false">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n-A" value="A" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="152" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-B" value="B" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="222" y="20" width="152" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-C" value="C" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="424" y="20" width="152" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-D" value="D" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="626" y="20" width="152" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-E" value="E" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="828" y="20" width="152" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-L_A_B_0" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-A" target="n-B">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="197" y="42.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-L_B_C_0" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-B" target="n-C">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="399" y="42.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-L_C_D_0" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-C" target="n-D">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="601" y="42.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-L_D_E_0" value="" style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-D" target="n-E">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="803" y="42.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

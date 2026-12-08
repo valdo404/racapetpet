@@ -101,6 +101,46 @@ pub enum Shape {
     Container,
     /// Text without outline.
     Text,
+    /// Rectangle with doubled vertical sides (predefined process, subroutine).
+    Subroutine,
+    /// Two concentric circles (stop, final state).
+    DoubleCircle,
+    /// Trapezoid, wide base at the bottom.
+    Trapezoid,
+    /// Trapezoid, wide base at the top (manual operation).
+    InvertedTrapezoid,
+    /// Parallelogram leaning left.
+    ParallelogramLeft,
+    /// Flag-like asymmetric shape (Mermaid `>text]`).
+    Asymmetric,
+    /// Document with a wavy bottom.
+    Document,
+    /// Stack of documents.
+    MultiDocument,
+    /// Rectangle with a sloped top (manual input).
+    ManualInput,
+    /// Half-rounded rectangle (delay).
+    Delay,
+    /// Rectangle with an inner frame corner (internal storage).
+    InternalStorage,
+    /// Triangle pointing up (extract).
+    Triangle,
+    /// Triangle pointing down (merge, manual file).
+    FlippedTriangle,
+    /// Rectangle with a cut corner (card).
+    Card,
+    /// Wavy band (paper tape).
+    Tape,
+    /// Hourglass (collate).
+    Collate,
+    /// Filled bar (fork/join).
+    ForkBar,
+    /// Small filled circle (junction, initial state).
+    FilledCircle,
+    /// Circle with a cross (summary).
+    CrossedCircle,
+    /// Cloud.
+    Cloud,
 }
 
 /// Visual overrides; `None` means "back-end default".
@@ -118,6 +158,8 @@ pub struct Style {
     pub bold: bool,
     /// Italic text.
     pub italic: bool,
+    /// Dashed outline (nodes; edges use [`LineStyle`]).
+    pub dashed: bool,
 }
 
 /// A CSS-style hex color, `#rrggbb`.
@@ -254,6 +296,8 @@ pub struct Edge {
     pub head: Arrow,
     /// Stroke pattern.
     pub line: LineStyle,
+    /// Smooth the path through its waypoints instead of drawing straight segments.
+    pub curved: bool,
     /// Visual overrides (fill is ignored).
     pub style: Style,
 }
@@ -276,6 +320,7 @@ impl Edge {
             tail: Arrow::None,
             head: Arrow::Block,
             line: LineStyle::Solid,
+            curved: false,
             style: Style::default(),
         }
     }
@@ -311,6 +356,13 @@ impl Edge {
     #[must_use]
     pub fn with_line(mut self, line: LineStyle) -> Self {
         self.line = line;
+        self
+    }
+
+    /// Smooths the path through the waypoints.
+    #[must_use]
+    pub fn curved(mut self, curved: bool) -> Self {
+        self.curved = curved;
         self
     }
 
