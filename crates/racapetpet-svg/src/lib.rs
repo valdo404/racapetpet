@@ -197,6 +197,22 @@ pub fn drawings_by(svg: &str, attribute: &str) -> Result<BTreeMap<String, Drawin
     )
 }
 
+/// The fonts the document's stylesheet declares with their file (`@font-face`).
+///
+/// # Errors
+///
+/// When the document is not well-formed XML.
+pub fn font_faces(svg: &str) -> Result<Vec<racapetpet_ir::FontFace>, Error> {
+    let options = roxmltree::ParsingOptions {
+        allow_dtd: true,
+        ..roxmltree::ParsingOptions::default()
+    };
+    let document = Document::parse_with_options(svg, options).map_err(|e| Error(e.to_string()))?;
+    Ok(css::StyleSheet::from_document(&document)
+        .font_faces()
+        .to_vec())
+}
+
 /// Every element `key` names (first occurrence wins), with its drawing, paint and labels,
 /// styles resolved through the document's stylesheet.
 ///

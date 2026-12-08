@@ -14,6 +14,7 @@ use cssparser::{
     AtRuleParser, CowRcStr, DeclarationParser, ParseError, Parser, ParserState,
     QualifiedRuleParser, RuleBodyItemParser, RuleBodyParser, StyleSheetParser, ToCss, Token,
 };
+use racapetpet_ir::FontFace;
 use roxmltree::{Node, NodeId};
 use selectors::attr::{AttrSelectorOperation, CaseSensitivity, NamespaceConstraint};
 use selectors::bloom::BloomFilter;
@@ -90,6 +91,7 @@ pub fn parse_declarations(body: &str) -> Vec<Declaration> {
 #[derive(Debug, Default)]
 pub(crate) struct StyleSheet {
     rules: Vec<Rule>,
+    font_faces: Vec<FontFace>,
     /// One byte per document node: their addresses identify elements for `selectors`.
     anchors: Box<[u8]>,
     declared: RefCell<HashMap<NodeId, Rc<Declared>>>,
@@ -127,11 +129,21 @@ impl StyleSheet {
 
     fn parse(&mut self, css: &str) {
         let mut parser = Parser::new(css);
-        let rules: Vec<Rule> = StyleSheetParser::new(&mut parser, &mut Rules)
+        let items: Vec<Item> = StyleSheetParser::new(&mut parser, &mut Rules)
             .filter_map(Result::ok)
             .flatten()
             .collect();
-        self.rules.extend(rules);
+        for item in items {
+            match item {
+                Item::Style(rule) => self.rules.push(rule),
+                Item::FontFace(face) => self.font_faces.push(face),
+            }
+        }
+    }
+
+    /// The fonts the sheet declares with their file (`@font-face` with a `url()` source).
+    pub(crate) fn font_faces(&self) -> &[FontFace] {
+        &self.font_faces
     }
 
     /// Value of `property` set on `node` itself (cascade, no inheritance).
@@ -222,13 +234,28 @@ impl StyleSheet {
     }
 }
 
-/// Rule parser: style rules, and those inside `@media` and `@supports` (screen rendering);
-/// other at-rules (`@keyframes`, `@font-face`…) are skipped.
+/// What a stylesheet contributes.
+enum Item {
+    Style(Rule),
+    FontFace(FontFace),
+}
+
+/// The at-rules that matter for a static rendering.
+enum AtRule {
+    /// `@media`, `@supports`: their rules apply (screen rendering).
+    Group,
+    FontFace,
+    /// `@keyframes`, `@page`…
+    Skipped,
+}
+
+/// Rule parser: style rules, those inside `@media` and `@supports`, and `@font-face`; other
+/// at-rules are skipped.
 struct Rules;
 
 impl<'i> QualifiedRuleParser<'i> for Rules {
     type Prelude = SelectorList<Svg>;
-    type QualifiedRule = Vec<Rule>;
+    type QualifiedRule = Vec<Item>;
     type Error = SelectorParseErrorKind;
 
     fn parse_prelude(
@@ -247,17 +274,16 @@ impl<'i> QualifiedRuleParser<'i> for Rules {
         let declarations = RuleBodyParser::new(input, &mut Declarations)
             .filter_map(Result::ok)
             .collect();
-        Ok(vec![Rule {
+        Ok(vec![Item::Style(Rule {
             selectors,
             declarations,
-        }])
+        })])
     }
 }
 
 impl<'i> AtRuleParser<'i> for Rules {
-    /// Whether the block's rules apply.
-    type Prelude = bool;
-    type AtRule = Vec<Rule>;
+    type Prelude = AtRule;
+    type AtRule = Vec<Item>;
     type Error = SelectorParseErrorKind;
 
     fn parse_prelude(
@@ -266,12 +292,20 @@ impl<'i> AtRuleParser<'i> for Rules {
         input: &mut Parser<'i>,
     ) -> Result<Self::Prelude, ParseError<Self::Error>> {
         while input.next().is_ok() {}
-        Ok(name.eq_ignore_ascii_case("media") || name.eq_ignore_ascii_case("supports"))
+        Ok(
+            if name.eq_ignore_ascii_case("media") || name.eq_ignore_ascii_case("supports") {
+                AtRule::Group
+            } else if name.eq_ignore_ascii_case("font-face") {
+                AtRule::FontFace
+            } else {
+                AtRule::Skipped
+            },
+        )
     }
 
     fn rule_without_block(
         &mut self,
-        _applies: Self::Prelude,
+        _rule: Self::Prelude,
         _start: &ParserState,
     ) -> Result<Self::AtRule, ()> {
         Ok(Vec::new())
@@ -279,18 +313,78 @@ impl<'i> AtRuleParser<'i> for Rules {
 
     fn parse_block(
         &mut self,
-        applies: Self::Prelude,
+        rule: Self::Prelude,
         _start: &ParserState,
         input: &mut Parser<'i>,
     ) -> Result<Self::AtRule, ParseError<Self::Error>> {
-        if !applies {
-            return Ok(Vec::new());
-        }
-        Ok(StyleSheetParser::new(input, &mut Self)
-            .filter_map(Result::ok)
-            .flatten()
-            .collect())
+        Ok(match rule {
+            AtRule::Group => StyleSheetParser::new(input, &mut Self)
+                .filter_map(Result::ok)
+                .flatten()
+                .collect(),
+            AtRule::FontFace => {
+                let declarations: Vec<Declaration> = RuleBodyParser::new(input, &mut Declarations)
+                    .filter_map(Result::ok)
+                    .collect();
+                font_face(&declarations)
+                    .map(Item::FontFace)
+                    .into_iter()
+                    .collect()
+            }
+            AtRule::Skipped => Vec::new(),
+        })
     }
+}
+
+/// A `@font-face` with a family and a `url()` source (the first one: browsers try them in
+/// order); `local()` sources name installed fonts and give nothing to load.
+fn font_face(declarations: &[Declaration]) -> Option<FontFace> {
+    let value = |name: &str| {
+        declarations
+            .iter()
+            .rev()
+            .find(|d| d.name == name)
+            .map(|d| d.value.as_str())
+    };
+    let family = {
+        let mut parser = Parser::new(value("font-family")?);
+        parser
+            .try_parse(|i| i.expect_string_cloned().map(|s| s.to_string()))
+            .or_else(|_| {
+                let mut words = Vec::new();
+                while let Ok(word) = parser.expect_ident_cloned() {
+                    words.push(word.to_string());
+                }
+                if words.is_empty() {
+                    Err(())
+                } else {
+                    Ok(words.join(" "))
+                }
+            })
+            .ok()?
+    };
+    let mut parser = Parser::new(value("src")?);
+    let source = parser
+        .parse_comma_separated_ignoring_errors(|input| {
+            let url = match input.next()?.clone() {
+                Token::UnquotedUrl(url) => Some(url.to_string()),
+                Token::Function(name) if name.eq_ignore_ascii_case("url") => {
+                    Some(input.parse_nested_block(|nested| {
+                        Ok::<_, ParseError<()>>(nested.expect_string()?.to_string())
+                    })?)
+                }
+                _ => None,
+            };
+            while input.next().is_ok() {}
+            Ok::<_, ParseError<()>>(url)
+        })
+        .into_iter()
+        .flatten()
+        .next()?;
+    Some(FontFace {
+        family: family.trim().to_owned(),
+        source,
+    })
 }
 
 /// Declaration-only rule body parser; values are kept as source text.
@@ -620,6 +714,9 @@ mod tests {
         @keyframes dash { to { stroke-dashoffset: 0 } }
         @media screen { #m [id$="b"] { opacity: 0.5 } }
         :root { --x: 1 }
+        @font-face { font-family: "Corp Sans"; src: local(Corp), url("https://cdn.example/corp.woff2") format("woff2") }
+        @font-face { font-family: Plain Mono; src: url(data:font/woff2;base64,AAAA) }
+        @font-face { font-family: Installed; src: local(Installed) }
         #m .loud { fill: red !important }
       </style>
       <g class="node" data-look="neo">
@@ -666,6 +763,20 @@ mod tests {
             Some("\"Trebuchet MS\", arial")
         );
         assert_eq!(sheet.computed(t, "opacity"), None);
+        // `@font-face` with a `url()` source.
+        assert_eq!(
+            sheet.font_faces(),
+            [
+                FontFace {
+                    family: "Corp Sans".into(),
+                    source: "https://cdn.example/corp.woff2".into()
+                },
+                FontFace {
+                    family: "Plain Mono".into(),
+                    source: "data:font/woff2;base64,AAAA".into()
+                }
+            ]
+        );
     }
 
     #[test]

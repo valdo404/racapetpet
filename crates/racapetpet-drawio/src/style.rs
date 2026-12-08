@@ -470,7 +470,7 @@ mod tests {
                 ..Style::default()
             });
         assert_eq!(
-            node_style(&node, &FontChain::standard()),
+            node_style(&node, &FontChain::system()),
             "rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=3;dashed=1;rounded=1;"
         );
     }
@@ -481,7 +481,7 @@ mod tests {
         let mut custom = CustomShape::named("bolt");
         let plain = Node::new("a", Shape::Custom(custom.clone()), "A", rect);
         assert_eq!(
-            node_style(&plain, &FontChain::standard()),
+            node_style(&plain, &FontChain::system()),
             "rounded=0;whiteSpace=wrap;html=1;"
         );
         custom.outline = Some(racapetpet_ir::Outline {
@@ -490,13 +490,13 @@ mod tests {
             paths: Vec::new(),
         });
         let drawn = Node::new("a", Shape::Custom(custom.clone()), "A", rect);
-        assert!(node_style(&drawn, &FontChain::standard()).starts_with("shape=stencil("));
+        assert!(node_style(&drawn, &FontChain::system()).starts_with("shape=stencil("));
         custom
             .styles
             .insert(BACKEND.to_owned(), "shape=mxgraph.basic.flash".to_owned());
         let native = Node::new("a", Shape::Custom(custom), "A", rect);
         assert_eq!(
-            node_style(&native, &FontChain::standard()),
+            node_style(&native, &FontChain::system()),
             "shape=mxgraph.basic.flash;"
         );
     }
@@ -511,7 +511,7 @@ mod tests {
                 &edge,
                 &DiagramKind::Flowchart,
                 Constraints::default(),
-                &FontChain::standard()
+                &FontChain::system()
             ),
             "edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=0;startArrow=diamondThin;startFill=0;dashed=1;dashPattern=1 4;"
         );

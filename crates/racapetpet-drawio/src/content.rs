@@ -253,7 +253,7 @@ mod tests {
             ],
             layout: None,
         });
-        let children = children(&node, &crate::FontChain::standard());
+        let children = children(&node, &crate::FontChain::system());
         assert_eq!(children.len(), 4);
         // 90 - 26 header - 8 divider = 56 for 3 rows.
         let last = &children[3];

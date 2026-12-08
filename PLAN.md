@@ -198,12 +198,16 @@ traduction. Deux sources, croisées :
   des B-splines « basis ») ; interligne HTML (Mermaid 1.5, draw.io ~1.2) ; colonnes des
   attributs ER fusionnées en une ligne ; couleur de la ligne de vie séquence (draw.io n'a qu'un
   `strokeColor` pour l'en-tête et la ligne).
-- Polices : la liste CSS `font-family` complète passe dans l'IR ; le writer draw.io la résout
-  (`racapetpet_drawio::font`, trait `FontResolver`) : polices déclarées (`--font FAMILLE=URL`),
-  puis polices système / génériques de draw.io, puis catalogue Google Fonts embarqué
-  (`data/google-fonts.txt`, rafraîchi par `scripts/update-google-fonts.sh` ; « X Variable » → X).
-  Une police web est chargée dynamiquement par draw.io via `fontSource` (normal, italique, gras) ;
-  `--no-web-fonts` s'en tient aux polices système.
+- Polices : la liste CSS `font-family` complète passe dans l'IR, ainsi que les `@font-face` du
+  SVG source (`Diagram::fonts` : famille + `url()` du fichier, `local()` ignoré). Le writer
+  draw.io résout chaque liste (`racapetpet_drawio::font`, trait `FontResolver`) : `@font-face`
+  du diagramme, puis polices déclarées (`--font FAMILLE=URL`), polices système / génériques de
+  draw.io, puis Google Fonts (« X Variable » → X). Le catalogue Google est téléchargé à
+  l'exécution, une fois, au premier besoin (`GoogleFonts::online`, feature `web-fonts`) ;
+  injoignable → avertissement, rien n'est résolu par Google. draw.io charge la police à
+  l'ouverture via `fontSource` (feuille CSS ou fichier de police). La bibliothèque s'en tient par
+  défaut aux polices système (`FontChain::system`) ; la CLI ajoute Google sauf `--no-web-fonts`.
+  merman ignore `themeCSS`, donc pas encore de `@font-face` depuis une source Mermaid.
 - Outils : `cargo run -p racapetpet-mermaid --example svg -- f.mmd [layout]` (SVG ou snapshot
   de référence), `--example coverage -- fixtures/*/*.mmd` (éléments sans apparence reprise),
   `cargo run -p racapetpet-svg --example dump -- f.svg [attribut]`.

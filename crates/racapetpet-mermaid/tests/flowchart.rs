@@ -5,7 +5,6 @@
 mod common;
 
 use common::assert_contained;
-use racapetpet_drawio::Options;
 use racapetpet_ir::{Arrow, LineStyle, Shape};
 
 #[test]
@@ -92,6 +91,6 @@ fn committed_example_is_up_to_date() {
     // `cargo run -p racapetpet-cli -- convert examples/m1-flowchart.mmd -o examples/m1-flowchart.drawio`.
     let source = include_str!("../../../examples/m1-flowchart.mmd");
     let conversion = racapetpet_mermaid::convert(source).unwrap();
-    let xml = racapetpet_drawio::write(&[conversion.diagram], &Options::default()).unwrap();
+    let xml = racapetpet_drawio::write(&[conversion.diagram], &common::drawio_options()).unwrap();
     assert_eq!(xml, include_str!("../../../examples/m1-flowchart.drawio"));
 }

@@ -3,6 +3,8 @@
 //! Only the fields this crate reads are declared; everything else is ignored, so new merman
 //! fields do not break deserialization.
 
+use std::cell::OnceCell;
+
 use merman::{OperationControl, RenderOutput, RenderRequest, Renderer, SvgRequest};
 
 use serde::Deserialize;
@@ -18,6 +20,9 @@ pub(crate) struct Snapshot {
     /// Mermaid source, to render SVG on demand.
     #[serde(skip)]
     pub source: String,
+    /// The rendered SVG, once rendered.
+    #[serde(skip)]
+    svg: OnceCell<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -53,6 +58,9 @@ impl Snapshot {
 
     /// The SVG Mermaid renders for this source.
     pub fn svg(&self) -> Result<String, Error> {
+        if let Some(svg) = self.svg.get() {
+            return Ok(svg.clone());
+        }
         let output = Renderer::new()
             .render(RenderRequest::svg(
                 &self.source,
@@ -63,7 +71,7 @@ impl Snapshot {
         let RenderOutput::Svg(Some(svg)) = output else {
             return Err(Error::NoDiagram);
         };
-        Ok(svg.svg().to_owned())
+        Ok(self.svg.get_or_init(|| svg.svg().to_owned()).clone())
     }
 
     pub fn semantic<T: DeserializeOwned>(&self) -> Result<T, Error> {

@@ -25,6 +25,7 @@ svgtypes = "0.16"
 selectors = "0.43"
 cssparser = "0.38"
 cssparser-color = "0.6"
+ureq = { version = "3", default-features = false, features = ["rustls", "platform-verifier", "gzip"] }
 precomputed-hash = "0.1"
 flate2 = "1.1"
 base64 = "0.23"

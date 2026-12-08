@@ -35,7 +35,8 @@ enum Command {
         /// (repeatable).
         #[arg(long = "font", value_name = "FAMILY=URL")]
         fonts: Vec<String>,
-        /// Resolve fonts to system fonts only: no web font is loaded when the diagram opens.
+        /// Resolve fonts to system fonts and the source's `@font-face` only: the Google Fonts
+        /// catalog is not fetched.
         #[arg(long)]
         no_web_fonts: bool,
     },
@@ -80,8 +81,12 @@ fn convert(input: &Path, from: Option<Language>) -> anyhow::Result<racapetpet_me
     }
 }
 
-/// Declared web fonts first, then system fonts, then (unless disabled) Google Fonts.
-fn font_resolver(declared: &[String], no_web_fonts: bool) -> anyhow::Result<FontChain> {
+/// Declared web fonts first, then system fonts, then (unless disabled) Google Fonts, whose
+/// catalog is fetched on first use; the Google resolver is returned to report a failed fetch.
+fn font_resolver(
+    declared: &[String],
+    no_web_fonts: bool,
+) -> anyhow::Result<(FontChain, Option<Arc<GoogleFonts>>)> {
     let mut web = WebFonts::default();
     for entry in declared {
         let Some((family, url)) = entry.split_once('=') else {
@@ -90,10 +95,11 @@ fn font_resolver(declared: &[String], no_web_fonts: bool) -> anyhow::Result<Font
         web = web.with(family.trim(), url.trim());
     }
     let mut chain = FontChain(vec![Arc::new(web), Arc::new(SystemFonts)]);
-    if !no_web_fonts {
-        chain.0.push(Arc::new(GoogleFonts::builtin()));
+    let google = (!no_web_fonts).then(|| Arc::new(GoogleFonts::online()));
+    if let Some(google) = &google {
+        chain.0.push(google.clone());
     }
-    Ok(chain)
+    Ok((chain, google))
 }
 
 fn warn(input: &Path, warnings: &[String]) {
@@ -113,13 +119,19 @@ fn main() -> anyhow::Result<()> {
             no_web_fonts,
         } => {
             let conversion = convert(&input, from)?;
+            let (fonts, google) = font_resolver(&fonts, no_web_fonts)?;
             warn(&input, &conversion.warnings);
             let options = racapetpet_drawio::Options {
                 compress,
-                fonts: Arc::new(font_resolver(&fonts, no_web_fonts)?),
+                fonts: Arc::new(fonts),
                 ..Default::default()
             };
             let xml = racapetpet_drawio::write(&[conversion.diagram], &options)?;
+            if let Some(error) = google.as_deref().and_then(GoogleFonts::load_error) {
+                eprintln!(
+                    "warning: Google Fonts catalog unavailable ({error}); web fonts not resolved"
+                );
+            }
             match output {
                 Some(path) => std::fs::write(&path, xml)
                     .with_context(|| format!("writing {}", path.display()))?,

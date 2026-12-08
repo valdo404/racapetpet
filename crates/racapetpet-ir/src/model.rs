@@ -681,6 +681,15 @@ impl Edge {
     }
 }
 
+/// A font the source declares with its file (`@font-face`), so viewers can load it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FontFace {
+    /// Family name, as `font-family` lists name it.
+    pub family: String,
+    /// URL of the font file (`https:`, `data:`…).
+    pub source: String,
+}
+
 /// One diagram: what a single draw.io page shows.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Diagram {
@@ -696,6 +705,8 @@ pub struct Diagram {
     pub source: Option<SourceRef>,
     /// Diagram-wide properties (direction, autonumbering, theme…).
     pub properties: BTreeMap<String, Value>,
+    /// Fonts the source declares (`@font-face`), loaded before any other.
+    pub fonts: Vec<FontFace>,
 }
 
 impl Diagram {
@@ -708,6 +719,7 @@ impl Diagram {
             edges: Vec::new(),
             source: None,
             properties: BTreeMap::new(),
+            fonts: Vec::new(),
         }
     }
 

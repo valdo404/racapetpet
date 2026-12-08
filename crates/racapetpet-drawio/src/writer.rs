@@ -7,7 +7,7 @@ use quick_xml::events::{BytesDecl, BytesEnd, BytesStart, BytesText, Event};
 use racapetpet_ir::{Diagram, Edge, Node, NodeId, Point, Rect, Semantics, Value, kinds};
 
 use crate::content::{children, html_label, node_value};
-use crate::font::{FontChain, FontResolver};
+use crate::font::{FontChain, FontFaces, FontResolver};
 use crate::num::fmt_num;
 use crate::{Error, codec, style};
 
@@ -29,7 +29,9 @@ pub struct Options {
     /// Keep element semantics as cell data (`<object kind="uml.class" …>`, shown by draw.io's
     /// "Edit Data"), so the diagram can be read back or converted further.
     pub semantics: bool,
-    /// Picks each cell's font from its `font-family` list, and where draw.io loads it from.
+    /// Picks each cell's font from its `font-family` list, and where draw.io loads it from,
+    /// after the fonts the diagram declares itself ([`Diagram::fonts`]). The default keeps to
+    /// system fonts; [`FontChain::web`] adds Google Fonts.
     pub fonts: Arc<dyn FontResolver>,
 }
 
@@ -40,7 +42,7 @@ impl Default for Options {
             margin: Some(20.0),
             pretty: true,
             semantics: true,
-            fonts: Arc::new(FontChain::standard()),
+            fonts: Arc::new(FontChain::system()),
         }
     }
 }
@@ -129,13 +131,21 @@ fn ordered_nodes(diagram: &Diagram) -> Vec<&Node> {
     nodes.into_iter().map(|(_, n)| n).collect()
 }
 
+/// The fonts the diagram declares (`@font-face`), then those of the options.
+fn diagram_fonts<'a>(diagram: &'a Diagram, options: &'a Options) -> FontFaces<'a> {
+    FontFaces {
+        faces: &diagram.fonts,
+        then: options.fonts.as_ref(),
+    }
+}
+
 fn write_nodes<W: Write>(
     w: &mut Writer<W>,
     diagram: &Diagram,
     (dx, dy): (f64, f64),
     options: &Options,
 ) -> Result<(), Error> {
-    let fonts = options.fonts.as_ref();
+    let fonts = &diagram_fonts(diagram, options);
     let by_id: HashMap<&NodeId, &Node> = diagram.nodes.iter().map(|n| (&n.id, n)).collect();
     for node in ordered_nodes(diagram) {
         let (parent_cell, origin) = match node.parent.as_ref().and_then(|p| by_id.get(p)) {
@@ -261,7 +271,7 @@ fn write_model<W: Write>(
                         edge,
                         &diagram.kind,
                         path.constraints,
-                        options.fonts.as_ref(),
+                        &diagram_fonts(diagram, options),
                     ),
                 ),
                 ("edge", "1"),

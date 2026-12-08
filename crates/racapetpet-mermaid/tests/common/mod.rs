@@ -39,9 +39,20 @@ pub fn convert_fixture(path: &std::path::Path) -> String {
             "{name}: {warning}"
         );
     }
-    racapetpet_drawio::write(
-        &[conversion.diagram],
-        &racapetpet_drawio::Options::default(),
-    )
-    .unwrap_or_else(|e| panic!("{name}: {e}"))
+    racapetpet_drawio::write(&[conversion.diagram], &drawio_options())
+        .unwrap_or_else(|e| panic!("{name}: {e}"))
+}
+
+/// Default output, with Google Fonts resolved against the fonts the fixtures use instead of the
+/// catalog fetched online: tests stay offline and deterministic.
+pub fn drawio_options() -> racapetpet_drawio::Options {
+    use racapetpet_drawio::FontChain;
+    use racapetpet_drawio::font::GoogleFonts;
+
+    racapetpet_drawio::Options {
+        fonts: std::sync::Arc::new(
+            FontChain::system().then(GoogleFonts::from_families(["Recursive", "Open Sans"])),
+        ),
+        ..racapetpet_drawio::Options::default()
+    }
 }

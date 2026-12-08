@@ -269,3 +269,19 @@ fn semantics_become_cell_data() {
     .unwrap();
     assert!(!plain.contains("<object"));
 }
+
+#[test]
+fn declared_font_faces_load_from_their_file() {
+    let mut d = common::sample();
+    d.fonts.push(racapetpet_ir::FontFace {
+        family: "Corp Sans".into(),
+        source: "https://cdn.example/corp.woff2".into(),
+    });
+    d.nodes[0].style.font_family = Some("\"Corp Sans\", sans-serif".into());
+    d.nodes[1].style.font_family = Some("Unknown, monospace".into());
+    let xml = write(&[d], &Options::default()).unwrap();
+    assert!(
+        xml.contains("fontFamily=Corp Sans;fontSource=https%3A%2F%2Fcdn.example%2Fcorp.woff2;")
+    );
+    assert!(xml.contains("fontFamily=Courier New;"));
+}

@@ -195,11 +195,8 @@ fn committed_examples_are_up_to_date() {
     ];
     for (source, expected) in examples {
         let conversion = racapetpet_mermaid::convert(source).unwrap();
-        let xml = racapetpet_drawio::write(
-            &[conversion.diagram],
-            &racapetpet_drawio::Options::default(),
-        )
-        .unwrap();
+        let xml =
+            racapetpet_drawio::write(&[conversion.diagram], &common::drawio_options()).unwrap();
         assert_eq!(xml, expected);
     }
 }

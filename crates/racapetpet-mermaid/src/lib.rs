@@ -68,6 +68,10 @@ pub fn convert(source: &str) -> Result<Conversion, Error> {
         other => return Err(Error::Unsupported(other.to_owned())),
     };
     conversion.diagram.title = snapshot.meta.title.clone().filter(|t| !t.is_empty());
+    // Fonts the rendering declares with their file, for the viewer to load.
+    if let Ok(svg) = snapshot.svg() {
+        conversion.diagram.fonts = racapetpet_svg::font_faces(&svg).unwrap_or_default();
+    }
     conversion.diagram.source = Some(SourceRef {
         language: SourceLanguage::Mermaid,
         text: source.to_owned(),

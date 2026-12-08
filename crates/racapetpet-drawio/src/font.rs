@@ -3,9 +3,10 @@
 
 use std::collections::HashMap;
 use std::fmt;
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 
 use percent_encoding::utf8_percent_encode;
+use racapetpet_ir::FontFace;
 
 use crate::codec::URI_COMPONENT;
 
@@ -121,52 +122,140 @@ impl FontResolver for SystemFonts {
     }
 }
 
-/// The Google Fonts catalog (`data/google-fonts.txt`, refreshed by
-/// `scripts/update-google-fonts.sh`): its families load from the Google Fonts API, regular,
-/// italic, bold and bold italic where they exist. Fontsource's `<Family> Variable` names (as
-/// Mermaid's themes write them) resolve to `<Family>`.
-#[derive(Debug, Clone)]
+/// Google Fonts: families of the catalog load from the Google Fonts API (regular, italic, bold
+/// and bold italic where they exist). Fontsource's `<Family> Variable` names (as Mermaid's
+/// themes write them) resolve to `<Family>`.
+///
+/// [`GoogleFonts::online`] fetches the catalog at run time, once, on the first family the
+/// resolvers before it did not know; when it cannot be fetched, nothing resolves here and
+/// [`GoogleFonts::load_error`] says why.
+#[derive(Debug)]
 pub struct GoogleFonts {
-    by_lowercase: HashMap<String, String>,
+    origin: Origin,
+    catalog: OnceLock<Result<HashMap<String, String>, String>>,
 }
 
+#[derive(Debug)]
+enum Origin {
+    #[cfg_attr(not(feature = "web-fonts"), allow(dead_code))]
+    Url(String),
+    Families(Vec<String>),
+}
+
+/// Where Google publishes the catalog's metadata (JSON, families under `familyMetadataList`).
+pub const GOOGLE_FONTS_METADATA: &str = "https://fonts.google.com/metadata/fonts";
+
 impl GoogleFonts {
-    /// The catalog built into this crate.
+    /// The catalog published by Google, fetched on first use.
+    #[cfg(feature = "web-fonts")]
     #[must_use]
-    pub fn builtin() -> Self {
-        Self::from_catalog(include_str!("../data/google-fonts.txt"))
+    pub fn online() -> Self {
+        Self::from_url(GOOGLE_FONTS_METADATA)
     }
 
-    /// A catalog of family names, one per line.
+    /// A catalog fetched on first use from `url` (Google's metadata format: a mirror, a proxy).
+    #[cfg(feature = "web-fonts")]
     #[must_use]
-    pub fn from_catalog(catalog: &str) -> Self {
+    pub fn from_url(url: &str) -> Self {
         Self {
-            by_lowercase: catalog
-                .lines()
-                .map(str::trim)
-                .filter(|family| !family.is_empty())
-                .map(|family| (family.to_lowercase(), family.to_owned()))
-                .collect(),
+            origin: Origin::Url(url.to_owned()),
+            catalog: OnceLock::new(),
         }
     }
 
+    /// A catalog given as family names (tests, offline use).
+    #[must_use]
+    pub fn from_families<S: AsRef<str>>(families: impl IntoIterator<Item = S>) -> Self {
+        Self {
+            origin: Origin::Families(
+                families
+                    .into_iter()
+                    .map(|f| f.as_ref().trim().to_owned())
+                    .collect(),
+            ),
+            catalog: OnceLock::new(),
+        }
+    }
+
+    /// Why the catalog could not be loaded, once a lookup tried to.
+    #[must_use]
+    pub fn load_error(&self) -> Option<&str> {
+        self.catalog.get()?.as_ref().err().map(String::as_str)
+    }
+
+    fn catalog(&self) -> Option<&HashMap<String, String>> {
+        self.catalog
+            .get_or_init(|| {
+                let families = match &self.origin {
+                    Origin::Families(families) => families.clone(),
+                    #[cfg(feature = "web-fonts")]
+                    Origin::Url(url) => fetch_catalog(url)?,
+                    #[cfg(not(feature = "web-fonts"))]
+                    Origin::Url(_) => return Err("built without the web-fonts feature".into()),
+                };
+                Ok(families
+                    .into_iter()
+                    .filter(|family| !family.is_empty())
+                    .map(|family| (family.to_lowercase(), family))
+                    .collect())
+            })
+            .as_ref()
+            .ok()
+    }
+
     fn find(&self, family: &str) -> Option<&str> {
+        let catalog = self.catalog()?;
         let lower = family.to_lowercase();
-        self.by_lowercase
+        catalog
             .get(&lower)
             .or_else(|| {
                 lower
                     .strip_suffix(" variable")
-                    .and_then(|base| self.by_lowercase.get(base.trim_end()))
+                    .and_then(|base| catalog.get(base.trim_end()))
             })
             .map(String::as_str)
     }
 }
 
-impl Default for GoogleFonts {
-    fn default() -> Self {
-        Self::builtin()
-    }
+/// Family names of Google's catalog metadata (served behind an anti-JSON-hijacking prefix).
+///
+/// # Errors
+///
+/// When the metadata is not JSON or has no family list.
+pub fn parse_metadata(metadata: &str) -> Result<Vec<String>, String> {
+    let json = metadata
+        .find('{')
+        .map_or(metadata, |start| &metadata[start..]);
+    let value: serde_json::Value =
+        serde_json::from_str(json).map_err(|e| format!("Google Fonts metadata: {e}"))?;
+    let list = value
+        .get("familyMetadataList")
+        .and_then(serde_json::Value::as_array)
+        .ok_or("Google Fonts metadata: no familyMetadataList")?;
+    Ok(list
+        .iter()
+        .filter_map(|entry| entry.get("family")?.as_str().map(str::to_owned))
+        .collect())
+}
+
+#[cfg(feature = "web-fonts")]
+fn fetch_catalog(url: &str) -> Result<Vec<String>, String> {
+    let agent: ureq::Agent = ureq::Agent::config_builder()
+        .timeout_global(Some(std::time::Duration::from_secs(20)))
+        .build()
+        .into();
+    let metadata = agent
+        .get(url)
+        .call()
+        .and_then(|mut response| {
+            response
+                .body_mut()
+                .with_config()
+                .limit(64 << 20)
+                .read_to_string()
+        })
+        .map_err(|e| format!("fetching {url}: {e}"))?;
+    parse_metadata(&metadata)
 }
 
 impl FontResolver for GoogleFonts {
@@ -210,18 +299,50 @@ impl FontResolver for WebFonts {
     }
 }
 
+/// The `@font-face` rules a diagram's source declared ([`racapetpet_ir::FontFace`]): each
+/// family loads from its own font file, before any other resolver is asked.
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct FontFaces<'a> {
+    pub faces: &'a [FontFace],
+    pub then: &'a dyn FontResolver,
+}
+
+impl FontResolver for FontFaces<'_> {
+    fn resolve(&self, family: &str) -> Option<ResolvedFont> {
+        self.faces
+            .iter()
+            .find(|face| face.family.eq_ignore_ascii_case(family))
+            .map(|face| ResolvedFont {
+                family: face.family.clone(),
+                source: Some(face.source.clone()),
+            })
+            .or_else(|| self.then.resolve(family))
+    }
+}
+
 /// Resolvers tried in order, the first answer winning.
 #[derive(Debug, Clone, Default)]
 pub struct FontChain(pub Vec<Arc<dyn FontResolver>>);
 
 impl FontChain {
-    /// System fonts, then Google Fonts.
+    /// System fonts only: no lookup leaves the machine.
     #[must_use]
-    pub fn standard() -> Self {
-        Self(vec![
-            Arc::new(SystemFonts),
-            Arc::new(GoogleFonts::builtin()),
-        ])
+    pub fn system() -> Self {
+        Self(vec![Arc::new(SystemFonts)])
+    }
+
+    /// System fonts, then Google Fonts, whose catalog is fetched on first use.
+    #[cfg(feature = "web-fonts")]
+    #[must_use]
+    pub fn web() -> Self {
+        Self::system().then(GoogleFonts::online())
+    }
+
+    /// Tries `resolver` after the others.
+    #[must_use]
+    pub fn then(mut self, resolver: impl FontResolver + 'static) -> Self {
+        self.0.push(Arc::new(resolver));
+        self
     }
 
     /// Tries `resolver` before the others.
@@ -261,6 +382,39 @@ pub(crate) fn style_entries(
 mod tests {
     use super::*;
 
+    fn fixture() -> FontChain {
+        FontChain::system().then(GoogleFonts::from_families(["Recursive", "Open Sans"]))
+    }
+
+    #[test]
+    fn parses_google_metadata() {
+        let metadata = r#")]}'
+{"familyMetadataList":[{"family":"Recursive"},{"family":"Open Sans"}]}"#;
+        assert_eq!(
+            parse_metadata(metadata).unwrap(),
+            ["Recursive", "Open Sans"]
+        );
+        assert!(parse_metadata("{}").is_err());
+    }
+
+    #[test]
+    fn declared_font_faces_come_first() {
+        let faces = [FontFace {
+            family: "Open Sans".into(),
+            source: "https://cdn.example/open-sans.woff2".into(),
+        }];
+        let chain = fixture();
+        let fonts = FontFaces {
+            faces: &faces,
+            then: &chain,
+        };
+        assert_eq!(
+            resolve(&fonts, "'open sans'").unwrap().source.as_deref(),
+            Some("https://cdn.example/open-sans.woff2")
+        );
+        assert_eq!(resolve(&fonts, "Recursive").unwrap().family, "Recursive");
+    }
+
     #[test]
     fn parses_family_lists() {
         assert_eq!(
@@ -272,7 +426,7 @@ mod tests {
 
     #[test]
     fn resolves_in_order() {
-        let fonts = FontChain::standard();
+        let fonts = fixture();
         let font = |list| resolve(&fonts, list).unwrap();
         assert_eq!(
             font(r#""Recursive Variable",arial,sans-serif"#),
@@ -292,8 +446,8 @@ mod tests {
             ResolvedFont::installed("Courier New")
         );
         assert_eq!(font("Nope, Other"), ResolvedFont::installed("Nope"));
-        let custom = FontChain::standard()
-            .first(WebFonts::default().with("Corp Sans", "https://cdn.example/corp.css"));
+        let custom = FontChain::default()
+            .then(WebFonts::default().with("Corp Sans", "https://cdn.example/corp.css"));
         assert_eq!(
             resolve(&custom, "corp sans").unwrap().source.as_deref(),
             Some("https://cdn.example/corp.css")
@@ -303,7 +457,7 @@ mod tests {
     #[test]
     fn writes_draw_io_entries() {
         assert_eq!(
-            style_entries(&FontChain::standard(), "'Open Sans'"),
+            style_entries(&fixture(), "'Open Sans'"),
             [
                 ("fontFamily", "Open Sans".to_owned()),
                 (
