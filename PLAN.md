@@ -124,6 +124,15 @@ merman → modèle sémantique (`merman-core`) + layout (`merman-render-core` :
 `LayoutNode`/`LayoutEdge`/`LayoutCluster`) → IR. Le sémantique donne les types et
 étiquettes, le layout les positions ; les deux sont joints par id.
 
+Spike validé (merman-cli 0.12.2, `parse` / `layout`) :
+- `layout` d'un flowchart renvoie `nodes` (clusters inclus, `is_cluster`), `shapeGeometries`
+  (forme, bornes, zone d'étiquette), `edges` (`from`/`to`, `points`, étiquettes de milieu et
+  d'extrémités, marqueurs, `stroke_dasharray`), `clusters`, `bounds`.
+- **Les `x`/`y` des nœuds sont des centres** → conversion en coin haut-gauche pour draw.io.
+- `sequence` expose aussi `nodes`/`edges`/`clusters`/`bounds` positionnés.
+- `parse` donne le modèle sémantique (type de flèche, `stroke`, `classDefs`, `style`…).
+On utilisera la bibliothèque directement (mêmes structures), pas le CLI.
+
 ### 3.4 PlantUML (`racapetpet-plantuml`)
 
 Fork plantuml-rs : préprocesseur + stdlib (C4 inclus) + parseurs inchangés. Ajout dans le fork
