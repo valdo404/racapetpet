@@ -13,55 +13,55 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/022.mmd
         </object>
         <mxCell id="1" parent="0"/>
         <object label="Company" id="n-Company" kind="uml.namespace">
-          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#f9f9fb;strokeColor=#28253d;strokeWidth=1;fontColor=#000000;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#f9f9fb;strokeColor=#28253d;strokeWidth=1;fontColor=#000000;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="46.77" y="20" width="355.68" height="170" as="geometry"/>
           </mxCell>
         </object>
         <object label="Company.Engineering.Backend" id="n-Company.Engineering.Backend" kind="uml.namespace">
-          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#f9f9fb;strokeColor=#28253d;strokeWidth=1;fontColor=#000000;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#f9f9fb;strokeColor=#28253d;strokeWidth=1;fontColor=#000000;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="20" y="261" width="196.13" height="170" as="geometry"/>
           </mxCell>
         </object>
         <object label="Company.Engineering.Frontend" id="n-Company.Engineering.Frontend" kind="uml.namespace">
-          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#f9f9fb;strokeColor=#28253d;strokeWidth=1;fontColor=#000000;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#f9f9fb;strokeColor=#28253d;strokeWidth=1;fontColor=#000000;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="236.13" y="261" width="210.06" height="170" as="geometry"/>
           </mxCell>
         </object>
         <object label="CEO" id="n-CEO" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-CEO-2" methods="[{&quot;id&quot;:&quot;makeDecisions&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;text&quot;:&quot;+makeDecisions()&quot;,&quot;visibility&quot;:&quot;+&quot;}]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="n-Company">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;shadow=1;" vertex="1" parent="n-Company">
             <mxGeometry x="115.26" y="25" width="135.16" height="120" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-CEO-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-CEO">
           <mxGeometry x="0" y="65" width="135.16" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="n-CEO-s1r0" value="+makeDecisions()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Recursive Variable;fontSize=14;fontColor=#28253d;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-CEO">
+        <mxCell id="n-CEO-s1r0" value="+makeDecisions()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;fontColor=#28253d;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-CEO">
           <mxGeometry x="0" y="88.5" width="135.16" height="21" as="geometry"/>
         </mxCell>
         <object label="Designer" id="n-Designer" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-Designer-1" methods="[{&quot;id&quot;:&quot;createMockup&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;text&quot;:&quot;+createMockup()&quot;,&quot;visibility&quot;:&quot;+&quot;}]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#2dd4bf;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="n-Company.Engineering.Frontend">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#2dd4bf;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;shadow=1;" vertex="1" parent="n-Company.Engineering.Frontend">
             <mxGeometry x="35" y="25" width="140.06" height="120" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-Designer-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Designer">
           <mxGeometry x="0" y="65" width="140.06" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Designer-s1r0" value="+createMockup()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Recursive Variable;fontSize=14;fontColor=#28253d;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Designer">
+        <mxCell id="n-Designer-s1r0" value="+createMockup()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;fontColor=#28253d;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Designer">
           <mxGeometry x="0" y="88.5" width="140.06" height="21" as="geometry"/>
         </mxCell>
         <object label="Developer" id="n-Developer" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-Developer-0" methods="[{&quot;id&quot;:&quot;writeCode&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;text&quot;:&quot;+writeCode()&quot;,&quot;visibility&quot;:&quot;+&quot;}]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="n-Company.Engineering.Backend">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;shadow=1;" vertex="1" parent="n-Company.Engineering.Backend">
             <mxGeometry x="35" y="25" width="126.13" height="120" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-Developer-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Developer">
           <mxGeometry x="0" y="65" width="126.13" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Developer-s1r0" value="+writeCode()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Recursive Variable;fontSize=14;fontColor=#28253d;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Developer">
+        <mxCell id="n-Developer-s1r0" value="+writeCode()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;fontColor=#28253d;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Developer">
           <mxGeometry x="0" y="88.5" width="126.13" height="21" as="geometry"/>
         </mxCell>
         <object label="oversees" id="e-0" kind="uml.relation" end.source="none" end.target="dependency" line="solid" relation="dependency">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0;exitY=0.9291;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;" edge="1" parent="1" source="n-CEO" target="n-Developer">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0;exitY=0.9291;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;" edge="1" parent="1" source="n-CEO" target="n-Developer">
             <mxGeometry relative="1" as="geometry">
               <mxPoint x="0" y="15.14" as="offset"/>
               <Array as="points">
@@ -73,7 +73,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/022.mmd
           </mxCell>
         </object>
         <object label="oversees" id="e-1" kind="uml.relation" end.source="none" end.target="dependency" line="solid" relation="dependency">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=1;exitY=0.9291;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;" edge="1" parent="1" source="n-CEO" target="n-Designer">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=1;exitY=0.9291;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;" edge="1" parent="1" source="n-CEO" target="n-Designer">
             <mxGeometry relative="1" as="geometry">
               <mxPoint x="0" y="15.14" as="offset"/>
               <Array as="points">

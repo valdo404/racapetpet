@@ -4,6 +4,7 @@ use std::fmt::Write as _;
 
 use racapetpet_ir::{CompartmentLayout, Detail, Node, Rect, Shape, TextLine};
 
+use crate::font::{self, FontResolver};
 use crate::num::fmt_num;
 
 /// Escapes plain text for a `html=1` label: markup characters, then line breaks as `<br>`.
@@ -112,7 +113,7 @@ const DIVIDER: f64 = 8.0;
 
 /// Rows and dividers of a [`Shape::Compartments`] node, stacked under the header and stretched
 /// to fill the node's height.
-pub(crate) fn children(node: &Node) -> Vec<Child> {
+pub(crate) fn children(node: &Node, fonts: &dyn FontResolver) -> Vec<Child> {
     let (
         Shape::Compartments,
         Detail::Compartments {
@@ -122,7 +123,7 @@ pub(crate) fn children(node: &Node) -> Vec<Child> {
     else {
         return Vec::new();
     };
-    let row_style = format!("{ROW_STYLE}{}", font_style(node));
+    let row_style = format!("{ROW_STYLE}{}", font_style(node, fonts));
     let even_style = format!("{row_style}spacingLeft=4;spacingRight=4;");
     if let Some(layout) = layout.as_ref().filter(|l| {
         l.dividers.len() == sections.len()
@@ -204,10 +205,12 @@ fn exact_children(
 }
 
 /// The node's font, for the cells that carry its text.
-fn font_style(node: &Node) -> String {
+fn font_style(node: &Node, fonts: &dyn FontResolver) -> String {
     let mut style = String::new();
-    if let Some(family) = &node.style.font_family {
-        let _ = write!(style, "fontFamily={};", family.replace(';', ""));
+    if let Some(families) = &node.style.font_family {
+        for (key, value) in font::style_entries(fonts, families) {
+            let _ = write!(style, "{key}={value};");
+        }
     }
     if let Some(size) = node.style.font_size {
         let _ = write!(style, "fontSize={};", fmt_num(size));
@@ -250,7 +253,7 @@ mod tests {
             ],
             layout: None,
         });
-        let children = children(&node);
+        let children = children(&node, &crate::FontChain::standard());
         assert_eq!(children.len(), 4);
         // 90 - 26 header - 8 divider = 56 for 3 rows.
         let last = &children[3];

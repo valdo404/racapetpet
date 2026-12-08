@@ -13,60 +13,60 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/003.mmd
         </object>
         <mxCell id="1" parent="0"/>
         <object label="Customer" id="n-Customer" kind="uml.class" attributes="[{&quot;id&quot;:&quot;String name&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;+String name&quot;,&quot;visibility&quot;:&quot;+&quot;},{&quot;id&quot;:&quot;String email&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;+String email&quot;,&quot;visibility&quot;:&quot;+&quot;}]" cssClasses="default" domId="classId-Customer-0" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ececff;strokeColor=#9370db;strokeWidth=1;fontColor=#131300;fontFamily=trebuchet ms;fontSize=16;" vertex="1" parent="1">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ececff;strokeColor=#9370db;strokeWidth=1;fontColor=#131300;fontFamily=Trebuchet MS;fontSize=16;" vertex="1" parent="1">
             <mxGeometry x="121.76" y="20" width="144.96" height="144" as="geometry"/>
           </mxCell>
         </object>
-        <mxCell id="n-Customer-s0r0" value="+String name" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=trebuchet ms;fontSize=16;fontColor=#131300;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Customer">
+        <mxCell id="n-Customer-s0r0" value="+String name" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Trebuchet MS;fontSize=16;fontColor=#131300;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Customer">
           <mxGeometry x="0" y="60" width="144.96" height="24" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Customer-s0r1" value="+String email" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=trebuchet ms;fontSize=16;fontColor=#131300;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Customer">
+        <mxCell id="n-Customer-s0r1" value="+String email" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Trebuchet MS;fontSize=16;fontColor=#131300;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Customer">
           <mxGeometry x="0" y="84" width="144.96" height="24" as="geometry"/>
         </mxCell>
         <mxCell id="n-Customer-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Customer">
           <mxGeometry x="0" y="116" width="144.96" height="8" as="geometry"/>
         </mxCell>
         <object label="LineItem" id="n-LineItem" kind="uml.class" attributes="[{&quot;id&quot;:&quot;int quantity&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;+int quantity&quot;,&quot;visibility&quot;:&quot;+&quot;}]" cssClasses="default" domId="classId-LineItem-2" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ececff;strokeColor=#9370db;strokeWidth=1;fontColor=#131300;fontFamily=trebuchet ms;fontSize=16;" vertex="1" parent="1">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ececff;strokeColor=#9370db;strokeWidth=1;fontColor=#131300;fontFamily=Trebuchet MS;fontSize=16;" vertex="1" parent="1">
             <mxGeometry x="20" y="495" width="138.72" height="120" as="geometry"/>
           </mxCell>
         </object>
-        <mxCell id="n-LineItem-s0r0" value="+int quantity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=trebuchet ms;fontSize=16;fontColor=#131300;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-LineItem">
+        <mxCell id="n-LineItem-s0r0" value="+int quantity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Trebuchet MS;fontSize=16;fontColor=#131300;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-LineItem">
           <mxGeometry x="0" y="60" width="138.72" height="24" as="geometry"/>
         </mxCell>
         <mxCell id="n-LineItem-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-LineItem">
           <mxGeometry x="0" y="92" width="138.72" height="8" as="geometry"/>
         </mxCell>
         <object label="Order" id="n-Order" kind="uml.class" attributes="[{&quot;id&quot;:&quot;String id&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;+String id&quot;,&quot;visibility&quot;:&quot;+&quot;},{&quot;id&quot;:&quot;Date placedAt&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;+Date placedAt&quot;,&quot;visibility&quot;:&quot;+&quot;}]" cssClasses="default" domId="classId-Order-1" methods="[{&quot;id&quot;:&quot;total&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;returnType&quot;:&quot;Money&quot;,&quot;text&quot;:&quot;+total() : Money&quot;,&quot;visibility&quot;:&quot;+&quot;}]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ececff;strokeColor=#9370db;strokeWidth=1;fontColor=#131300;fontFamily=trebuchet ms;fontSize=16;" vertex="1" parent="1">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ececff;strokeColor=#9370db;strokeWidth=1;fontColor=#131300;fontFamily=Trebuchet MS;fontSize=16;" vertex="1" parent="1">
             <mxGeometry x="121.04" y="238" width="146.4" height="168" as="geometry"/>
           </mxCell>
         </object>
-        <mxCell id="n-Order-s0r0" value="+String id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=trebuchet ms;fontSize=16;fontColor=#131300;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Order">
+        <mxCell id="n-Order-s0r0" value="+String id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Trebuchet MS;fontSize=16;fontColor=#131300;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Order">
           <mxGeometry x="0" y="60" width="146.4" height="24" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Order-s0r1" value="+Date placedAt" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=trebuchet ms;fontSize=16;fontColor=#131300;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Order">
+        <mxCell id="n-Order-s0r1" value="+Date placedAt" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Trebuchet MS;fontSize=16;fontColor=#131300;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Order">
           <mxGeometry x="0" y="84" width="146.4" height="24" as="geometry"/>
         </mxCell>
         <mxCell id="n-Order-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Order">
           <mxGeometry x="0" y="116" width="146.4" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Order-s1r0" value="+total() : Money" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=trebuchet ms;fontSize=16;fontColor=#131300;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Order">
+        <mxCell id="n-Order-s1r0" value="+total() : Money" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Trebuchet MS;fontSize=16;fontColor=#131300;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Order">
           <mxGeometry x="0" y="132" width="146.4" height="24" as="geometry"/>
         </mxCell>
         <object label="&amp;laquo;interface&amp;raquo;&lt;br&gt;Payment" id="n-Payment" kind="uml.class" stereotypes="interface" attributes="[]" cssClasses="default" domId="classId-Payment-3" methods="[{&quot;id&quot;:&quot;authorise&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;returnType&quot;:&quot;bool&quot;,&quot;text&quot;:&quot;+authorise() : bool&quot;,&quot;visibility&quot;:&quot;+&quot;}]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ececff;strokeColor=#9370db;strokeWidth=1;fontColor=#131300;fontFamily=trebuchet ms;fontSize=16;" vertex="1" parent="1">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ececff;strokeColor=#9370db;strokeWidth=1;fontColor=#131300;fontFamily=Trebuchet MS;fontSize=16;" vertex="1" parent="1">
             <mxGeometry x="208.72" y="480" width="180.8" height="150" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-Payment-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Payment">
           <mxGeometry x="0" y="92" width="180.8" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Payment-s1r0" value="+authorise() : bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=trebuchet ms;fontSize=16;fontColor=#131300;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Payment">
+        <mxCell id="n-Payment-s1r0" value="+authorise() : bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Trebuchet MS;fontSize=16;fontColor=#131300;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Payment">
           <mxGeometry x="0" y="114" width="180.8" height="24" as="geometry"/>
         </mxCell>
         <object label="places" id="e-0" kind="uml.relation" end.source="none" end.target="dependency" line="solid" multiplicity.source="1" multiplicity.target="*" relation="dependency">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#333333;strokeWidth=1;fontColor=#131300;fontFamily=trebuchet ms;fontSize=16;align=center;" edge="1" parent="1" source="n-Customer" target="n-Order">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#333333;strokeWidth=1;fontColor=#131300;fontFamily=Trebuchet MS;fontSize=16;align=center;" edge="1" parent="1" source="n-Customer" target="n-Order">
             <mxGeometry relative="1" as="geometry">
               <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
@@ -86,7 +86,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/003.mmd
           </mxGeometry>
         </mxCell>
         <object label="contains" id="e-1" kind="uml.relation" end.source="composition" end.target="none" line="solid" multiplicity.source="1" multiplicity.target="*" relation="composition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=diamondThin;startFill=1;exitX=0.0027;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#333333;strokeWidth=1;fontColor=#131300;fontFamily=trebuchet ms;fontSize=16;align=center;" edge="1" parent="1" source="n-Order" target="n-LineItem">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=diamondThin;startFill=1;exitX=0.0027;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#333333;strokeWidth=1;fontColor=#131300;fontFamily=Trebuchet MS;fontSize=16;align=center;" edge="1" parent="1" source="n-Order" target="n-LineItem">
             <mxGeometry relative="1" as="geometry">
               <mxPoint x="0" y="-1.52" as="offset"/>
               <Array as="points">
@@ -106,7 +106,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/003.mmd
           </mxGeometry>
         </mxCell>
         <object label="settled by" id="e-2" kind="uml.relation" end.source="none" end.target="dependency" line="solid" relation="dependency">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.9973;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#333333;strokeWidth=1;fontColor=#131300;fontFamily=trebuchet ms;fontSize=16;align=center;" edge="1" parent="1" source="n-Order" target="n-Payment">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.9973;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#333333;strokeWidth=1;fontColor=#131300;fontFamily=Trebuchet MS;fontSize=16;align=center;" edge="1" parent="1" source="n-Order" target="n-Payment">
             <mxGeometry relative="1" as="geometry">
               <mxPoint x="3.92" y="4.52" as="offset"/>
               <Array as="points">

@@ -17,12 +17,14 @@
 
 mod codec;
 mod content;
+pub mod font;
 mod num;
 mod stencil;
 mod style;
 mod writer;
 
 pub use codec::{compress, decompress};
+pub use font::{FontChain, FontResolver};
 pub use writer::{Options, write};
 
 /// Why a document could not be written.

@@ -18,7 +18,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/021.mmd
           </mxCell>
         </object>
         <object label="Still" id="n-Still" kind="state.state" centerLabel="true" cssClasses="notMoving statediagram-state" domId="state-Still-3" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
             <mxGeometry x="20" y="84" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
@@ -28,12 +28,12 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/021.mmd
           </mxCell>
         </object>
         <object label="Moving" id="n-Moving" kind="state.state" centerLabel="true" cssClasses="movement statediagram-state" domId="state-Moving-4" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontStyle=2;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontStyle=2;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
             <mxGeometry x="61.5" y="171" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
         <object label="Crash" id="n-Crash" kind="state.state" centerLabel="true" cssClasses="movement badBadEvent statediagram-state" domId="state-Crash-5" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ff0000;strokeColor=#ffff00;strokeWidth=2;fontColor=#ffffff;fontStyle=3;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ff0000;strokeColor=#ffff00;strokeWidth=2;fontColor=#ffffff;fontStyle=3;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
             <mxGeometry x="61.5" y="258" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>

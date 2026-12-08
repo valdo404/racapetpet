@@ -18,22 +18,22 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/003.mmd
           </mxCell>
         </object>
         <object label="Draft" id="n-Draft" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-Draft-6" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
             <mxGeometry x="83.54" y="84" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
         <object label="Submitted" id="n-Submitted" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-Submitted-4" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
             <mxGeometry x="20" y="192" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
         <object label="Review" id="n-Review" kind="state.composite" centerLabel="true" colorIndex="0" cssClasses="statediagram-state statediagram-cluster" dir="TB" domId="state-Review-6" isGroup="true" look="neo" padding="8" rx="10" ry="10" shape="roundedWithTitle" type="group" wrappingWidth="120">
-          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="48.54" y="279" width="206" height="313" as="geometry"/>
           </mxCell>
         </object>
         <object label="Published" id="n-Published" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-Published-7" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
             <mxGeometry x="83.54" y="663" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
@@ -48,12 +48,12 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/003.mmd
           </mxCell>
         </object>
         <object label="Screening" id="n-Screening" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-Screening-3" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-Review">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-Review">
             <mxGeometry x="35" y="126.5" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
         <object label="Decision" id="n-Decision" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-Decision-3" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-Review">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-Review">
             <mxGeometry x="35" y="238.5" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
@@ -67,7 +67,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/003.mmd
           </mxCell>
         </object>
         <object label="submit" id="e-edge1" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.3399;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-Draft" target="n-Submitted">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.3399;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-Draft" target="n-Submitted">
             <mxGeometry relative="1" as="geometry">
               <mxPoint x="-7.36" y="6.26" as="offset"/>
               <Array as="points">
@@ -104,7 +104,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/003.mmd
           </mxCell>
         </object>
         <object label="approved" id="e-edge5" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-Review" target="n-Published">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-Review" target="n-Published">
             <mxGeometry relative="1" as="geometry">
               <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
@@ -114,7 +114,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/003.mmd
           </mxCell>
         </object>
         <object label="rejected" id="e-edge6" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.766;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6601;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-Review" target="n-Draft">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.766;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6601;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-Review" target="n-Draft">
             <mxGeometry relative="1" as="geometry">
               <mxPoint x="0" y="19.42" as="offset"/>
               <Array as="points">

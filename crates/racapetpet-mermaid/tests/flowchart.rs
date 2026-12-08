@@ -57,7 +57,10 @@ fn rich_flowchart_mapping() {
     assert!(yes.label_position.is_some());
     // Appearance from the rendered SVG: theme font, rounded corners, label area.
     let a = node("A");
-    assert_eq!(a.style.font_family.as_deref(), Some("Recursive Variable"));
+    assert_eq!(
+        a.style.font_family.as_deref(),
+        Some("\"Recursive Variable\",arial,sans-serif")
+    );
     assert_eq!(a.style.font_size, Some(14.0));
     assert!(a.style.shadow);
     assert!(a.label_bounds.is_some());

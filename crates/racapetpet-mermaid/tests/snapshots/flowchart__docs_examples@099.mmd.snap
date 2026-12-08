@@ -13,37 +13,37 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/099.mmd
         </object>
         <mxCell id="1" parent="0"/>
         <object label="One" id="n-One" kind="flow.group" classes="[]" collapsed="false">
-          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=1;fontColor=#000000;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=1;fontColor=#000000;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="20" y="350.4" width="271.71" height="320.4" as="geometry"/>
           </mxCell>
         </object>
         <object label="Two" id="n-**Two**" kind="flow.group" classes="[]" collapsed="false">
-          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#2dd4bf;strokeWidth=1;fontColor=#000000;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#2dd4bf;strokeWidth=1;fontColor=#000000;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="45.86" y="20" width="220" height="280.4" as="geometry"/>
           </mxCell>
         </object>
         <object label="The cat&lt;br&gt;  in the hat" id="n-a" kind="flow.node" classes="[]" shape="round">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=24;spacing=0;spacingTop=15;spacingLeft=15;spacingBottom=15;spacingRight=15;" vertex="1" parent="n-One">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=24;spacing=0;spacingTop=15;spacingLeft=15;spacingBottom=15;spacingRight=15;" vertex="1" parent="n-One">
             <mxGeometry x="60.86" y="37.5" width="150" height="62.4" as="geometry"/>
           </mxCell>
         </object>
         <object label="The dog in the hog" id="n-b" kind="flow.node" classes="[]" shape="hexagon">
-          <mxCell style="shape=hexagon;perimeter=hexagonPerimeter2;fixedSize=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=35;spacingLeft=40.86;spacingBottom=35;spacingRight=40.86;" vertex="1" parent="n-One">
+          <mxCell style="shape=hexagon;perimeter=hexagonPerimeter2;fixedSize=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=35;spacingLeft=40.86;spacingBottom=35;spacingRight=40.86;" vertex="1" parent="n-One">
             <mxGeometry x="35" y="195.9" width="201.71" height="87" as="geometry"/>
           </mxCell>
         </object>
         <object label="The cat&lt;br&gt;  in the hat" id="n-c" kind="flow.node" classes="[]" shape="round">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=24;spacing=0;spacingTop=15;spacingLeft=15;spacingBottom=15;spacingRight=15;" vertex="1" parent="n-**Two**">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=24;spacing=0;spacingTop=15;spacingLeft=15;spacingBottom=15;spacingRight=15;" vertex="1" parent="n-**Two**">
             <mxGeometry x="35" y="37.5" width="150" height="62.4" as="geometry"/>
           </mxCell>
         </object>
         <object label="The dog in the hog" id="n-d" kind="flow.node" classes="[]" shape="round">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=24;spacing=0;spacingTop=15;spacingLeft=15;spacingBottom=15;spacingRight=15;" vertex="1" parent="n-**Two**">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=24;spacing=0;spacingTop=15;spacingLeft=15;spacingBottom=15;spacingRight=15;" vertex="1" parent="n-**Two**">
             <mxGeometry x="35" y="195.9" width="150" height="47" as="geometry"/>
           </mxCell>
         </object>
         <object label="edge label" id="e-L_a_b_0" kind="flow.link" arrow="--&gt;" classes="[]" length="1" stroke="normal" type="arrow_point">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;" edge="1" parent="1" source="n-a" target="n-b">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;" edge="1" parent="1" source="n-a" target="n-b">
             <mxGeometry relative="1" as="geometry">
               <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
@@ -53,7 +53,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/099.mmd
           </mxCell>
         </object>
         <object label="Bold edge label" id="e-L_c_d_0" kind="flow.link" arrow="--&gt;" classes="[]" length="1" stroke="normal" type="arrow_point">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;" edge="1" parent="1" source="n-c" target="n-d">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;" edge="1" parent="1" source="n-c" target="n-d">
             <mxGeometry relative="1" as="geometry">
               <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">

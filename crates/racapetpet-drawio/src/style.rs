@@ -7,6 +7,7 @@ use racapetpet_ir::{
 };
 
 use crate::content::header_height;
+use crate::font::{self, FontResolver};
 use crate::num::fmt_num;
 use crate::stencil::stencil_shape;
 
@@ -119,10 +120,11 @@ pub(crate) struct Constraints {
     pub entry: Option<(f64, f64)>,
 }
 
-fn apply_text(builder: &mut StyleBuilder, style: &Style) {
-    if let Some(family) = &style.font_family {
-        // draw.io splits the style on `;`; families never contain one once trimmed.
-        builder.set("fontFamily", family.replace(';', ""));
+fn apply_text(builder: &mut StyleBuilder, style: &Style, fonts: &dyn FontResolver) {
+    if let Some(families) = &style.font_family {
+        for (key, value) in font::style_entries(fonts, families) {
+            builder.set(key, value);
+        }
     }
     if let Some(size) = style.font_size {
         builder.set("fontSize", fmt_num(size));
@@ -182,7 +184,7 @@ fn apply_common(builder: &mut StyleBuilder, style: &Style, with_fill: bool) {
 }
 
 /// Style of a vertex cell.
-pub(crate) fn node_style(node: &Node) -> String {
+pub(crate) fn node_style(node: &Node, fonts: &dyn FontResolver) -> String {
     let base = match node.shape {
         Shape::Compartments => format!(
             "swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize={};horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;",
@@ -225,7 +227,7 @@ pub(crate) fn node_style(node: &Node) -> String {
     if node.style.dashed {
         builder.set("dashed", 1);
     }
-    apply_text(&mut builder, &node.style);
+    apply_text(&mut builder, &node.style, fonts);
     apply_lines(&mut builder, &node.style);
     if let Some(radius) = node.style.corner_radius.filter(|r| *r > 0.0) {
         // With absoluteArcSize, draw.io's arcSize is the corner's diameter.
@@ -365,7 +367,12 @@ fn marker(arrow: Arrow) -> (&'static str, bool) {
 }
 
 /// Style of an edge cell.
-pub(crate) fn edge_style(edge: &Edge, kind: &DiagramKind, constraints: Constraints) -> String {
+pub(crate) fn edge_style(
+    edge: &Edge,
+    kind: &DiagramKind,
+    constraints: Constraints,
+    fonts: &dyn FontResolver,
+) -> String {
     let base = match kind {
         // draw.io's C4 relationship look.
         DiagramKind::C4 => {
@@ -414,7 +421,7 @@ pub(crate) fn edge_style(edge: &Edge, kind: &DiagramKind, constraints: Constrain
             .set("entryPerimeter", 0);
     }
     apply_common(&mut builder, &edge.style, false);
-    apply_text(&mut builder, &edge.style);
+    apply_text(&mut builder, &edge.style, fonts);
     apply_lines(&mut builder, &edge.style);
     apply_extra(&mut builder, &edge.style);
     builder.finish()
@@ -442,6 +449,7 @@ mod tests {
     use racapetpet_ir::{Color, Rect};
 
     use super::*;
+    use crate::font::FontChain;
 
     #[test]
     fn node_style_appends_overrides_in_order() {
@@ -462,7 +470,7 @@ mod tests {
                 ..Style::default()
             });
         assert_eq!(
-            node_style(&node),
+            node_style(&node, &FontChain::standard()),
             "rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=3;dashed=1;rounded=1;"
         );
     }
@@ -472,19 +480,25 @@ mod tests {
         let rect = Rect::new(0.0, 0.0, 1.0, 1.0);
         let mut custom = CustomShape::named("bolt");
         let plain = Node::new("a", Shape::Custom(custom.clone()), "A", rect);
-        assert_eq!(node_style(&plain), "rounded=0;whiteSpace=wrap;html=1;");
+        assert_eq!(
+            node_style(&plain, &FontChain::standard()),
+            "rounded=0;whiteSpace=wrap;html=1;"
+        );
         custom.outline = Some(racapetpet_ir::Outline {
             width: 1.0,
             height: 1.0,
             paths: Vec::new(),
         });
         let drawn = Node::new("a", Shape::Custom(custom.clone()), "A", rect);
-        assert!(node_style(&drawn).starts_with("shape=stencil("));
+        assert!(node_style(&drawn, &FontChain::standard()).starts_with("shape=stencil("));
         custom
             .styles
             .insert(BACKEND.to_owned(), "shape=mxgraph.basic.flash".to_owned());
         let native = Node::new("a", Shape::Custom(custom), "A", rect);
-        assert_eq!(node_style(&native), "shape=mxgraph.basic.flash;");
+        assert_eq!(
+            node_style(&native, &FontChain::standard()),
+            "shape=mxgraph.basic.flash;"
+        );
     }
 
     #[test]
@@ -493,7 +507,12 @@ mod tests {
             .with_arrows(Arrow::DiamondHollow, Arrow::BlockHollow)
             .with_line(LineStyle::Dotted);
         assert_eq!(
-            edge_style(&edge, &DiagramKind::Flowchart, Constraints::default()),
+            edge_style(
+                &edge,
+                &DiagramKind::Flowchart,
+                Constraints::default(),
+                &FontChain::standard()
+            ),
             "edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=0;startArrow=diamondThin;startFill=0;dashed=1;dashPattern=1 4;"
         );
     }

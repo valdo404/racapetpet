@@ -2,9 +2,12 @@
 
 use std::io::Read;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
 use anyhow::{Context, bail};
 use clap::{Parser, Subcommand, ValueEnum};
+use racapetpet_drawio::FontChain;
+use racapetpet_drawio::font::{GoogleFonts, SystemFonts, WebFonts};
 
 #[derive(Parser)]
 #[command(version, about)]
@@ -28,6 +31,13 @@ enum Command {
         /// Store pages as draw.io's compressed payload.
         #[arg(long)]
         compress: bool,
+        /// Web font as `FAMILY=STYLESHEET_URL`, tried before the system fonts and Google Fonts
+        /// (repeatable).
+        #[arg(long = "font", value_name = "FAMILY=URL")]
+        fonts: Vec<String>,
+        /// Resolve fonts to system fonts only: no web font is loaded when the diagram opens.
+        #[arg(long)]
+        no_web_fonts: bool,
     },
     /// Convert without writing anything; exit code reports success (for CI).
     Check {
@@ -70,6 +80,22 @@ fn convert(input: &Path, from: Option<Language>) -> anyhow::Result<racapetpet_me
     }
 }
 
+/// Declared web fonts first, then system fonts, then (unless disabled) Google Fonts.
+fn font_resolver(declared: &[String], no_web_fonts: bool) -> anyhow::Result<FontChain> {
+    let mut web = WebFonts::default();
+    for entry in declared {
+        let Some((family, url)) = entry.split_once('=') else {
+            bail!("--font expects FAMILY=URL, got {entry:?}");
+        };
+        web = web.with(family.trim(), url.trim());
+    }
+    let mut chain = FontChain(vec![Arc::new(web), Arc::new(SystemFonts)]);
+    if !no_web_fonts {
+        chain.0.push(Arc::new(GoogleFonts::builtin()));
+    }
+    Ok(chain)
+}
+
 fn warn(input: &Path, warnings: &[String]) {
     for warning in warnings {
         eprintln!("warning: {}: {warning}", input.display());
@@ -83,11 +109,14 @@ fn main() -> anyhow::Result<()> {
             output,
             from,
             compress,
+            fonts,
+            no_web_fonts,
         } => {
             let conversion = convert(&input, from)?;
             warn(&input, &conversion.warnings);
             let options = racapetpet_drawio::Options {
                 compress,
+                fonts: Arc::new(font_resolver(&fonts, no_web_fonts)?),
                 ..Default::default()
             };
             let xml = racapetpet_drawio::write(&[conversion.diagram], &options)?;

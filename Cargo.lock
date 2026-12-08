@@ -1420,6 +1420,7 @@ name = "racapetpet-drawio"
 version = "0.1.0"
 dependencies = [
  "base64",
+ "cssparser",
  "flate2",
  "insta",
  "percent-encoding",

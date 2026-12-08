@@ -13,47 +13,47 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/007.mmd
         </object>
         <mxCell id="1" parent="0"/>
         <object label="Client" id="n-Client" kind="flow.group" classes="[]" collapsed="false">
-          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=1;fontColor=#000000;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=1;fontColor=#000000;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="20" y="20" width="429" height="214.4" as="geometry"/>
           </mxCell>
         </object>
         <object label="Services" id="n-Services" kind="flow.group" classes="[]" collapsed="false">
-          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#2dd4bf;strokeWidth=1;fontColor=#000000;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#2dd4bf;strokeWidth=1;fontColor=#000000;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="247" y="254.4" width="429" height="210" as="geometry"/>
           </mxCell>
         </object>
         <object label="Storage" id="n-Storage" kind="flow.group" classes="[]" collapsed="false">
-          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;strokeWidth=1;fontColor=#000000;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;strokeWidth=1;fontColor=#000000;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="726" y="329.32" width="194" height="155.15" as="geometry"/>
           </mxCell>
         </object>
         <object label="Web app" id="n-UI" kind="flow.node" classes="[]" shape="square">
-          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=12;spacingLeft=16;spacingBottom=12;spacingRight=16;" vertex="1" parent="n-Client">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=12;spacingLeft=16;spacingBottom=12;spacingRight=16;" vertex="1" parent="n-Client">
             <mxGeometry x="25" y="134.4" width="152" height="45" as="geometry"/>
           </mxCell>
         </object>
         <object label="Local cache" id="n-Cache" kind="flow.node" classes="[]" shape="cylinder">
-          <mxCell style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=42.07;spacingLeft=12;spacingBottom=22.07;spacingRight=12;" vertex="1" parent="n-Client">
+          <mxCell style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=42.07;spacingLeft=12;spacingBottom=22.07;spacingRight=12;" vertex="1" parent="n-Client">
             <mxGeometry x="256" y="35" width="144" height="85.15" as="geometry"/>
           </mxCell>
         </object>
         <object label="API gateway" id="n-API" kind="flow.node" classes="[]" shape="square">
-          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=12;spacingLeft=16;spacingBottom=12;spacingRight=16;" vertex="1" parent="n-Services">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=12;spacingLeft=16;spacingBottom=12;spacingRight=16;" vertex="1" parent="n-Services">
             <mxGeometry x="25" y="128.75" width="152" height="45" as="geometry"/>
           </mxCell>
         </object>
         <object label="Auth service" id="n-Auth" kind="flow.node" classes="[]" shape="square">
-          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=12;spacingLeft=16;spacingBottom=12;spacingRight=16;" vertex="1" parent="n-Services">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=12;spacingLeft=16;spacingBottom=12;spacingRight=16;" vertex="1" parent="n-Services">
             <mxGeometry x="252" y="35" width="152" height="45" as="geometry"/>
           </mxCell>
         </object>
         <object label="Order service" id="n-Orders" kind="flow.node" classes="[]" shape="square">
-          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=12;spacingLeft=16;spacingBottom=12;spacingRight=16;" vertex="1" parent="n-Services">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=12;spacingLeft=16;spacingBottom=12;spacingRight=16;" vertex="1" parent="n-Services">
             <mxGeometry x="252" y="130" width="152" height="45" as="geometry"/>
           </mxCell>
         </object>
         <object label="Orders DB" id="n-DB" kind="flow.node" classes="[]" shape="cylinder">
-          <mxCell style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=42.07;spacingLeft=12;spacingBottom=22.07;spacingRight=12;" vertex="1" parent="n-Storage">
+          <mxCell style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=42.07;spacingLeft=12;spacingBottom=22.07;spacingRight=12;" vertex="1" parent="n-Storage">
             <mxGeometry x="25" y="35" width="144" height="85.15" as="geometry"/>
           </mxCell>
         </object>
@@ -109,7 +109,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/007.mmd
           </mxCell>
         </object>
         <object label="token" id="e-L_Auth_UI_0" kind="flow.link" arrow=".-&gt;" classes="[]" length="1" stroke="dotted" type="arrow_point">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;exitX=0;exitY=0.1865;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.6463;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;labelBackgroundColor=#cccccc;dashPattern=2 2;" edge="1" parent="1" source="n-Auth" target="n-UI">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;exitX=0;exitY=0.1865;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.6463;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;labelBackgroundColor=#cccccc;dashPattern=2 2;" edge="1" parent="1" source="n-Auth" target="n-UI">
             <mxGeometry relative="1" as="geometry">
               <mxPoint x="-42.85" y="0" as="offset"/>
               <Array as="points">

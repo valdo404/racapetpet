@@ -362,7 +362,8 @@ pub struct Style {
     pub dashed: bool,
     /// Exact dash pattern (dash, gap…) in pixels; refines `dashed` / [`LineStyle`].
     pub dash_pattern: Option<Vec<f64>>,
-    /// Font families, most preferred first.
+    /// CSS `font-family` list, most preferred first (`"Recursive Variable", arial,
+    /// sans-serif`); back-ends pick the family they can draw.
     pub font_family: Option<String>,
     /// Font size in pixels.
     pub font_size: Option<f64>,

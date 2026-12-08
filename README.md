@@ -19,6 +19,8 @@ native, editable draw.io shapes. See [PLAN.md](PLAN.md) for the design and miles
 
 ```sh
 cargo run -p racapetpet-cli -- convert diagram.mmd -o diagram.drawio   # --compress for draw.io's packed format
+# Fonts: web fonts load in draw.io through `fontSource` (Google Fonts catalog built in);
+# --font "Corp Sans=https://cdn.example/corp.css" declares others, --no-web-fonts disables them
 cargo run -p racapetpet-cli -- check docs/*.mmd                       # CI: non-zero exit on failure
 ```
 

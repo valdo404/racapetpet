@@ -18,7 +18,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/017.mmd
           </mxCell>
         </object>
         <object label="Active" id="n-Active" kind="state.composite" centerLabel="true" colorIndex="0" cssClasses="statediagram-state statediagram-cluster" dir="TB" domId="state-Active-1" isGroup="true" look="neo" padding="8" rx="10" ry="10" shape="roundedWithTitle" type="group" wrappingWidth="120">
-          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="20" y="84" width="1120.01" height="484" as="geometry"/>
           </mxCell>
         </object>
@@ -43,12 +43,12 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/017.mmd
           </mxCell>
         </object>
         <object label="NumLockOff" id="n-NumLockOff" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-NumLockOff-3" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-divider-id-1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-divider-id-1">
             <mxGeometry x="87.81" y="164" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
         <object label="NumLockOn" id="n-NumLockOn" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-NumLockOn-3" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-divider-id-1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-divider-id-1">
             <mxGeometry x="87.81" y="322" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
@@ -58,12 +58,12 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/017.mmd
           </mxCell>
         </object>
         <object label="CapsLockOff" id="n-CapsLockOff" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-CapsLockOff-6" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-divider-id-2">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-divider-id-2">
             <mxGeometry x="88.65" y="164" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
         <object label="CapsLockOn" id="n-CapsLockOn" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-CapsLockOn-6" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-divider-id-2">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-divider-id-2">
             <mxGeometry x="88.65" y="322" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
@@ -73,12 +73,12 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/017.mmd
           </mxCell>
         </object>
         <object label="ScrollLockOff" id="n-ScrollLockOff" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-ScrollLockOff-9" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-id-38dvt516gkfs-1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-id-38dvt516gkfs-1">
             <mxGeometry x="94.53" y="164" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
         <object label="ScrollLockOn" id="n-ScrollLockOn" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-ScrollLockOn-9" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-id-38dvt516gkfs-1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-id-38dvt516gkfs-1">
             <mxGeometry x="94.53" y="322" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
@@ -101,7 +101,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/017.mmd
           </mxCell>
         </object>
         <object label="EvNumLockPressed" id="e-edge2" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.386;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.386;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-NumLockOff" target="n-NumLockOn">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.386;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.386;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-NumLockOff" target="n-NumLockOn">
             <mxGeometry relative="1" as="geometry">
               <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
@@ -111,7 +111,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/017.mmd
           </mxCell>
         </object>
         <object label="EvNumLockPressed" id="e-edge3" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.614;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.614;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-NumLockOn" target="n-NumLockOff">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.614;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.614;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-NumLockOn" target="n-NumLockOff">
             <mxGeometry relative="1" as="geometry">
               <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
@@ -130,7 +130,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/017.mmd
           </mxCell>
         </object>
         <object label="EvCapsLockPressed" id="e-edge5" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.385;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.385;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-CapsLockOff" target="n-CapsLockOn">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.385;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.385;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-CapsLockOff" target="n-CapsLockOn">
             <mxGeometry relative="1" as="geometry">
               <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
@@ -140,7 +140,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/017.mmd
           </mxCell>
         </object>
         <object label="EvCapsLockPressed" id="e-edge6" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.615;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.615;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-CapsLockOn" target="n-CapsLockOff">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.615;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.615;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-CapsLockOn" target="n-CapsLockOff">
             <mxGeometry relative="1" as="geometry">
               <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
@@ -159,7 +159,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/017.mmd
           </mxCell>
         </object>
         <object label="EvScrollLockPressed" id="e-edge8" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.3783;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.3783;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-ScrollLockOff" target="n-ScrollLockOn">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.3783;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.3783;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-ScrollLockOff" target="n-ScrollLockOn">
             <mxGeometry relative="1" as="geometry">
               <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
@@ -169,7 +169,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/017.mmd
           </mxCell>
         </object>
         <object label="EvScrollLockPressed" id="e-edge9" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.6217;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6217;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-ScrollLockOn" target="n-ScrollLockOff">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.6217;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6217;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive%3A400%2C400i%2C700%2C700i;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-ScrollLockOn" target="n-ScrollLockOff">
             <mxGeometry relative="1" as="geometry">
               <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">

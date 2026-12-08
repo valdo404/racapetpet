@@ -1,11 +1,13 @@
 use std::collections::HashMap;
 use std::io::Write;
+use std::sync::Arc;
 
 use quick_xml::Writer;
 use quick_xml::events::{BytesDecl, BytesEnd, BytesStart, BytesText, Event};
 use racapetpet_ir::{Diagram, Edge, Node, NodeId, Point, Rect, Semantics, Value, kinds};
 
 use crate::content::{children, html_label, node_value};
+use crate::font::{FontChain, FontResolver};
 use crate::num::fmt_num;
 use crate::{Error, codec, style};
 
@@ -27,6 +29,8 @@ pub struct Options {
     /// Keep element semantics as cell data (`<object kind="uml.class" …>`, shown by draw.io's
     /// "Edit Data"), so the diagram can be read back or converted further.
     pub semantics: bool,
+    /// Picks each cell's font from its `font-family` list, and where draw.io loads it from.
+    pub fonts: Arc<dyn FontResolver>,
 }
 
 impl Default for Options {
@@ -36,6 +40,7 @@ impl Default for Options {
             margin: Some(20.0),
             pretty: true,
             semantics: true,
+            fonts: Arc::new(FontChain::standard()),
         }
     }
 }
@@ -128,8 +133,9 @@ fn write_nodes<W: Write>(
     w: &mut Writer<W>,
     diagram: &Diagram,
     (dx, dy): (f64, f64),
-    semantics: bool,
+    options: &Options,
 ) -> Result<(), Error> {
+    let fonts = options.fonts.as_ref();
     let by_id: HashMap<&NodeId, &Node> = diagram.nodes.iter().map(|n| (&n.id, n)).collect();
     for node in ordered_nodes(diagram) {
         let (parent_cell, origin) = match node.parent.as_ref().and_then(|p| by_id.get(p)) {
@@ -142,17 +148,17 @@ fn write_nodes<W: Write>(
         let id = node_cell_id(&node.id);
         data_cell(
             w,
-            semantics.then_some(&node.semantics),
+            options.semantics.then_some(&node.semantics),
             &[
                 ("id", &id),
                 ("value", &node_value(node)),
-                ("style", &style::node_style(node)),
+                ("style", &style::node_style(node, fonts)),
                 ("vertex", "1"),
                 ("parent", &parent_cell),
             ],
             Some(geometry),
         )?;
-        for child in children(node) {
+        for child in children(node, fonts) {
             cell(
                 w,
                 &[
@@ -226,7 +232,7 @@ fn write_model<W: Write>(
     }
     cell(w, &[("id", LAYER_CELL), ("parent", ROOT_CELL)], None)?;
 
-    write_nodes(w, diagram, (dx, dy), options.semantics)?;
+    write_nodes(w, diagram, (dx, dy), options)?;
 
     let by_id: HashMap<&NodeId, &Node> = diagram.nodes.iter().map(|n| (&n.id, n)).collect();
     for edge in &diagram.edges {
@@ -251,7 +257,12 @@ fn write_model<W: Write>(
                 ("value", &value),
                 (
                     "style",
-                    &style::edge_style(edge, &diagram.kind, path.constraints),
+                    &style::edge_style(
+                        edge,
+                        &diagram.kind,
+                        path.constraints,
+                        options.fonts.as_ref(),
+                    ),
                 ),
                 ("edge", "1"),
                 ("parent", LAYER_CELL),

@@ -175,7 +175,7 @@ pub(crate) fn apply_paint(style: &mut Style, paint: &Paint, fill: bool) {
 /// Font family, size, color, weight, slant and alignment of the label's first run.
 pub(crate) fn apply_font(style: &mut Style, font: &Font) {
     if let Some(family) = &font.family {
-        style.font_family = Some(first_family(family));
+        style.font_family = Some(family.clone());
     }
     style.font_size = font.size.or(style.font_size);
     if let Some(color) = font.color.as_deref().and_then(opaque) {
@@ -189,16 +189,6 @@ pub(crate) fn apply_font(style: &mut Style, font: &Font) {
         Some("center") => Some(TextAlign::Center),
         _ => style.text_align,
     };
-}
-
-/// draw.io takes one family: the first listed, unquoted.
-fn first_family(list: &str) -> String {
-    list.split(',')
-        .next()
-        .unwrap_or(list)
-        .trim()
-        .trim_matches(['"', '\''])
-        .to_owned()
 }
 
 /// Markup worth keeping over the plain label: formatting beyond line breaks.
@@ -364,10 +354,6 @@ mod tests {
 
     #[test]
     fn families_and_rich_text() {
-        assert_eq!(
-            first_family("\"Recursive Variable\",arial,sans-serif"),
-            "Recursive Variable"
-        );
         let label = |html: &str, text: &str| Label {
             html: html.to_owned(),
             text: text.to_owned(),
