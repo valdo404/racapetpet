@@ -1,0 +1,192 @@
+# racapetpet — PLAN
+
+Objectif : deux pipelines Rust, **Mermaid → draw.io** et **PlantUML → draw.io**, produisant des
+fichiers `.drawio` dont les formes et les liens sont **natifs et éditables**, avec repli sur une
+image SVG (source embarquée) pour les types non pris en charge.
+
+Principe directeur : réutiliser l'existant (crates Rust, forkées si besoin), ne réécrire que ce
+qui manque.
+
+---
+
+## 1. État de l'art (exploration du 2026-12-08)
+
+### 1.1 Format cible : draw.io
+
+- Fichier `.drawio` = XML `mxfile > diagram > mxGraphModel > root > mxCell*`.
+  Cellule 0 = racine, cellule 1 = calque par défaut ; un sommet = `mxCell vertex="1"` +
+  `mxGeometry x y width height` ; un lien = `mxCell edge="1" source target` + `mxGeometry
+  relative="1"` (+ `Array as="points"` pour les coudes). Le style est une chaîne `k=v;k=v;`.
+  Le contenu de `<diagram>` peut être compressé (deflate brut + base64 + URI-encoding) : on
+  écrira **non compressé** par défaut (diffable), compressé en option.
+- Pas de spécification formelle : la référence est le code (`mxCodec`, `mxGraphModel`) et les
+  bibliothèques de formes de draw.io (`Sidebar-UML25.js`, `Sidebar-ER.js`, `Sidebar-C4.js`,
+  `Sidebar-Flowchart.js`) qui donnent les styles « canoniques » à reproduire.
+- **draw.io v32 embarque ses propres convertisseurs** : `js/mermaid/drawio-mermaid.min.js`
+  (`mxMermaidToDrawio`) et `js/plantuml/drawio-plantuml.min.js` (`mxPlantUmlToDrawio`,
+  parseurs activity, class, component, sequence, state, usecase, C4, archimate, gantt,
+  mindmap, wbs, timing…). Sources non publiques (dépôts `jgraph/drawio-mermaid` /
+  `drawio-plantuml` inaccessibles), mais le JS minifié est sous Apache-2.0 dans `jgraph/drawio`.
+  Ils stockent la source dans les attributs `mermaidData` / `plantUmlData` pour la ré-édition :
+  **on reprendra cette convention** pour que draw.io puisse rouvrir la source.
+  → Ces convertisseurs serviront d'**oracle** de tests (cf. §5).
+
+### 1.2 Mermaid en Rust
+
+| Crate | Licence | Intérêt |
+|---|---|---|
+| **merman** (`merman-core`, `merman-render-core`, `merman-cli`) 0.12.2 | MIT/Apache-2.0 | Parseur + modèle sémantique + layout (dagre via `dugong`, ELK optionnel) pour 34 familles dont flowchart, sequence, class, state, er, c4. Cible Mermaid **12.4.1**. Expose `LayoutNode` / `LayoutCluster` / `LayoutEdge` avec coordonnées et une sortie `LayoutJson`. Utilisé par Zed. **→ base retenue.** |
+| `dugong` / `dugong-graphlib` | MIT/Apache-2.0 | Port de dagre, réutilisable pour nos propres layouts. |
+| `tree-sitter-mermaid` | MIT | Grammaire tolérante (éditeurs) ; utile en secours. |
+| `mermaid-rs-renderer`, `flowmaid` (GPL), `mermaid-svg` | divers | Rendu SVG seulement, pas de modèle positionné exploitable. |
+
+### 1.3 PlantUML en Rust
+
+| Crate | Licence | Intérêt |
+|---|---|---|
+| **plantuml-rs** (`plantuml-core`) 0.6.0 | MIT (+ `graphviz-pure` EPL-2.0, feature `graphviz`) | Port fidèle du Java PlantUML : sequence, class/object/description (component, usecase, deployment), state, activity (swimlanes), C4 via la stdlib embarquée, etc. 736/846 fixtures au seuil de fidélité. Modules tous publics ; positions disponibles après layout (`svek::SvekNode::min_x`…). API instable avant 1.0. **→ base retenue, en fork.** |
+| `puml` 0.2.6 | MIT | Architecture propre (AST → `NormalizedDocument` → `Scene`), 25+ familles dont C4. Plus jeune. **→ plan B.** |
+| `plantuml-little`, `pumlsvg`, `mdbook-plantuml`, `plantuml-server-client-rs` | divers | SVG uniquement ou client serveur Java : inutilisables pour du natif. |
+
+Il n'existe pas de grammaire formelle PlantUML : la référence est le code Java (classes `Command*`
+à base de regex).
+
+### 1.4 Spécifications ajoutées en submodules (`specs/`, shallow)
+
+| Chemin | Dépôt | Version épinglée | Usage |
+|---|---|---|---|
+| `specs/plantuml` | plantuml/plantuml | `v1.2026.10` | Implémentation de référence (commandes, skinparams, stdlib). |
+| `specs/mermaid` | mermaid-js/mermaid | `mermaid@12.4.1` | 38 grammaires jison/langium, docs, exemples ; aligné sur merman. |
+| `specs/drawio` | jgraph/drawio | `v32.8.2` | Bibliothèques de formes/styles + convertisseurs oracles. |
+| `specs/mxgraph` | jgraph/mxgraph | `master` (archivé) | Modèle et codec XML (`mxCodec`, `mxGeometry`, styles). |
+
+`git submodule update --init --depth 1` pour les récupérer.
+
+---
+
+## 2. Décisions (validées)
+
+1. **Sortie** : cellules draw.io natives ; repli = cellule `shape=image` (SVG data-URI rendu par
+   merman / plantuml-rs) + source dans `mermaidData` / `plantUmlData`.
+2. **Mermaid** : merman en dépendance crates.io épinglée ; fork seulement si une API manque.
+3. **PlantUML** : fork de plantuml-rs (`valdo404/plantuml-rs`), dépendance git épinglée par
+   commit. Les ajouts nécessaires (accès au modèle positionné) sont faits dans le fork et
+   proposés en amont.
+4. **Périmètre MVP** : flowchart/activity, sequence, class, state, ER, component/usecase, **C4**.
+5. **Oracle** : les convertisseurs JS de draw.io servent de référence dans les tests.
+
+---
+
+## 3. Architecture
+
+Workspace Cargo :
+
+```
+crates/
+  racapetpet-ir        # IR de diagramme commun, positionné
+  racapetpet-drawio    # IR -> mxfile (quick-xml), styles, compression, repli image
+  racapetpet-mermaid   # merman -> IR
+  racapetpet-plantuml  # fork plantuml-rs -> IR
+  racapetpet-cli       # binaire `racapetpet`
+tests/fixtures/{mermaid,plantuml}/   # entrées + .drawio attendus (insta)
+specs/                                 # submodules
+```
+
+### 3.1 IR (`racapetpet-ir`)
+
+Indépendant de la source et de draw.io :
+
+- `Diagram { kind, nodes, edges, containers, notes, bounds, source: SourceRef }`
+- `Node { id, kind (Process, Decision, Class{compartments}, State, Entity{attrs}, Actor,
+  Component, C4{level, techno, description}, Lifeline…), label (texte riche minimal),
+  geometry, style hints (couleurs, bordure, stéréotypes), parent }`
+- `Edge { id, source, target, ports?, waypoints, labels (milieu, extrémités),
+  arrows (head/tail: none/open/block/diamond/crow's foot…), line (solid/dashed/dotted) }`
+- `Container` (subgraph, package, swimlane, boundary C4, fragment de séquence alt/loop/opt)
+- Coordonnées en px, origine en haut à gauche, comme draw.io.
+
+### 3.2 Écrivain draw.io (`racapetpet-drawio`)
+
+- Table de correspondance `NodeKind → style draw.io`, calquée sur les bibliothèques de
+  `specs/drawio` (UML25, ER, C4, Flowchart) pour que le résultat ressemble à un dessin fait
+  à la main dans draw.io.
+- Classes UML : `swimlane` + enfants `text` par attribut/méthode (convention draw.io).
+- ER : `shape=table` / `tableRow` ; liens `ERmandOne`, `ERmany`… pour les cardinalités.
+- Séquence : `umlLifeline`, `umlActor`, `umlFrame` pour les fragments, messages en edges
+  ancrés sur la lifeline.
+- C4 : styles `c4` de `Sidebar-C4.js` (Person, System, Container, Component, Boundary).
+- IDs stables et déterministes (dérivés des identifiants source) → sorties diffables.
+- Options : compression, page multiple (une `<diagram>` par diagramme source), repli image.
+
+### 3.3 Mermaid (`racapetpet-mermaid`)
+
+merman → modèle sémantique (`merman-core`) + layout (`merman-render-core` :
+`LayoutNode`/`LayoutEdge`/`LayoutCluster`) → IR. Le sémantique donne les types et
+étiquettes, le layout les positions ; les deux sont joints par id.
+
+### 3.4 PlantUML (`racapetpet-plantuml`)
+
+Fork plantuml-rs : préprocesseur + stdlib (C4 inclus) + parseurs inchangés. Ajout dans le fork
+d'une passe d'extraction qui, après le layout `svek` (graphe) ou le layout séquence, expose
+entités, liens et positions sans passer par le SVG. Ce crate convertit ensuite vers l'IR.
+Si l'extraction s'avère trop intrusive pour un type donné : plan B `puml` pour ce type.
+
+### 3.5 CLI
+
+```
+racapetpet convert in.mmd|in.puml [-o out.drawio] [--from mermaid|plantuml]
+           [--compress] [--fallback image|error] [--layout source|dagre]
+racapetpet check in.*        # parse + conversion à blanc, code retour CI
+```
+
+Détection du langage par extension puis par contenu (`@startuml`, mots-clés Mermaid).
+Markdown : extraction des blocs ```mermaid / ```plantuml (une page draw.io par bloc) en phase 2.
+
+---
+
+## 4. Jalons
+
+| # | Contenu | Critère de sortie |
+|---|---|---|
+| M0 | Workspace, CI (fmt, clippy, test), submodules, `racapetpet-ir`, écrivain draw.io minimal (vertex/edge/geometry, compression) | Un `.drawio` écrit à la main en IR s'ouvre dans draw.io |
+| M1 | Mermaid flowchart (formes, subgraphs, styles de liens, `classDef`/`style`) | Fixtures flowchart de `specs/mermaid` converties, snapshots stables |
+| M2 | Fork plantuml-rs + extraction positionnée ; PlantUML activity + class | Idem sur les fixtures plantuml-rs |
+| M3 | Sequence (les deux langages) : lifelines, messages, activations, fragments, notes | Oracle : mêmes participants/messages que draw.io |
+| M4 | State, ER (Mermaid), component/usecase (PlantUML) | idem |
+| M5 | C4 (Mermaid `C4Context`… et C4-PlantUML via stdlib) | Shapes C4 natives draw.io |
+| M6 | Repli image SVG + `mermaidData`/`plantUmlData`, extraction Markdown, binaire release | Tous les types non pris en charge produisent une image ré-éditable |
+
+---
+
+## 5. Tests
+
+- **Fixtures** : exemples de `specs/mermaid` (docs, demos) et fixtures de plantuml-rs.
+- **Snapshots** `insta` sur le XML non compressé (IDs déterministes).
+- **Validation structurelle** : chaque `source`/`target` existe, parents valides, géométries
+  finies, pas de chevauchement grossier (tests de propriétés `proptest` sur l'IR).
+- **Oracle draw.io** : script Node (dans `tools/oracle/`) qui charge
+  `specs/drawio/.../drawio-{mermaid,plantuml}.min.js` et produit le XML de draw.io pour la même
+  entrée ; on compare des invariants (nombre de sommets/liens, étiquettes, types de formes),
+  pas le XML brut. Requiert d'autoriser l'exécution de Node dans l'environnement.
+- **Rendu visuel** (optionnel) : export PNG via draw.io desktop / `drawio-exporter` pour revue.
+
+---
+
+## 6. Risques
+
+- **APIs instables** (merman 0.x, plantuml-rs 0.x) : versions épinglées, adaptateurs isolés
+  dans un crate chacun.
+- **Licence EPL-2.0** de `graphviz-pure` (layout PlantUML) : copyleft faible au niveau fichier,
+  compatible avec un binaire distribué mais à documenter ; alternative = layout `dugong`.
+- **Fidélité de mise en page** : les positions viennent du moteur source ; draw.io pourra
+  toujours ré-agencer (`--layout dagre` comme option).
+- **Texte** : mesures de police différentes entre moteurs et draw.io → marges de sécurité sur
+  les largeurs, `whiteSpace=wrap;html=1`.
+- **Séquence et C4** : pas de layout de graphe standard ; dépendance forte à l'extraction
+  des positions des moteurs.
+
+## 7. Points encore ouverts
+
+- Licence de racapetpet (MIT/Apache-2.0 proposé, cohérent avec merman).
+- Nom/visibilité du fork plantuml-rs et politique de contribution amont.
+- Besoin d'un binding WASM (conversion dans le navigateur) : hors MVP.

@@ -1,0 +1,16 @@
+[submodule "specs/plantuml"]
+	path = specs/plantuml
+	url = https://github.com/plantuml/plantuml.git
+	shallow = true
+[submodule "specs/mermaid"]
+	path = specs/mermaid
+	url = https://github.com/mermaid-js/mermaid.git
+	shallow = true
+[submodule "specs/mxgraph"]
+	path = specs/mxgraph
+	url = https://github.com/jgraph/mxgraph.git
+	shallow = true
+[submodule "specs/drawio"]
+	path = specs/drawio
+	url = https://github.com/jgraph/drawio.git
+	shallow = true
