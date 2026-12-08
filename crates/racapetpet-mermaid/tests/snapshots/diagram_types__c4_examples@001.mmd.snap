@@ -12,104 +12,121 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/c4/001.mmd
           <mxCell/>
         </object>
         <mxCell id="1" parent="0"/>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;BankBoundary0&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[ENTERPRISE]&lt;/div&gt;" id="n-b0" kind="c4.boundary" type="enterprise">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;dashed=1;arcSize=2;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;spacing=10;dashPattern=8 4;container=1;collapsible=0;" vertex="1" parent="1">
+        <object label="&lt;b&gt;BankBoundary0&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 14px&quot;&gt;[ENTERPRISE]&lt;/span&gt;" id="n-b0" kind="c4.boundary" type="enterprise">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;dashed=1;arcSize=5;fillColor=none;strokeColor=#444444;fontColor=#444444;labelBackgroundColor=none;align=center;verticalAlign=top;spacing=10;dashPattern=7 7;container=1;collapsible=0;strokeWidth=1;fontFamily=Open Sans;fontSize=16;absoluteArcSize=1;" vertex="1" parent="1">
             <mxGeometry x="20" y="20" width="732" height="2483.93" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;BankBoundary&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[ENTERPRISE]&lt;/div&gt;" id="n-b1" kind="c4.boundary" type="enterprise">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;dashed=1;arcSize=2;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;spacing=10;dashPattern=8 4;container=1;collapsible=0;" vertex="1" parent="n-b0">
+        <object label="&lt;b&gt;BankBoundary&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 14px&quot;&gt;[ENTERPRISE]&lt;/span&gt;" id="n-b1" kind="c4.boundary" type="enterprise">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;dashed=1;arcSize=5;fillColor=none;strokeColor=#444444;fontColor=#444444;labelBackgroundColor=none;align=center;verticalAlign=top;spacing=10;dashPattern=7 7;container=1;collapsible=0;strokeWidth=1;fontFamily=Open Sans;fontSize=16;absoluteArcSize=1;" vertex="1" parent="n-b0">
             <mxGeometry x="50" y="885.14" width="632" height="1548.79" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Banking Customer A&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Person]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;A customer of the bank, with personal bank accounts.&lt;/font&gt;&lt;/div&gt;" id="n-customerA" kind="c4.person" bgColor="grey" borderColor="red" description="A customer of the bank, with personal bank accounts." external="false" fontColor="red">
-          <mxCell style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;fillColor=#808080;strokeColor=#ff0000;fontColor=#ff0000;" vertex="1" parent="n-b0">
+        <object label="&lt;b&gt;Banking Customer A&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Person]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;A customer of the bank, with&lt;br&gt;personal bank accounts.&lt;/span&gt;" id="n-customerA" kind="c4.person" bgColor="grey" borderColor="red" description="A customer of the bank, with personal bank accounts." external="false" fontColor="red">
+          <mxCell style="html=1;fontSize=14;dashed=0;whiteSpace=wrap;fillColor=#808080;strokeColor=#ff0000;fontColor=#ff0000;shape=mxgraph.c4.person2;align=center;strokeWidth=2;fontFamily=Open Sans;rounded=1;absoluteArcSize=1;arcSize=76.46;" vertex="1" parent="n-b0">
             <mxGeometry x="50" y="100" width="216" height="184.15" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Banking Customer B&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Person]&lt;/div&gt;" id="n-customerB" kind="c4.person" external="false">
-          <mxCell style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;" vertex="1" parent="n-b0">
+        <object label="&lt;b&gt;Banking Customer B&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Person]&lt;/span&gt;" id="n-customerB" kind="c4.person" external="false">
+          <mxCell style="html=1;fontSize=14;dashed=0;whiteSpace=wrap;fillColor=#08427b;strokeColor=#073b6f;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;strokeWidth=2;fontFamily=Open Sans;rounded=1;absoluteArcSize=1;arcSize=62.96;" vertex="1" parent="n-b0">
             <mxGeometry x="366" y="100" width="216" height="155.9" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Banking Customer C&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[External Person]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;desc&lt;/font&gt;&lt;/div&gt;" id="n-customerC" kind="c4.person" description="desc" external="true">
-          <mxCell style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#6C6477;strokeColor=#4D4D4D;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;" vertex="1" parent="n-b0">
+        <object label="&lt;b&gt;Banking Customer C&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Person]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;desc&lt;/span&gt;" id="n-customerC" kind="c4.person" description="desc" external="true">
+          <mxCell style="html=1;fontSize=14;dashed=0;whiteSpace=wrap;fillColor=#686868;strokeColor=#8a8a8a;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;strokeWidth=2;fontFamily=Open Sans;rounded=1;absoluteArcSize=1;arcSize=76.46;" vertex="1" parent="n-b0">
             <mxGeometry x="50" y="384.15" width="216" height="171.52" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Banking Customer D&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Person]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;A customer of the bank, &lt;br&gt; with personal bank accounts.&lt;/font&gt;&lt;/div&gt;" id="n-customerD" kind="c4.person" description="A customer of the bank, &#10; with personal bank accounts." external="false">
-          <mxCell style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;" vertex="1" parent="n-b0">
+        <object label="&lt;b&gt;Banking Customer D&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Person]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;A customer of the bank,&lt;br&gt;with personal bank accounts.&lt;/span&gt;" id="n-customerD" kind="c4.person" description="A customer of the bank, &#10; with personal bank accounts." external="false">
+          <mxCell style="html=1;fontSize=14;dashed=0;whiteSpace=wrap;fillColor=#08427b;strokeColor=#073b6f;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;strokeWidth=2;fontFamily=Open Sans;rounded=1;absoluteArcSize=1;arcSize=76.46;" vertex="1" parent="n-b0">
             <mxGeometry x="366" y="384.15" width="216" height="184.15" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Internet Banking System&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Software System]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Allows customers to view information about their bank accounts, and make payments.&lt;/font&gt;&lt;/div&gt;" id="n-SystemAA" kind="c4.system" description="Allows customers to view information about their bank accounts, and make payments." external="false">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;" vertex="1" parent="n-b0">
+        <object label="&lt;b&gt;Internet Banking System&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Software System]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;Allows customers to view&lt;br&gt;information about their bank&lt;br&gt;accounts, and make payments.&lt;/span&gt;" id="n-SystemAA" kind="c4.system" description="Allows customers to view information about their bank accounts, and make payments." external="false">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1168bd;fontColor=#ffffff;align=center;arcSize=24;strokeColor=#3c7fc0;strokeWidth=2;fontFamily=Open Sans;fontSize=14;absoluteArcSize=1;" vertex="1" parent="n-b0">
             <mxGeometry x="50" y="668.3" width="216" height="110.83" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;BankBoundary2&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[SYSTEM]&lt;/div&gt;" id="n-b2" kind="c4.boundary" type="system">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;dashed=1;arcSize=2;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;spacing=10;dashPattern=8 4;container=1;collapsible=0;" vertex="1" parent="n-b1">
+        <object label="&lt;b&gt;BankBoundary2&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 14px&quot;&gt;[SYSTEM]&lt;/span&gt;" id="n-b2" kind="c4.boundary" type="system">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;dashed=1;arcSize=5;fillColor=none;strokeColor=#444444;fontColor=#444444;labelBackgroundColor=none;align=center;verticalAlign=top;spacing=10;dashPattern=7 7;container=1;collapsible=0;strokeWidth=1;fontFamily=Open Sans;fontSize=16;absoluteArcSize=1;" vertex="1" parent="n-b1">
             <mxGeometry x="50" y="600.85" width="316" height="418.16" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;BankBoundary3&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[boundary]&lt;/div&gt;" id="n-b3" kind="c4.boundary" type="boundary">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;dashed=1;arcSize=2;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;spacing=10;dashPattern=8 4;container=1;collapsible=0;" vertex="1" parent="n-b1">
+        <object label="&lt;b&gt;BankBoundary3&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 14px&quot;&gt;[boundary]&lt;/span&gt;" id="n-b3" kind="c4.boundary" type="boundary">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;dashed=1;arcSize=5;fillColor=none;strokeColor=#444444;fontColor=#444444;labelBackgroundColor=none;align=center;verticalAlign=top;spacing=10;dashPattern=7 7;container=1;collapsible=0;strokeWidth=1;fontFamily=Open Sans;fontSize=16;absoluteArcSize=1;" vertex="1" parent="n-b1">
             <mxGeometry x="50" y="1125.01" width="324.83" height="373.78" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Mainframe Banking System&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[External Software System]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Stores all of the core banking information about customers, accounts, transactions, etc.&lt;/font&gt;&lt;/div&gt;" id="n-SystemE" kind="c4.system" description="Stores all of the core banking information about customers, accounts, transactions, etc." external="true" variant="db">
-          <mxCell style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;strokeColor=#736782;" vertex="1" parent="n-b1">
+        <object label="&lt;b&gt;Mainframe Banking&lt;br&gt;System&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Software System]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;Stores all of the core banking&lt;br&gt;information about customers,&lt;br&gt;accounts, transactions, etc.&lt;/span&gt;" id="n-SystemE" kind="c4.system" description="Stores all of the core banking information about customers, accounts, transactions, etc." external="true" variant="db">
+          <mxCell style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#999999;fontColor=#ffffff;align=center;strokeColor=#8a8a8a;strokeWidth=2;fontFamily=Open Sans;fontSize=14;" vertex="1" parent="n-b1">
             <mxGeometry x="50" y="100" width="216" height="153.74" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;E-mail system&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[External Software System]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;The internal Microsoft Exchange e-mail system.&lt;/font&gt;&lt;/div&gt;" id="n-SystemC" kind="c4.system" description="The internal Microsoft Exchange e-mail system." external="true">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;" vertex="1" parent="n-b1">
+        <object label="&lt;b&gt;E-mail system&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Software System]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;The internal Microsoft Exchange&lt;br&gt;e-mail system.&lt;/span&gt;" id="n-SystemC" kind="c4.system" description="The internal Microsoft Exchange e-mail system." external="true">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#999999;fontColor=#ffffff;align=center;arcSize=24;strokeColor=#8a8a8a;strokeWidth=2;fontFamily=Open Sans;fontSize=14;absoluteArcSize=1;" vertex="1" parent="n-b1">
             <mxGeometry x="366" y="100" width="216" height="98.21" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Banking System D Database&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Software System]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;A system of the bank, with personal bank accounts.&lt;/font&gt;&lt;/div&gt;" id="n-SystemD" kind="c4.system" description="A system of the bank, with personal bank accounts." external="false" variant="db">
-          <mxCell style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;strokeColor=#0D5091;" vertex="1" parent="n-b1">
+        <object label="&lt;b&gt;Banking System D&lt;br&gt;Database&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Software System]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;A system of the bank, with&lt;br&gt;personal bank accounts.&lt;/span&gt;" id="n-SystemD" kind="c4.system" description="A system of the bank, with personal bank accounts." external="false" variant="db">
+          <mxCell style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#1168bd;fontColor=#ffffff;align=center;strokeColor=#3c7fc0;strokeWidth=2;fontFamily=Open Sans;fontSize=14;" vertex="1" parent="n-b1">
             <mxGeometry x="50" y="353.74" width="216" height="141.11" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Banking System A&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Software System]&lt;/div&gt;" id="n-SystemA" kind="c4.system" external="false">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;" vertex="1" parent="n-b2">
+        <object label="&lt;b&gt;Banking System A&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Software System]&lt;/span&gt;" id="n-SystemA" kind="c4.system" external="false">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1168bd;fontColor=#ffffff;align=center;arcSize=24;strokeColor=#3c7fc0;strokeWidth=2;fontFamily=Open Sans;fontSize=14;absoluteArcSize=1;" vertex="1" parent="n-b2">
             <mxGeometry x="50" y="100" width="216" height="69.95" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Banking System B&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Software System]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;A system of the bank, with personal bank accounts. next line.&lt;/font&gt;&lt;/div&gt;" id="n-SystemB" kind="c4.system" description="A system of the bank, with personal bank accounts. next line." external="false">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;" vertex="1" parent="n-b2">
+        <object label="&lt;b&gt;Banking System B&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Software System]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;A system of the bank, with personal&lt;br&gt;bank accounts. next line.&lt;/span&gt;" id="n-SystemB" kind="c4.system" description="A system of the bank, with personal bank accounts. next line." external="false">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1168bd;fontColor=#ffffff;align=center;arcSize=24;strokeColor=#3c7fc0;strokeWidth=2;fontFamily=Open Sans;fontSize=14;absoluteArcSize=1;" vertex="1" parent="n-b2">
             <mxGeometry x="50" y="269.95" width="216" height="98.21" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Banking System F Queue&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Software System]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;A system of the bank.&lt;/font&gt;&lt;/div&gt;" id="n-SystemF" kind="c4.system" description="A system of the bank." external="false" variant="queue">
-          <mxCell style="shape=cylinder3;size=15;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;strokeColor=#0D5091;" vertex="1" parent="n-b3">
+        <object label="&lt;b&gt;Banking System F Queue&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Software System]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;A system of the bank.&lt;/span&gt;" id="n-SystemF" kind="c4.system" description="A system of the bank." external="false" variant="queue">
+          <mxCell style="shape=cylinder3;size=15;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#1168bd;fontColor=#ffffff;align=center;strokeColor=#3c7fc0;strokeWidth=2;fontFamily=Open Sans;fontSize=14;" vertex="1" parent="n-b3">
             <mxGeometry x="50" y="100" width="223.69" height="55.58" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Banking System G Queue&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[External Software System]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;A system of the bank, with personal bank accounts.&lt;/font&gt;&lt;/div&gt;" id="n-SystemG" kind="c4.system" description="A system of the bank, with personal bank accounts." external="true" variant="queue">
-          <mxCell style="shape=cylinder3;size=15;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;strokeColor=#736782;" vertex="1" parent="n-b3">
+        <object label="&lt;b&gt;Banking System G Queue&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Software System]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;A system of the bank, with&lt;br&gt;personal bank accounts.&lt;/span&gt;" id="n-SystemG" kind="c4.system" description="A system of the bank, with personal bank accounts." external="true" variant="queue">
+          <mxCell style="shape=cylinder3;size=15;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#999999;fontColor=#ffffff;align=center;strokeColor=#8a8a8a;strokeWidth=2;fontFamily=Open Sans;fontSize=14;" vertex="1" parent="n-b3">
             <mxGeometry x="50" y="255.58" width="224.83" height="68.21" as="geometry"/>
           </mxCell>
         </object>
         <object label="Uses" id="e-rel-customerA-SystemAA-0" kind="c4.rel" direction="birel" prop.label="Uses" lineColor="blue" offsetX="5" textColor="blue">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#0000ff;fontColor=#0000ff;" edge="1" parent="1" source="n-customerA" target="n-SystemAA">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=12;fontColor=#0000ff;strokeColor=#0000ff;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=0.5;exitY=0.9985;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=1;fontFamily=Open Sans;align=center;" edge="1" parent="1" source="n-customerA" target="n-SystemAA">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="16.5" y="0" as="offset"/>
+            </mxGeometry>
           </mxCell>
         </object>
         <object label="Uses" id="e-rel-SystemAA-SystemE-0" kind="c4.rel" direction="birel" prop.label="Uses" lineColor="blue" offsetY="-10" textColor="blue">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#0000ff;fontColor=#0000ff;" edge="1" parent="1" source="n-SystemAA" target="n-SystemE">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=12;fontColor=#0000ff;strokeColor=#0000ff;endSize=14;startSize=14;curved=1;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=0.5379;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.4474;entryY=0.0006;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=1;fontFamily=Open Sans;align=center;" edge="1" parent="1" source="n-SystemAA" target="n-SystemE">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="15.2" y="-10.55" as="offset"/>
+              <Array as="points">
+                <mxPoint x="197.61" y="902.18"/>
+              </Array>
+            </mxGeometry>
           </mxCell>
         </object>
-        <object label="Sends e-mails&lt;br&gt;[SMTP]" id="e-rel-SystemAA-SystemC-0" kind="c4.rel" direction="rel" prop.label="Sends e-mails" lineColor="blue" offsetX="-50" offsetY="-40" technology="SMTP" textColor="blue">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;strokeColor=#0000ff;fontColor=#0000ff;" edge="1" parent="1" source="n-SystemAA" target="n-SystemC">
-            <mxGeometry relative="1" as="geometry"/>
+        <object label="Sends e-mails&lt;br&gt;&lt;i&gt;[SMTP]&lt;/i&gt;" id="e-rel-SystemAA-SystemC-0" kind="c4.rel" direction="rel" prop.label="Sends e-mails" lineColor="blue" offsetX="-50" offsetY="-40" technology="SMTP" textColor="blue">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=12;fontColor=#0000ff;strokeColor=#0000ff;endSize=14;startSize=14;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.8024;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.2321;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=1;fontFamily=Open Sans;align=center;" edge="1" parent="1" source="n-SystemAA" target="n-SystemC">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="-5.15" y="-44.4" as="offset"/>
+              <Array as="points">
+                <mxPoint x="334.37" y="902.14"/>
+              </Array>
+            </mxGeometry>
           </mxCell>
         </object>
         <object label="Sends e-mails to" id="e-rel-SystemC-customerA-0" kind="c4.rel" direction="rel" prop.label="Sends e-mails to" lineColor="red" offsetX="-50" offsetY="20" textColor="red">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;strokeColor=#ff0000;fontColor=#ff0000;" edge="1" parent="1" source="n-SystemC" target="n-customerA">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=12;fontColor=#ff0000;strokeColor=#ff0000;endSize=14;startSize=14;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.4012;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6847;entryY=0.9985;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=1;fontFamily=Open Sans;align=center;" edge="1" parent="1" source="n-SystemC" target="n-customerA">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="-39.88" y="33.29" as="offset"/>
+              <Array as="points">
+                <mxPoint x="408.37" y="654.51"/>
+              </Array>
+            </mxGeometry>
           </mxCell>
         </object>
       </root>

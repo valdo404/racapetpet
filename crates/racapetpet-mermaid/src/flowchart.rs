@@ -6,11 +6,11 @@ use racapetpet_ir::{
     Arrow, CustomShape, Diagram, DiagramKind, Edge, LineStyle, Node, NodeId, Rect, Semantics,
     Shape, Style, kinds,
 };
-use racapetpet_svg::Drawing;
 use serde::Deserialize;
 
 use crate::props::{self, Rest};
-use crate::snapshot::{GraphLayout as Layout, LayoutEdge, LayoutNode, Snapshot, inner_points};
+use crate::render::{self, Rendering};
+use crate::snapshot::{GraphLayout as Layout, LayoutEdge, LayoutNode, Snapshot};
 use crate::{Conversion, Error, css, label};
 
 #[derive(Debug, Deserialize)]
@@ -106,18 +106,12 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
     let semantic: Semantic = snapshot.semantic()?;
     let layout: Layout = snapshot.layout("FlowchartV2")?;
     let mut lowering = Lowering::new(&semantic, &layout);
-    // Shapes without a native counterpart are drawn from merman's own SVG.
-    if semantic
-        .nodes
-        .iter()
-        .any(|n| shape_for(n.shape_name()).is_none())
-    {
-        match snapshot.drawings() {
-            Ok(drawings) => lowering.drawings = drawings,
-            Err(e) => lowering
-                .warnings
-                .push(format!("custom shapes: SVG unavailable ({e})")),
-        }
+    // Appearance (and shapes without a native counterpart) come from merman's own SVG.
+    match Rendering::of(snapshot, render::data_id) {
+        Ok(rendering) => lowering.rendering = rendering,
+        Err(e) => lowering
+            .warnings
+            .push(format!("appearance: SVG unavailable ({e})")),
     }
     lowering.diagram.properties = props::extend(
         Semantics::new(kinds::GROUP),
@@ -162,7 +156,8 @@ struct Lowering<'a> {
     /// Innermost subgraph of each member.
     parents: HashMap<&'a str, &'a str>,
     subgraph_ids: HashSet<&'a str>,
-    drawings: BTreeMap<String, Drawing>,
+    layout: &'a Layout,
+    rendering: Rendering,
     diagram: Diagram,
     warnings: Vec<String>,
 }
@@ -184,7 +179,8 @@ impl<'a> Lowering<'a> {
             routes: layout.edges.iter().map(|e| (e.id.as_str(), e)).collect(),
             parents,
             subgraph_ids: semantic.subgraphs.iter().map(|s| s.id.as_str()).collect(),
-            drawings: BTreeMap::new(),
+            layout,
+            rendering: Rendering::empty(),
             diagram: Diagram::new(DiagramKind::Flowchart),
             warnings: Vec::new(),
         }
@@ -260,6 +256,9 @@ impl<'a> Lowering<'a> {
             .with("classes", subgraph.classes.clone())
             .with("collapsed", !self.is_container(id));
         node.semantics = props::extend(semantics, &subgraph.rest, &[]);
+        if let Some(element) = self.rendering.get(id) {
+            render::apply_node(&mut node, element);
+        }
         self.diagram.nodes.push(node);
         Ok(())
     }
@@ -290,6 +289,15 @@ impl<'a> Lowering<'a> {
             .with("classes", sem.classes.clone())
             .with_opt("tooltip", self.semantic.tooltips.get(id).cloned());
         node.semantics = props::extend(semantics, &sem.rest, &[]);
+        if let Some(geometry) = self.layout.geometry(id) {
+            if matches!(node.shape, Shape::Rectangle | Shape::RoundedRectangle) {
+                node.style.corner_radius = geometry.corner_radius();
+            }
+            node.label_bounds = geometry.label_area(bounds.center());
+        }
+        if let Some(element) = self.rendering.get(id) {
+            render::apply_node(&mut node, element);
+        }
         self.diagram.nodes.push(node);
         Ok(())
     }
@@ -297,7 +305,7 @@ impl<'a> Lowering<'a> {
     /// A shape the IR does not name: merman's drawing of it, else a rectangle.
     fn custom_shape(&mut self, id: &str, name: &str, bounds: Rect) -> Shape {
         let mut custom = CustomShape::named(name);
-        match self.drawings.get(id) {
+        match self.rendering.drawing(id) {
             Some(drawing) => custom.outline = Some(drawing.centered(bounds.width, bounds.height)),
             None => self.warnings.push(format!(
                 "node `{id}`: shape `{name}` has no drawing, drawn as a rectangle"
@@ -351,9 +359,10 @@ impl<'a> Lowering<'a> {
             .unwrap_or("basis");
         edge.curved = !matches!(interpolate, "linear" | "step" | "stepBefore" | "stepAfter");
         match self.routes.get(id) {
-            Some(route) => edge.waypoints = inner_points(&route.points),
+            Some(route) => route.place(&mut edge),
             None => self.warnings.push(format!("edge `{id}` has no route")),
         }
+        render::apply_edge(&mut edge, self.rendering.get(id), self.rendering.label(id));
         self.diagram.edges.push(edge);
     }
 }

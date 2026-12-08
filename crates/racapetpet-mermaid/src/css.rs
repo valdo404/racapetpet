@@ -70,67 +70,11 @@ fn parse_px(value: &str) -> Option<f64> {
         .filter(|v: &f64| v.is_finite() && *v >= 0.0)
 }
 
-/// Hex (`#rgb`, `#rrggbb`, alpha dropped), `rgb()`/`rgba()`, and the common named colors.
+/// Any CSS color, composited over white when translucent (Mermaid draws on white).
 pub(crate) fn parse_color(value: &str) -> Option<Color> {
-    let value = value.trim().to_ascii_lowercase();
-    if let Some(digits) = value.strip_prefix('#') {
-        let without_alpha = match digits.len() {
-            4 => &digits[..3],
-            8 => &digits[..6],
-            _ => digits,
-        };
-        return Color::hex(&format!("#{without_alpha}"));
-    }
-    if let Some(args) = value
-        .strip_prefix("rgba(")
-        .or_else(|| value.strip_prefix("rgb("))
-        .and_then(|v| v.strip_suffix(')'))
-    {
-        let channels: Vec<u8> = args
-            .split(',')
-            .take(3)
-            .filter_map(|c| c.trim().parse::<f64>().ok())
-            .map(|c| {
-                #[expect(
-                    clippy::cast_possible_truncation,
-                    clippy::cast_sign_loss,
-                    reason = "clamped"
-                )]
-                let byte = c.round().clamp(0.0, 255.0) as u8;
-                byte
-            })
-            .collect();
-        let [r, g, b] = channels[..] else { return None };
-        return Color::hex(&format!("#{r:02x}{g:02x}{b:02x}"));
-    }
-    let hex = match value.as_str() {
-        "black" => "#000000",
-        "white" => "#ffffff",
-        "red" => "#ff0000",
-        "green" => "#008000",
-        "lime" => "#00ff00",
-        "blue" => "#0000ff",
-        "yellow" => "#ffff00",
-        "orange" => "#ffa500",
-        "purple" => "#800080",
-        "pink" => "#ffc0cb",
-        "gray" | "grey" => "#808080",
-        "lightgray" | "lightgrey" => "#d3d3d3",
-        "darkgray" | "darkgrey" => "#a9a9a9",
-        "lightblue" => "#add8e6",
-        "lightgreen" => "#90ee90",
-        "cyan" | "aqua" => "#00ffff",
-        "magenta" | "fuchsia" => "#ff00ff",
-        "brown" => "#a52a2a",
-        "navy" => "#000080",
-        "teal" => "#008080",
-        "olive" => "#808000",
-        "maroon" => "#800000",
-        "silver" => "#c0c0c0",
-        "gold" => "#ffd700",
-        _ => return None,
-    };
-    Color::hex(hex)
+    racapetpet_svg::color::parse(value)
+        .filter(|c| c.a > 0.0)
+        .and_then(|c| Color::hex(&c.over(racapetpet_svg::color::Rgba::WHITE).hex()))
 }
 
 #[cfg(test)]
@@ -160,9 +104,10 @@ mod tests {
 
     #[test]
     fn colors() {
-        assert_eq!(parse_color("#ABCDEF80"), Color::hex("#abcdef"));
+        assert_eq!(parse_color("#ABCDEF80"), Color::hex("#d5e6f7"));
         assert_eq!(parse_color("rgb(255, 0, 10)"), Color::hex("#ff000a"));
-        assert_eq!(parse_color("rgba(1,2,3,0.5)"), Color::hex("#010203"));
+        assert_eq!(parse_color("rgba(1,2,3,0.5)"), Color::hex("#808181"));
+        assert_eq!(parse_color("hsl(-120, 0%, 80%)"), Color::hex("#cccccc"));
         assert_eq!(parse_color("Grey"), Color::hex("#808080"));
         assert_eq!(parse_color("none"), None);
         assert_eq!(parse_color("rgb(1,2)"), None);

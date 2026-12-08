@@ -1,10 +1,9 @@
 //! IR → draw.io style strings. Base styles follow draw.io's own shape libraries
 //! (`specs/drawio/src/main/webapp/js/diagramly/sidebar/`) so output looks hand-drawn in draw.io.
 
-use std::fmt::Write;
-
 use racapetpet_ir::{
     Arrow, C4Kind, CustomShape, DiagramKind, Edge, LifelineKind, LineStyle, Node, Shape, Style,
+    TextAlign,
 };
 
 use crate::content::header_height;
@@ -20,8 +19,18 @@ impl StyleBuilder {
         Self(base.to_owned())
     }
 
+    /// Sets `key`, in place when it is already set (the last value wins, once).
     fn set(&mut self, key: &str, value: impl std::fmt::Display) -> &mut Self {
-        let _ = write!(self.0, "{key}={value};");
+        let entry = format!("{key}={value};");
+        let mut start = 0;
+        for part in self.0.split_inclusive(';') {
+            if part.split_once('=').is_some_and(|(k, _)| k == key) {
+                self.0.replace_range(start..start + part.len(), &entry);
+                return self;
+            }
+            start += part.len();
+        }
+        self.0.push_str(&entry);
         self
     }
 
@@ -103,6 +112,55 @@ fn base_shape(shape: &Shape) -> &'static str {
     }
 }
 
+/// Pinned connection points, relative to the node bounds (draw.io `exitX`/`entryX`…).
+#[derive(Debug, Clone, Copy, Default)]
+pub(crate) struct Constraints {
+    pub exit: Option<(f64, f64)>,
+    pub entry: Option<(f64, f64)>,
+}
+
+fn apply_text(builder: &mut StyleBuilder, style: &Style) {
+    if let Some(family) = &style.font_family {
+        // draw.io splits the style on `;`; families never contain one once trimmed.
+        builder.set("fontFamily", family.replace(';', ""));
+    }
+    if let Some(size) = style.font_size {
+        builder.set("fontSize", fmt_num(size));
+    }
+    if let Some(align) = style.text_align {
+        builder.set(
+            "align",
+            match align {
+                TextAlign::Left => "left",
+                TextAlign::Center => "center",
+                TextAlign::Right => "right",
+            },
+        );
+    }
+    if let Some(color) = &style.label_background {
+        builder.set("labelBackgroundColor", color.as_str());
+    }
+}
+
+fn apply_lines(builder: &mut StyleBuilder, style: &Style) {
+    if let Some(pattern) = style.dash_pattern.as_ref().filter(|p| !p.is_empty()) {
+        // SVG repeats an odd-length list to make it even.
+        let mut values: Vec<String> = pattern.iter().map(|v| fmt_num(*v)).collect();
+        if values.len() % 2 == 1 {
+            values.extend(values.clone());
+        }
+        builder
+            .set("dashed", 1)
+            .set("dashPattern", values.join(" "));
+    }
+    if style.shadow {
+        builder.set("shadow", 1);
+    }
+    if let Some(opacity) = style.opacity {
+        builder.set("opacity", fmt_num((opacity * 100.0).clamp(0.0, 100.0)));
+    }
+}
+
 fn apply_common(builder: &mut StyleBuilder, style: &Style, with_fill: bool) {
     if with_fill && let Some(fill) = &style.fill {
         builder.set("fillColor", fill.as_str());
@@ -167,8 +225,49 @@ pub(crate) fn node_style(node: &Node) -> String {
     if node.style.dashed {
         builder.set("dashed", 1);
     }
+    apply_text(&mut builder, &node.style);
+    apply_lines(&mut builder, &node.style);
+    if let Some(radius) = node.style.corner_radius.filter(|r| *r > 0.0) {
+        // With absoluteArcSize, draw.io's arcSize is the corner's diameter.
+        builder
+            .set("rounded", 1)
+            .set("absoluteArcSize", 1)
+            .set("arcSize", fmt_num(radius * 2.0));
+    }
+    label_area(&mut builder, node);
     apply_extra(&mut builder, &node.style);
     builder.finish()
+}
+
+/// Lays the label out in its source area: spacing from each side of the node, the text
+/// centered in what remains. Only for shapes whose label is the cell's own text.
+fn label_area(builder: &mut StyleBuilder, node: &Node) {
+    let Some(area) = node.label_bounds else {
+        return;
+    };
+    if matches!(
+        node.shape,
+        Shape::Compartments
+            | Shape::Lifeline { .. }
+            | Shape::Frame
+            | Shape::Separator
+            | Shape::C4 { .. }
+            | Shape::C4Boundary
+            | Shape::Container
+    ) {
+        return;
+    }
+    let b = node.bounds;
+    let top = area.y - b.y;
+    let left = area.x - b.x;
+    let bottom = b.bottom() - area.bottom();
+    let right = b.right() - area.right();
+    builder
+        .set("spacing", 0)
+        .set("spacingTop", fmt_num(top))
+        .set("spacingLeft", fmt_num(left))
+        .set("spacingBottom", fmt_num(bottom))
+        .set("spacingRight", fmt_num(right));
 }
 
 /// Back-end key of [`CustomShape::styles`] and [`Style::extra`].
@@ -266,7 +365,7 @@ fn marker(arrow: Arrow) -> (&'static str, bool) {
 }
 
 /// Style of an edge cell.
-pub(crate) fn edge_style(edge: &Edge, kind: &DiagramKind) -> String {
+pub(crate) fn edge_style(edge: &Edge, kind: &DiagramKind, constraints: Constraints) -> String {
     let base = match kind {
         // draw.io's C4 relationship look.
         DiagramKind::C4 => {
@@ -275,7 +374,8 @@ pub(crate) fn edge_style(edge: &Edge, kind: &DiagramKind) -> String {
         _ => "edgeStyle=none;rounded=0;html=1;",
     };
     let mut builder = StyleBuilder::base(base);
-    if edge.label_above {
+    // A placed label is centered on its position.
+    if edge.label_above && edge.label_position.is_none() {
         builder.set("verticalAlign", "bottom");
     }
     if edge.curved {
@@ -297,15 +397,44 @@ pub(crate) fn edge_style(edge: &Edge, kind: &DiagramKind) -> String {
             builder.set("dashed", 1).set("dashPattern", "1 4");
         }
     }
+    if let Some((x, y)) = constraints.exit {
+        builder
+            .set("exitX", fmt_num4(x))
+            .set("exitY", fmt_num4(y))
+            .set("exitDx", 0)
+            .set("exitDy", 0)
+            .set("exitPerimeter", 0);
+    }
+    if let Some((x, y)) = constraints.entry {
+        builder
+            .set("entryX", fmt_num4(x))
+            .set("entryY", fmt_num4(y))
+            .set("entryDx", 0)
+            .set("entryDy", 0)
+            .set("entryPerimeter", 0);
+    }
     apply_common(&mut builder, &edge.style, false);
+    apply_text(&mut builder, &edge.style);
+    apply_lines(&mut builder, &edge.style);
     apply_extra(&mut builder, &edge.style);
     builder.finish()
 }
 
 /// Style of a label attached to an edge end; `-1` is the source end, `1` the target end.
-pub(crate) fn end_label_style(at_source: bool) -> String {
+/// When the label has an exact position its offset points at the label's center.
+pub(crate) fn end_label_style(at_source: bool, positioned: bool) -> String {
+    if positioned {
+        return "edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;".to_owned();
+    }
     let align = if at_source { "left" } else { "right" };
     format!("edgeLabel;resizable=0;html=1;align={align};verticalAlign=bottom;")
+}
+
+/// Relative positions need more precision than pixels: 4 decimals.
+fn fmt_num4(value: f64) -> String {
+    let rounded = (value * 10_000.0).round() / 10_000.0;
+    let rounded = if rounded == 0.0 { 0.0 } else { rounded };
+    format!("{rounded}")
 }
 
 #[cfg(test)]
@@ -330,6 +459,7 @@ mod tests {
                     [("rounded".to_owned(), "1".to_owned())].into(),
                 )]
                 .into(),
+                ..Style::default()
             });
         assert_eq!(
             node_style(&node),
@@ -363,7 +493,7 @@ mod tests {
             .with_arrows(Arrow::DiamondHollow, Arrow::BlockHollow)
             .with_line(LineStyle::Dotted);
         assert_eq!(
-            edge_style(&edge, &DiagramKind::Flowchart),
+            edge_style(&edge, &DiagramKind::Flowchart, Constraints::default()),
             "edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=0;startArrow=diamondThin;startFill=0;dashed=1;dashPattern=1 4;"
         );
     }

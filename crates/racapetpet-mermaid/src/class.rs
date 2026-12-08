@@ -3,13 +3,15 @@
 use std::collections::{BTreeMap, HashMap};
 
 use racapetpet_ir::{
-    Arrow, Detail, Diagram, DiagramKind, Edge, LineStyle, Node, Semantics, Shape, Style, TextLine,
-    Value, kinds,
+    Arrow, CompartmentLayout, Detail, Diagram, DiagramKind, Edge, LineStyle, Node, Rect, Semantics,
+    Shape, Style, TextLine, Value, kinds,
 };
+use racapetpet_svg::Element;
 use serde::Deserialize;
 
 use crate::props::{self, Rest};
-use crate::snapshot::{GraphLayout, LayoutNode, Snapshot, inner_points};
+use crate::render::{self, Rendering};
+use crate::snapshot::{GraphLayout, LayoutNode, Snapshot};
 use crate::{Conversion, Error, css, label};
 
 #[derive(Debug, Deserialize)]
@@ -192,13 +194,17 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
     let layout: GraphLayout = snapshot.layout("ClassDiagramV2")?;
     let geometry: HashMap<&str, &LayoutNode> =
         layout.nodes.iter().map(|n| (n.id.as_str(), n)).collect();
+    let mut warnings = Vec::new();
+    let rendering = Rendering::of(snapshot, render::node_key("classId-")).unwrap_or_else(|e| {
+        warnings.push(format!("appearance: SVG unavailable ({e})"));
+        Rendering::empty()
+    });
     let bounds = |id: &str| {
         geometry
             .get(id)
             .map(|n| n.bounds())
             .ok_or_else(|| Error::Snapshot(format!("no layout for `{id}`")))
     };
-    let mut warnings = Vec::new();
     let mut diagram = Diagram::new(DiagramKind::Class);
     diagram.properties = props::extend(
         Semantics::new(kinds::GROUP),
@@ -229,6 +235,9 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
         );
         node.parent = namespace.parent.as_deref().map(Into::into);
         node.semantics = Semantics::new(kinds::UML_NAMESPACE);
+        if let Some(element) = rendering.node(&namespace.id) {
+            render::apply_node(&mut node, element);
+        }
         diagram.nodes.push(node);
     }
 
@@ -240,18 +249,24 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
             bold: false,
         };
         let stereotype = (!class.annotations.is_empty()).then(|| class.annotations.join(", "));
+        let node_bounds = bounds(&class.id)?;
+        let sections: Vec<Vec<TextLine>> = vec![
+            class.members.iter().map(line).collect(),
+            class.methods.iter().map(line).collect(),
+        ];
+        let layout = rendering.node(&class.id).and_then(|element| {
+            compartment_layout(element, node_bounds, &sections, stereotype.is_some())
+        });
         let mut node = Node::new(
             class.id.as_str(),
             Shape::Compartments,
             label::plain(class.text.as_deref().unwrap_or(&class.id), false),
-            bounds(&class.id)?,
+            node_bounds,
         )
         .with_detail(Detail::Compartments {
             stereotype,
-            sections: vec![
-                class.members.iter().map(line).collect(),
-                class.methods.iter().map(line).collect(),
-            ],
+            sections,
+            layout,
         });
         node.parent = parents.get(class.id.as_str()).map(|p| (*p).into());
         node.style = styled(&class.styles, &mut warnings, &class.id);
@@ -265,35 +280,30 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
                 class.methods.iter().map(Member::value).collect::<Vec<_>>(),
             );
         semantics.stereotypes.clone_from(&class.annotations);
-        node.semantics = props::extend(
-            semantics,
-            &class.rest,
-            &[
-                "domId",
-                "cssClasses",
-                "callbackEffective",
-                "label",
-                "parent",
-                "text",
-            ],
-        );
+        node.semantics = props::extend(semantics, &class.rest, &["label", "parent", "text"]);
+        if let Some(element) = rendering.node(&class.id) {
+            render::apply_node(&mut node, element);
+        }
         diagram.nodes.push(node);
     }
 
     // Lollipop interfaces are small circles linked to their class.
     for interface in &semantic.interfaces {
-        diagram.nodes.push(
-            Node::new(
-                interface.id.as_str(),
-                Shape::Ellipse,
-                label::plain(&interface.label, false),
-                bounds(&interface.id)?,
-            )
-            .with_semantics(Semantics::new(kinds::UML_INTERFACE)),
-        );
+        let mut node = Node::new(
+            interface.id.as_str(),
+            Shape::Ellipse,
+            label::plain(&interface.label, false),
+            bounds(&interface.id)?,
+        )
+        .with_semantics(Semantics::new(kinds::UML_INTERFACE));
+        if let Some(element) = rendering.node(&interface.id) {
+            render::apply_node(&mut node, element);
+        }
+        diagram.nodes.push(node);
     }
 
     let routes: HashMap<&str, _> = layout.edges.iter().map(|e| (e.id.as_str(), e)).collect();
+    let mut seen: HashMap<(&str, &str), usize> = HashMap::new();
     for relation in &semantic.relations {
         let mut edge = Edge::new(
             relation.id.as_str(),
@@ -311,8 +321,15 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
         edge.source_label = title(relation.relation_title1.as_deref());
         edge.target_label = title(relation.relation_title2.as_deref());
         if let Some(route) = routes.get(relation.id.as_str()) {
-            edge.waypoints = inner_points(&route.points);
+            route.place(&mut edge);
         }
+        let nth = seen
+            .entry((relation.id1.as_str(), relation.id2.as_str()))
+            .or_default();
+        if let Some(key) = rendering.edge_key(&relation.id1, &relation.id2, *nth) {
+            render::apply_edge(&mut edge, rendering.get(&key), rendering.label(&key));
+        }
+        *nth += 1;
         let kind = &relation.relation;
         let semantics = Semantics::new(kinds::UML_RELATION)
             .with("relation", relation_name(kind))
@@ -333,15 +350,17 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
     }
 
     for (index, note) in semantic.notes.iter().enumerate() {
-        diagram.nodes.push(
-            Node::new(
-                note.id.as_str(),
-                Shape::Note,
-                label::plain(&note.text, false),
-                bounds(&note.id)?,
-            )
-            .with_semantics(Semantics::new(kinds::NOTE)),
-        );
+        let mut node = Node::new(
+            note.id.as_str(),
+            Shape::Note,
+            label::plain(&note.text, false),
+            bounds(&note.id)?,
+        )
+        .with_semantics(Semantics::new(kinds::NOTE));
+        if let Some(element) = rendering.node(&note.id) {
+            render::apply_node(&mut node, element);
+        }
+        diagram.nodes.push(node);
         if let Some(class) = &note.class {
             let id = format!("edgeNote{index}");
             let mut edge = Edge::new(id.as_str(), note.id.as_str(), class.as_str())
@@ -349,8 +368,9 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
                 .with_line(LineStyle::Dashed)
                 .with_semantics(Semantics::new(kinds::NOTE_LINK));
             if let Some(route) = routes.get(id.as_str()) {
-                edge.waypoints = inner_points(&route.points);
+                route.place(&mut edge);
             }
+            render::apply_edge(&mut edge, rendering.get(&id), rendering.label(&id));
             diagram.edges.push(edge);
         }
     }
@@ -359,6 +379,47 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
         .validate()
         .map_err(|errors| Error::Snapshot(format!("{errors:?}")))?;
     Ok(Conversion { diagram, warnings })
+}
+
+/// Dividers and row text boxes as merman drew them, relative to the box; `None` when the
+/// drawing does not line up with the sections.
+fn compartment_layout(
+    element: &Element,
+    bounds: Rect,
+    sections: &[Vec<TextLine>],
+    stereotype: bool,
+) -> Option<CompartmentLayout> {
+    // The SVG is offset from the layout (viewBox padding): work from the group's own origin,
+    // the box's center.
+    let bounds = Rect::from_center(
+        element.origin.x,
+        element.origin.y,
+        bounds.width,
+        bounds.height,
+    );
+    let mut dividers: Vec<f64> = element
+        .parts
+        .iter()
+        .filter(|p| p.is("divider"))
+        .map(|p| p.bounds.y + p.bounds.height / 2.0 - bounds.y)
+        .collect();
+    dividers.sort_by(f64::total_cmp);
+    let rows: usize = sections.iter().map(Vec::len).sum();
+    // Stereotype and name come first, then one label per row.
+    let header = 1 + usize::from(stereotype);
+    if dividers.len() != sections.len() || element.labels.len() != header + rows {
+        return None;
+    }
+    let mut boxes = element.labels[header..].iter().map(|label| {
+        label
+            .bounds
+            .map(|b| Rect::new(b.x - bounds.x, b.y - bounds.y, b.width, b.height))
+    });
+    let rows = sections
+        .iter()
+        .map(|section| section.iter().map(|_| boxes.next().flatten()).collect())
+        .collect::<Option<Vec<Vec<Rect>>>>()?;
+    Some(CompartmentLayout { dividers, rows })
 }
 
 fn styled(styles: &[String], warnings: &mut Vec<String>, id: &str) -> Style {

@@ -52,6 +52,7 @@ fn class_mapping() {
     let Detail::Compartments {
         stereotype,
         sections,
+        layout,
     } = &animal.detail
     else {
         panic!("{:?}", animal.detail)
@@ -59,6 +60,13 @@ fn class_mapping() {
     assert_eq!(stereotype.as_deref(), Some("interface"));
     assert_eq!(sections.len(), 2);
     assert!(sections[1][0].italic);
+    // Rows and dividers where merman drew them: header, then one row per section.
+    let layout = layout.as_ref().expect("compartment layout from the SVG");
+    assert_eq!(layout.dividers.len(), 2);
+    assert!(layout.dividers[0] < layout.dividers[1]);
+    assert_eq!(layout.rows.iter().map(Vec::len).collect::<Vec<_>>(), [1, 1]);
+    assert!(layout.rows[0][0].y > layout.dividers[0]);
+    assert!(layout.rows[1][0].y > layout.dividers[1]);
     let arrows: Vec<_> = d.edges.iter().map(|e| (e.tail, e.head)).collect();
     assert!(arrows.contains(&(Arrow::BlockHollow, Arrow::None)));
     assert!(arrows.contains(&(Arrow::Diamond, Arrow::None)));

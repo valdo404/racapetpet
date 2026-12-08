@@ -14,9 +14,9 @@ mod validate;
 
 pub use geometry::{Point, Rect};
 pub use model::{
-    Arrow, C4Kind, Color, CustomShape, Detail, Diagram, DiagramKind, Edge, EdgeId, LifelineKind,
-    LineStyle, Node, NodeId, Outline, OutlinePath, PathSegment, Shape, SourceLanguage, SourceRef,
-    Style, TextLine,
+    Arrow, C4Kind, Color, CompartmentLayout, CustomShape, Detail, Diagram, DiagramKind, Edge,
+    EdgeId, LifelineKind, LineStyle, Node, NodeId, Outline, OutlinePath, PathSegment, Shape,
+    SourceLanguage, SourceRef, Style, TextAlign, TextLine,
 };
 pub use semantics::{Kind, Semantics, Value, kinds};
 pub use validate::ValidationError;

@@ -49,6 +49,11 @@ impl Rect {
         Self::new(cx - width / 2.0, cy - height / 2.0, width, height)
     }
 
+    /// Center point.
+    pub fn center(&self) -> Point {
+        Point::new(self.x + self.width / 2.0, self.y + self.height / 2.0)
+    }
+
     /// Right edge.
     pub fn right(&self) -> f64 {
         self.x + self.width

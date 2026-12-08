@@ -314,7 +314,7 @@ impl TextLine {
 }
 
 /// Content beyond the label, for semantic shapes.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub enum Detail {
     /// Nothing more than the label.
     #[default]
@@ -325,6 +325,8 @@ pub enum Detail {
         stereotype: Option<String>,
         /// Compartments; an empty one is still drawn.
         sections: Vec<Vec<TextLine>>,
+        /// Where the source drew them; `None` lets the back end stack them evenly.
+        layout: Option<CompartmentLayout>,
     },
     /// C4 element or boundary text.
     C4 {
@@ -339,6 +341,10 @@ pub enum Detail {
 
 /// Visual overrides; `None` means "back-end default".
 #[derive(Debug, Clone, Default, PartialEq)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "independent toggles, as in draw.io and CSS"
+)]
 pub struct Style {
     /// Fill color.
     pub fill: Option<Color>,
@@ -354,9 +360,36 @@ pub struct Style {
     pub italic: bool,
     /// Dashed outline (nodes; edges use [`LineStyle`]).
     pub dashed: bool,
+    /// Exact dash pattern (dash, gap…) in pixels; refines `dashed` / [`LineStyle`].
+    pub dash_pattern: Option<Vec<f64>>,
+    /// Font families, most preferred first.
+    pub font_family: Option<String>,
+    /// Font size in pixels.
+    pub font_size: Option<f64>,
+    /// Horizontal text alignment.
+    pub text_align: Option<TextAlign>,
+    /// Corner radius in pixels (rounded rectangles).
+    pub corner_radius: Option<f64>,
+    /// Drop shadow.
+    pub shadow: bool,
+    /// Opacity, 0–1.
+    pub opacity: Option<f64>,
+    /// Background behind the label text (edge labels).
+    pub label_background: Option<Color>,
     /// Raw, back-end specific entries passed through as they are, keyed by back end
     /// (`"drawio"` → `{"rounded": "1"}`); they override what the writer derives.
     pub extra: BTreeMap<String, BTreeMap<String, String>>,
+}
+
+/// Horizontal text alignment.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TextAlign {
+    /// Left.
+    Left,
+    /// Centered.
+    Center,
+    /// Right.
+    Right,
 }
 
 /// A CSS-style hex color, `#rrggbb`.
@@ -384,6 +417,15 @@ impl Color {
     }
 }
 
+/// Exact placement of a compartment box's parts, relative to the node's top-left corner.
+#[derive(Debug, Clone, PartialEq)]
+pub struct CompartmentLayout {
+    /// Y of the divider above each section (the first one closes the header).
+    pub dividers: Vec<f64>,
+    /// Text box of each row, per section.
+    pub rows: Vec<Vec<Rect>>,
+}
+
 /// A shape placed on the canvas.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Node {
@@ -395,6 +437,12 @@ pub struct Node {
     pub shape: Shape,
     /// Plain-text label; `\n` separates lines.
     pub label: String,
+    /// The label as rendered by the source, with inline formatting: a small XHTML subset
+    /// (`b`, `i`, `u`, `s`, `sub`, `sup`, `br`, `div`, `span style`, `a`, `code`). Back ends
+    /// that cannot render it use [`Node::label`].
+    pub markup: Option<String>,
+    /// Absolute area the label is laid out in (wrapping width, offset from the center).
+    pub label_bounds: Option<Rect>,
     /// Absolute bounds.
     pub bounds: Rect,
     /// Visual overrides.
@@ -418,6 +466,8 @@ impl Node {
             parent: None,
             shape,
             label: label.into(),
+            markup: None,
+            label_bounds: None,
             bounds,
             style: Style::default(),
             detail: Detail::None,
@@ -509,8 +559,20 @@ pub struct Edge {
     pub target: NodeId,
     /// Intermediate bend points, absolute, endpoints excluded.
     pub waypoints: Vec<Point>,
+    /// Exact start point on the source outline, absolute; `None` lets the back end choose.
+    pub source_point: Option<Point>,
+    /// Exact end point on the target outline, absolute.
+    pub target_point: Option<Point>,
     /// Label at the middle of the edge.
     pub label: Option<String>,
+    /// Rich form of [`Edge::label`] (see [`Node::markup`]).
+    pub markup: Option<String>,
+    /// Center of the middle label, absolute; `None` = middle of the path.
+    pub label_position: Option<Point>,
+    /// Center of the source-end label, absolute.
+    pub source_label_position: Option<Point>,
+    /// Center of the target-end label, absolute.
+    pub target_label_position: Option<Point>,
     /// Label near the source end (multiplicity, role…).
     pub source_label: Option<String>,
     /// Label near the target end.
@@ -543,7 +605,13 @@ impl Edge {
             source: source.into(),
             target: target.into(),
             waypoints: Vec::new(),
+            source_point: None,
+            target_point: None,
             label: None,
+            markup: None,
+            label_position: None,
+            source_label_position: None,
+            target_label_position: None,
             source_label: None,
             target_label: None,
             tail: Arrow::None,

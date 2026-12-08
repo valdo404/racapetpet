@@ -18,6 +18,7 @@ mod er;
 mod flowchart;
 mod label;
 mod props;
+mod render;
 mod sequence;
 mod snapshot;
 mod state;
@@ -72,4 +73,27 @@ pub fn convert(source: &str) -> Result<Conversion, Error> {
         text: source.to_owned(),
     });
     Ok(conversion)
+}
+
+/// The SVG Mermaid renders for `source`: the reference the conversion reproduces.
+///
+/// # Errors
+///
+/// See [`Error`].
+pub fn render_svg(source: &str) -> Result<String, Error> {
+    snapshot::Snapshot::render(source)?.svg()
+}
+
+/// merman's layout snapshot for `source` (`meta`, `semantic`, `layout`), for inspection.
+///
+/// # Errors
+///
+/// See [`Error`].
+pub fn layout_json(source: &str) -> Result<serde_json::Value, Error> {
+    let snapshot = snapshot::Snapshot::render(source)?;
+    Ok(serde_json::json!({
+        "meta": { "diagram_type": snapshot.meta.diagram_type, "title": snapshot.meta.title },
+        "semantic": snapshot.semantic,
+        "layout": snapshot.layout,
+    }))
 }

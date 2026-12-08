@@ -3,13 +3,15 @@
 use std::collections::{BTreeMap, HashMap};
 
 use racapetpet_ir::{
-    Arrow, Detail, Diagram, DiagramKind, Edge, LineStyle, Node, Semantics, Shape, Style, TextLine,
-    Value, kinds,
+    Arrow, CompartmentLayout, Detail, Diagram, DiagramKind, Edge, LineStyle, Node, Rect, Semantics,
+    Shape, Style, TextLine, Value, kinds,
 };
+use racapetpet_svg::Element;
 use serde::Deserialize;
 
 use crate::props::{self, Rest};
-use crate::snapshot::{GraphLayout, LayoutNode, Snapshot, inner_points};
+use crate::render::{self, Rendering};
+use crate::snapshot::{GraphLayout, LayoutNode, Snapshot};
 use crate::{Conversion, Error, css, label};
 
 #[derive(Debug, Deserialize)]
@@ -134,6 +136,46 @@ fn row(attribute: &Attribute) -> TextLine {
     }
 }
 
+/// Attribute rows where merman drew them (its striped row rectangles), text indented as its
+/// first column; `None` when the drawing does not line up.
+fn row_layout(
+    element: &Element,
+    bounds: Rect,
+    sections: &[Vec<TextLine>],
+) -> Option<CompartmentLayout> {
+    let [section] = sections else {
+        return None;
+    };
+    // The SVG is offset from the layout: work from the group's origin, the box's center.
+    let top = element.origin.y - bounds.height / 2.0;
+    let left = element.origin.x - bounds.width / 2.0;
+    let mut rows: Vec<Rect> = element
+        .parts
+        .iter()
+        .filter(|p| p.class.starts_with("row-rect"))
+        .map(|p| p.bounds)
+        .collect();
+    rows.sort_by(|a, b| a.y.total_cmp(&b.y));
+    if rows.len() != section.len() {
+        return None;
+    }
+    let indent = element
+        .parts
+        .iter()
+        .filter(|p| p.is("attribute-type"))
+        .map(|p| p.bounds.x - left)
+        .fold(f64::INFINITY, f64::min);
+    let indent = if indent.is_finite() { indent } else { 0.0 };
+    Some(CompartmentLayout {
+        dividers: vec![rows[0].y - top],
+        rows: vec![
+            rows.iter()
+                .map(|r| Rect::new(indent, r.y - top, r.width, r.height))
+                .collect(),
+        ],
+    })
+}
+
 #[expect(
     clippy::too_many_lines,
     reason = "one linear pass over the snapshot reads best in one place"
@@ -144,6 +186,10 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
     let geometry: HashMap<&str, &LayoutNode> =
         layout.nodes.iter().map(|n| (n.id.as_str(), n)).collect();
     let mut warnings = Vec::new();
+    let rendering = Rendering::of(snapshot, render::node_key("")).unwrap_or_else(|e| {
+        warnings.push(format!("appearance: SVG unavailable ({e})"));
+        Rendering::empty()
+    });
     let mut diagram = Diagram::new(DiagramKind::EntityRelationship);
     diagram.properties = props::extend(
         Semantics::new(kinds::GROUP),
@@ -177,6 +223,9 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
         );
         node.parent = parents.get(subgraph.id.as_str()).map(|p| (*p).into());
         node.semantics = Semantics::new(kinds::GROUP);
+        if let Some(element) = rendering.node(&subgraph.id) {
+            render::apply_node(&mut node, element);
+        }
         diagram.nodes.push(node);
     }
 
@@ -202,6 +251,9 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
         } else {
             vec![entity.attributes.iter().map(row).collect()]
         };
+        let layout = rendering
+            .get(&entity.id)
+            .and_then(|element| row_layout(element, bounds, &sections));
         let mut node = Node::new(
             entity.id.as_str(),
             Shape::Compartments,
@@ -211,6 +263,7 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
         .with_detail(Detail::Compartments {
             stereotype: None,
             sections,
+            layout,
         });
         node.parent = parents.get(name.as_str()).map(|p| (*p).into());
         let mut style = Style::default();
@@ -229,10 +282,14 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
                     .collect::<Vec<_>>(),
             );
         node.semantics = props::extend(semantics, &entity.rest, &["label"]);
+        if let Some(element) = rendering.node(&entity.id) {
+            render::apply_node(&mut node, element);
+        }
         diagram.nodes.push(node);
     }
 
     let routes: HashMap<&str, _> = layout.edges.iter().map(|e| (e.id.as_str(), e)).collect();
+    let mut seen: HashMap<(&str, &str), usize> = HashMap::new();
     for (index, relationship) in semantic.relationships.iter().enumerate() {
         let id = format!("er-rel-{index}");
         // `cardA` sits at entity B's end, `cardB` at entity A's.
@@ -261,7 +318,7 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
             .with_opt("role", edge.label.clone());
         edge.semantics = props::extend(semantics, &relationship.rest, &[]);
         if let Some(route) = routes.get(id.as_str()) {
-            edge.waypoints = inner_points(&route.points);
+            route.place(&mut edge);
             // The layout knows which marker ends up where, even for self-relationships.
             if let Some(start) = &route.start_marker {
                 edge.tail = cardinality(start);
@@ -270,6 +327,15 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
                 edge.head = cardinality(end);
             }
         }
+        let pair = (
+            relationship.entity_a.as_str(),
+            relationship.entity_b.as_str(),
+        );
+        let nth = seen.entry(pair).or_default();
+        if let Some(key) = rendering.edge_key(pair.0, pair.1, *nth) {
+            render::apply_edge(&mut edge, rendering.get(&key), rendering.label(&key));
+        }
+        *nth += 1;
         diagram.edges.push(edge);
     }
 

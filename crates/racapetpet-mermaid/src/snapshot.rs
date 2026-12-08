@@ -4,9 +4,7 @@
 //! fields do not break deserialization.
 
 use merman::{OperationControl, RenderOutput, RenderRequest, Renderer, SvgRequest};
-use std::collections::BTreeMap;
 
-use racapetpet_svg::Drawing;
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
 
@@ -53,9 +51,8 @@ impl Snapshot {
         Ok(snapshot)
     }
 
-    /// Drawings of the rendered SVG's elements, keyed by Mermaid id (`data-id`). Rendered on
-    /// demand: only shapes without a native counterpart need it.
-    pub fn drawings(&self) -> Result<BTreeMap<String, Drawing>, Error> {
+    /// The SVG Mermaid renders for this source.
+    pub fn svg(&self) -> Result<String, Error> {
         let output = Renderer::new()
             .render(RenderRequest::svg(
                 &self.source,
@@ -66,7 +63,7 @@ impl Snapshot {
         let RenderOutput::Svg(Some(svg)) = output else {
             return Err(Error::NoDiagram);
         };
-        racapetpet_svg::drawings_by(svg.svg(), "data-id").map_err(|e| Error::Mermaid(e.to_string()))
+        Ok(svg.svg().to_owned())
     }
 
     pub fn semantic<T: DeserializeOwned>(&self) -> Result<T, Error> {
@@ -94,6 +91,68 @@ pub(crate) struct Point {
 pub(crate) struct GraphLayout {
     pub nodes: Vec<LayoutNode>,
     pub edges: Vec<LayoutEdge>,
+    /// Outline and label area of each node, relative to its center.
+    #[serde(default, rename = "shapeGeometries")]
+    pub shape_geometries: Vec<ShapeGeometry>,
+}
+
+impl GraphLayout {
+    pub fn geometry(&self, id: &str) -> Option<&ShapeGeometry> {
+        self.shape_geometries.iter().find(|g| g.id == id)
+    }
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct ShapeGeometry {
+    pub id: String,
+    #[serde(default)]
+    pub boundary: Option<Boundary>,
+    #[serde(default)]
+    pub label_bounds: Option<Box>,
+}
+
+#[derive(Debug, Deserialize)]
+pub(crate) struct Boundary {
+    #[serde(default)]
+    pub shape: Option<String>,
+    #[serde(default)]
+    pub rx: Option<f64>,
+}
+
+impl ShapeGeometry {
+    /// Corner radius of a rounded rectangle outline.
+    pub fn corner_radius(&self) -> Option<f64> {
+        self.boundary
+            .as_ref()
+            .filter(|b| b.shape.as_deref() == Some("rect"))
+            .and_then(|b| b.rx)
+            .filter(|r| *r > 0.0)
+    }
+
+    /// Label area, absolute, for a node centered on `center`.
+    pub fn label_area(&self, center: racapetpet_ir::Point) -> Option<racapetpet_ir::Rect> {
+        let b = self.label_bounds.as_ref()?;
+        (b.width > 0.0 && b.height > 0.0)
+            .then(|| racapetpet_ir::Rect::new(center.x + b.x, center.y + b.y, b.width, b.height))
+    }
+}
+
+/// `x`, `y`, `width`, `height`; centered or top-left depending on the field.
+#[derive(Debug, Clone, Copy, Deserialize)]
+pub(crate) struct Box {
+    pub x: f64,
+    pub y: f64,
+    #[serde(default)]
+    pub width: f64,
+    #[serde(default)]
+    pub height: f64,
+}
+
+impl Box {
+    pub fn point(self) -> racapetpet_ir::Point {
+        racapetpet_ir::Point::new(self.x, self.y)
+    }
 }
 
 /// Position is the center of the node, as dagre reports it.
@@ -127,6 +186,52 @@ pub(crate) struct LayoutEdge {
     pub start_marker: Option<String>,
     #[serde(default)]
     pub end_marker: Option<String>,
+    /// Middle label, centered on `x`, `y`.
+    #[serde(default)]
+    pub label: Option<Box>,
+    #[serde(default)]
+    pub start_label_left: Option<Box>,
+    #[serde(default)]
+    pub start_label_right: Option<Box>,
+    #[serde(default)]
+    pub end_label_left: Option<Box>,
+    #[serde(default)]
+    pub end_label_right: Option<Box>,
+}
+
+impl LayoutEdge {
+    /// Exact ends on the node outlines.
+    pub fn ends(&self) -> Option<(racapetpet_ir::Point, racapetpet_ir::Point)> {
+        let (first, last) = (self.points.first()?, self.points.last()?);
+        (self.points.len() >= 2).then(|| {
+            (
+                racapetpet_ir::Point::new(first.x, first.y),
+                racapetpet_ir::Point::new(last.x, last.y),
+            )
+        })
+    }
+
+    /// Pins `edge`'s ends and labels where merman laid them out.
+    pub fn place(&self, edge: &mut racapetpet_ir::Edge) {
+        if let Some((start, end)) = self.ends() {
+            edge.source_point = Some(start);
+            edge.target_point = Some(end);
+        }
+        edge.waypoints = inner_points(&self.points);
+        if edge.label.is_some() {
+            edge.label_position = self.label.map(Box::point);
+        }
+        if edge.source_label.is_some() {
+            edge.source_label_position = self
+                .start_label_right
+                .or(self.start_label_left)
+                .map(Box::point);
+        }
+        if edge.target_label.is_some() {
+            edge.target_label_position =
+                self.end_label_left.or(self.end_label_right).map(Box::point);
+        }
+    }
 }
 
 /// Route without its endpoints, which lie on the node outlines: draw.io computes its own.

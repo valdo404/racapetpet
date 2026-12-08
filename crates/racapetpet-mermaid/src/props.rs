@@ -32,31 +32,12 @@ pub(crate) fn value(json: &serde_json::Value) -> Option<Value> {
     }
 }
 
-/// Rendering details merman records next to the semantics; they say nothing about the
-/// diagram itself.
-const PRESENTATION: [&str; 12] = [
-    "constants",
-    "look",
-    "domId",
-    "cssClasses",
-    "cssStyle",
-    "labelStyle",
-    "labelType",
-    "labelpos",
-    "arrowheadStyle",
-    "callbackEffective",
-    "haveCallback",
-    "vertexCalls",
-];
-
-/// Adds the informative remaining fields, except presentation details and `skip`, as
-/// properties (existing keys win).
+/// Adds the informative remaining fields, except `skip` (fields the lowering already
+/// represents), as properties (existing keys win). Presentation fields are kept: how the
+/// source asked for something to look is part of what it says.
 pub(crate) fn extend(mut semantics: Semantics, rest: &Rest, skip: &[&str]) -> Semantics {
     for (key, json) in rest {
-        if skip.contains(&key.as_str())
-            || PRESENTATION.contains(&key.as_str())
-            || semantics.properties.contains_key(key)
-        {
+        if skip.contains(&key.as_str()) || semantics.properties.contains_key(key) {
             continue;
         }
         if let Some(value) = value(json) {
@@ -73,11 +54,12 @@ mod tests {
     #[test]
     fn keeps_only_informative_fields() {
         let rest: Rest = serde_json::from_str(
-            r#"{"icon":"fa:user","img":null,"haveCallback":false,"pos":"t","h":60,"tags":[],"x":{"a":null}}"#,
+            r#"{"icon":"fa:user","img":null,"haveCallback":false,"pos":"t","h":60,"tags":[],"x":{"a":null},"labelStyle":"color:red"}"#,
         )
         .unwrap();
         let s = extend(Semantics::new("flow.node").with("pos", "b"), &rest, &["h"]);
-        assert_eq!(s.properties.len(), 2);
+        assert_eq!(s.properties.len(), 3);
+        assert_eq!(s.get("labelStyle"), Some(&Value::from("color:red")));
         assert_eq!(s.get("icon"), Some(&Value::from("fa:user")));
         assert_eq!(s.get("pos"), Some(&Value::from("b")));
     }

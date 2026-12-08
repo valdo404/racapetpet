@@ -12,44 +12,56 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/c4/005.mmd
           <mxCell/>
         </object>
         <mxCell id="1" parent="0"/>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;API Application&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[CONTAINER]&lt;/div&gt;" id="n-b" kind="c4.boundary" type="container">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;dashed=1;arcSize=2;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;spacing=10;dashPattern=8 4;container=1;collapsible=0;" vertex="1" parent="1">
+        <object label="&lt;b&gt;API Application&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 14px&quot;&gt;[CONTAINER]&lt;/span&gt;" id="n-b" kind="c4.boundary" type="container">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;dashed=1;arcSize=5;fillColor=none;strokeColor=#444444;fontColor=#444444;labelBackgroundColor=none;align=center;verticalAlign=top;spacing=10;dashPattern=7 7;container=1;collapsible=0;strokeWidth=1;fontFamily=Open Sans;fontSize=16;absoluteArcSize=1;" vertex="1" parent="1">
             <mxGeometry x="20" y="288.52" width="632" height="259.76" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Database&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Container]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Stores user registration information, hashed authentication credentials, access logs, etc.&lt;/font&gt;&lt;/div&gt;" id="n-c4" kind="c4.container" description="Stores user registration information, hashed authentication credentials, access logs, etc." external="false" variant="db">
-          <mxCell style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#23A2D9;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;" vertex="1" parent="1">
+        <object label="&lt;b&gt;Database&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Container: Relational Database&lt;br&gt;Schema]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;Stores user registration&lt;br&gt;information, hashed&lt;br&gt;authentication credentials,&lt;br&gt;access logs, etc.&lt;/span&gt;" id="n-c4" kind="c4.container" description="Stores user registration information, hashed authentication credentials, access logs, etc." external="false" variant="db">
+          <mxCell style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#438dd5;fontSize=14;fontColor=#ffffff;align=center;strokeColor=#3c7fc0;strokeWidth=2;fontFamily=Open Sans;" vertex="1" parent="1">
             <mxGeometry x="20" y="20" width="216" height="162.52" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Single-Page Application&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Container]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Provides all of the Internet banking functionality to customers via their web browser.&lt;/font&gt;&lt;/div&gt;" id="n-c1" kind="c4.container" description="Provides all of the Internet banking functionality to customers via their web browser." external="false">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;" vertex="1" parent="1">
+        <object label="&lt;b&gt;Single-Page Application&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Container: JavaScript and Angular]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;Provides all of the Internet banking&lt;br&gt;functionality to customers via their&lt;br&gt;web browser.&lt;/span&gt;" id="n-c1" kind="c4.container" description="Provides all of the Internet banking functionality to customers via their web browser." external="false">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;labelBackgroundColor=none;fillColor=#438dd5;fontColor=#ffffff;align=center;arcSize=24;strokeColor=#3c7fc0;strokeWidth=2;fontFamily=Open Sans;absoluteArcSize=1;" vertex="1" parent="1">
             <mxGeometry x="336" y="20" width="216" height="110.83" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Security Component&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Component]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Provides functionality Related to signing in, changing passwords, etc.&lt;/font&gt;&lt;/div&gt;" id="n-c3" kind="c4.component" description="Provides functionality Related to signing in, changing passwords, etc." external="false">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#63BEF2;fontColor=#ffffff;align=center;arcSize=6;strokeColor=#2086C9;" vertex="1" parent="n-b">
+        <object label="&lt;b&gt;Security Component&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Component: Spring Bean]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;Provides functionality Related to&lt;br&gt;signing in, changing passwords, etc.&lt;/span&gt;" id="n-c3" kind="c4.component" description="Provides functionality Related to signing in, changing passwords, etc." external="false">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#85bbf0;fontColor=#ffffff;align=center;arcSize=24;strokeColor=#78a8d8;strokeWidth=2;fontFamily=Open Sans;fontSize=14;absoluteArcSize=1;" vertex="1" parent="n-b">
             <mxGeometry x="50" y="100" width="216" height="98.21" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Sign In Controller&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Component]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Allows users to sign in to the Internet Banking System.&lt;/font&gt;&lt;/div&gt;" id="n-c2" kind="c4.component" description="Allows users to sign in to the Internet Banking System." external="false">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#63BEF2;fontColor=#ffffff;align=center;arcSize=6;strokeColor=#2086C9;" vertex="1" parent="n-b">
+        <object label="&lt;b&gt;Sign In Controller&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Component: Spring MVC Rest&lt;br&gt;Controller]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;Allows users to sign in to the&lt;br&gt;Internet Banking System.&lt;/span&gt;" id="n-c2" kind="c4.component" description="Allows users to sign in to the Internet Banking System." external="false">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#85bbf0;fontColor=#ffffff;align=center;arcSize=24;strokeColor=#78a8d8;strokeWidth=2;fontFamily=Open Sans;fontSize=14;absoluteArcSize=1;" vertex="1" parent="n-b">
             <mxGeometry x="366" y="100" width="216" height="109.76" as="geometry"/>
           </mxCell>
         </object>
-        <object label="1: Submits credentials to&lt;br&gt;[JSON/HTTPS]" id="e-rel-c1-c2-0" kind="c4.rel" direction="rel" prop.label="1: Submits credentials to" offsetY="-40" technology="JSON/HTTPS" textColor="red">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;fontColor=#ff0000;" edge="1" parent="1" source="n-c1" target="n-c2">
-            <mxGeometry relative="1" as="geometry"/>
+        <object label="1: Submits credentials to&lt;br&gt;&lt;i&gt;[JSON/HTTPS]&lt;/i&gt;" id="e-rel-c1-c2-0" kind="c4.rel" direction="rel" prop.label="1: Submits credentials to" offsetY="-40" technology="JSON/HTTPS" textColor="red">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=12;fontColor=#ff0000;strokeColor=#444444;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5349;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.4655;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=1;fontFamily=Open Sans;align=center;" edge="1" parent="1" source="n-c1" target="n-c2">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="63" y="-31.5" as="offset"/>
+            </mxGeometry>
           </mxCell>
         </object>
         <object label="2: Calls isAuthenticated() on" id="e-rel-c2-c3-0" kind="c4.rel" direction="rel" prop.label="2: Calls isAuthenticated() on" offsetX="-40" offsetY="60" textColor="red">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;fontColor=#ff0000;" edge="1" parent="1" source="n-c2" target="n-c3">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=12;fontColor=#ff0000;strokeColor=#444444;endSize=14;startSize=14;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0;exitY=0.482;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5201;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=1;fontFamily=Open Sans;align=center;" edge="1" parent="1" source="n-c2" target="n-c3">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="30" y="60.18" as="offset"/>
+              <Array as="points">
+                <mxPoint x="348.5" y="440.51"/>
+              </Array>
+            </mxGeometry>
           </mxCell>
         </object>
-        <object label="3: select * from users where username = ?&lt;br&gt;[JDBC]" id="e-rel-c3-c4-0" kind="c4.rel" direction="rel" prop.label="3: select * from users where username = ?" offsetX="10" offsetY="-40" technology="JDBC" textColor="red">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;fontColor=#ff0000;" edge="1" parent="1" source="n-c3" target="n-c4">
-            <mxGeometry relative="1" as="geometry"/>
+        <object label="3: select * from users where username = ?&lt;br&gt;&lt;i&gt;[JDBC]&lt;/i&gt;" id="e-rel-c3-c4-0" kind="c4.rel" direction="rel" prop.label="3: select * from users where username = ?" offsetX="10" offsetY="-40" technology="JDBC" textColor="red">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=12;fontColor=#ff0000;strokeColor=#444444;endSize=14;startSize=14;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.4662;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5559;entryY=0.9994;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=1;fontFamily=Open Sans;align=center;" edge="1" parent="1" source="n-c3" target="n-c4">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="113.77" y="-30.95" as="offset"/>
+              <Array as="points">
+                <mxPoint x="159.22" y="285.47"/>
+              </Array>
+            </mxGeometry>
           </mxCell>
         </object>
       </root>

@@ -8,21 +8,24 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/sequence/015.mmd
   <diagram id="page-1" name="Page-1">
     <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
+        <object label="" id="0" constants="{&quot;placement&quot;:{&quot;leftOf&quot;:0,&quot;over&quot;:2,&quot;rightOf&quot;:1}}">
+          <mxCell/>
+        </object>
         <mxCell id="1" parent="0"/>
         <object label="External Name" id="n-API" kind="seq.participant" name="API" order="0" type="boundary">
-          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;participant=umlBoundary;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;participant=umlBoundary;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;fillColor=#ffffff;strokeColor=#e879f9;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="20" y="20" width="150" height="186" as="geometry"/>
           </mxCell>
         </object>
         <object label="External DB" id="n-DB" kind="seq.participant" name="DB" order="1" type="database">
-          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;fillColor=#f0fdfa;strokeColor=#2dd4bf;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="220" y="20" width="150" height="186" as="geometry"/>
           </mxCell>
         </object>
         <object label="Query" id="e-msg-0" kind="seq.message" order="0" text="Query" type="solid">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-API" target="n-DB">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5067;exitY=0.6452;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.4533;entryY=0.6452;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#28253d;strokeWidth=1.5;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;" edge="1" parent="1" source="n-API" target="n-DB">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="-15" as="offset"/>
               <Array as="points">
                 <mxPoint x="192" y="140"/>
               </Array>
@@ -30,8 +33,9 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/sequence/015.mmd
           </mxCell>
         </object>
         <object label="Result" id="e-msg-1" kind="seq.message" order="1" text="Result" type="dotted">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-DB" target="n-API">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;exitX=0.4933;exitY=0.8925;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5467;entryY=0.8925;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#28253d;strokeWidth=1.5;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;dashPattern=3 3;" edge="1" parent="1" source="n-DB" target="n-API">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="-15" as="offset"/>
               <Array as="points">
                 <mxPoint x="198" y="186"/>
               </Array>

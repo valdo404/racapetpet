@@ -13,7 +13,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/023.mmd
         </object>
         <mxCell id="1" parent="0"/>
         <object label="This is a process" id="n-A" kind="flow.node" classes="[]" shape="rect">
-          <mxCell style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=12;spacingLeft=16;spacingBottom=12;spacingRight=16;" vertex="1" parent="1">
             <mxGeometry x="20" y="20" width="152" height="45" as="geometry"/>
           </mxCell>
         </object>

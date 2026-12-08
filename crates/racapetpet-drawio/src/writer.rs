@@ -158,7 +158,7 @@ fn write_nodes<W: Write>(
                 &[
                     ("id", &format!("{id}-{}", child.suffix)),
                     ("value", &child.value),
-                    ("style", child.style),
+                    ("style", child.style.as_str()),
                     ("vertex", "1"),
                     ("parent", &id),
                 ],
@@ -169,6 +169,10 @@ fn write_nodes<W: Write>(
     Ok(())
 }
 
+#[expect(
+    clippy::too_many_lines,
+    reason = "root, layers, nodes and edges in document order"
+)]
 fn write_model<W: Write>(
     w: &mut Writer<W>,
     diagram: &Diagram,
@@ -224,6 +228,7 @@ fn write_model<W: Write>(
 
     write_nodes(w, diagram, (dx, dy), options.semantics)?;
 
+    let by_id: HashMap<&NodeId, &Node> = diagram.nodes.iter().map(|n| (&n.id, n)).collect();
     for edge in &diagram.edges {
         let id = edge_cell_id(edge);
         let data = options.semantics.then_some(&edge.semantics);
@@ -232,34 +237,55 @@ fn write_model<W: Write>(
             .iter()
             .map(|p| Point::new(p.x + dx, p.y + dy))
             .collect();
+        let path = EdgePath::new(edge, by_id.get(&edge.source), by_id.get(&edge.target));
+        let label_offset = edge.label_position.map(|p| path.offset_from_middle(p));
+        let value = match &edge.markup {
+            Some(markup) => markup.clone(),
+            None => html_label(edge.label.as_deref().unwrap_or("")),
+        };
         data_cell(
             w,
             data,
             &[
                 ("id", &id),
-                ("value", &html_label(edge.label.as_deref().unwrap_or(""))),
-                ("style", &style::edge_style(edge, &diagram.kind)),
+                ("value", &value),
+                (
+                    "style",
+                    &style::edge_style(edge, &diagram.kind, path.constraints),
+                ),
                 ("edge", "1"),
                 ("parent", LAYER_CELL),
                 ("source", &node_cell_id(&edge.source)),
                 ("target", &node_cell_id(&edge.target)),
             ],
-            Some(Geometry::Edge(&points)),
+            Some(Geometry::Edge {
+                points: &points,
+                offset: label_offset,
+            }),
         )?;
-        for (at_source, label) in [(true, &edge.source_label), (false, &edge.target_label)] {
+        let ends = [
+            (true, &edge.source_label, edge.source_label_position),
+            (false, &edge.target_label, edge.target_label_position),
+        ];
+        for (at_source, label, position) in ends {
             let Some(label) = label else { continue };
             let label_id = format!("l-{}-{}", if at_source { "src" } else { "dst" }, edge.id);
+            let end = if at_source { path.start() } else { path.end() };
+            let offset = position.map(|p| Point::new(p.x - end.x, p.y - end.y));
             cell(
                 w,
                 &[
                     ("id", &label_id),
                     ("value", &html_label(label)),
-                    ("style", &style::end_label_style(at_source)),
+                    (
+                        "style",
+                        &style::end_label_style(at_source, offset.is_some()),
+                    ),
                     ("vertex", "1"),
                     ("connectable", "0"),
                     ("parent", &id),
                 ],
-                Some(Geometry::EndLabel { at_source }),
+                Some(Geometry::EndLabel { at_source, offset }),
             )?;
         }
     }
@@ -345,13 +371,102 @@ fn data_cell<W: Write>(
     Ok(())
 }
 
+/// The edge as draw.io lays it out: terminal points (exact when the IR pins them, else the
+/// node centers, which draw.io then clips) and bend points. draw.io positions labels along
+/// this polyline, so offsets computed against it place them exactly.
+struct EdgePath {
+    points: Vec<Point>,
+    constraints: style::Constraints,
+}
+
+impl EdgePath {
+    fn new(edge: &Edge, source: Option<&&Node>, target: Option<&&Node>) -> Self {
+        let center = |n: Option<&&Node>| {
+            n.map_or(Point::new(0.0, 0.0), |n| {
+                Point::new(
+                    n.bounds.x + n.bounds.width / 2.0,
+                    n.bounds.y + n.bounds.height / 2.0,
+                )
+            })
+        };
+        // Relative position of a pinned point on its node: draw.io's exitX/exitY.
+        let relative = |n: Option<&&Node>, p: Option<Point>| -> Option<(f64, f64)> {
+            let (n, p) = (n?, p?);
+            let b = n.bounds;
+            if b.width <= 0.0 || b.height <= 0.0 {
+                return None;
+            }
+            Some(((p.x - b.x) / b.width, (p.y - b.y) / b.height))
+        };
+        let start = edge.source_point.unwrap_or_else(|| center(source));
+        let end = edge.target_point.unwrap_or_else(|| center(target));
+        let mut points = vec![start];
+        points.extend(edge.waypoints.iter().copied());
+        points.push(end);
+        Self {
+            points,
+            constraints: style::Constraints {
+                exit: relative(source, edge.source_point),
+                entry: relative(target, edge.target_point),
+            },
+        }
+    }
+
+    fn start(&self) -> Point {
+        self.points[0]
+    }
+
+    fn end(&self) -> Point {
+        self.points[self.points.len() - 1]
+    }
+
+    /// `p` relative to the point halfway along the polyline (draw.io's default label spot).
+    fn offset_from_middle(&self, p: Point) -> Point {
+        let segments: Vec<(Point, Point, f64)> = self
+            .points
+            .windows(2)
+            .map(|w| (w[0], w[1], (w[1].x - w[0].x).hypot(w[1].y - w[0].y)))
+            .collect();
+        let total: f64 = segments.iter().map(|s| s.2).sum();
+        let mut remaining = total / 2.0;
+        let mut middle = self.start();
+        for (a, b, length) in segments {
+            if remaining <= length && length > 0.0 {
+                let t = remaining / length;
+                middle = Point::new(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
+                break;
+            }
+            remaining -= length;
+            middle = b;
+        }
+        Point::new(p.x - middle.x, p.y - middle.y)
+    }
+}
+
 enum Geometry<'a> {
     /// Parent-relative bounds.
     Vertex(Rect),
-    /// Absolute bend points.
-    Edge(&'a [Point]),
-    /// Label pinned to one end of its parent edge.
-    EndLabel { at_source: bool },
+    /// Absolute bend points and label offset from the middle of the path.
+    Edge {
+        points: &'a [Point],
+        offset: Option<Point>,
+    },
+    /// Label pinned to one end of its parent edge, offset from that end.
+    EndLabel {
+        at_source: bool,
+        offset: Option<Point>,
+    },
+}
+
+fn write_point<W: Write>(w: &mut Writer<W>, p: Point, as_: Option<&str>) -> Result<(), Error> {
+    let mut point = BytesStart::new("mxPoint");
+    point.push_attribute(("x", fmt_num(p.x).as_str()));
+    point.push_attribute(("y", fmt_num(p.y).as_str()));
+    if let Some(as_) = as_ {
+        point.push_attribute(("as", as_));
+    }
+    w.write_event(Event::Empty(point))?;
+    Ok(())
 }
 
 fn cell<W: Write>(
@@ -382,34 +497,40 @@ fn cell<W: Write>(
             geo.push_attribute(("as", "geometry"));
             w.write_event(Event::Empty(geo))?;
         }
-        Geometry::Edge(points) => {
+        Geometry::Edge { points, offset } => {
             geo.push_attribute(("relative", "1"));
             geo.push_attribute(("as", "geometry"));
-            if points.is_empty() {
+            if points.is_empty() && offset.is_none() {
                 w.write_event(Event::Empty(geo))?;
             } else {
                 w.write_event(Event::Start(geo))?;
-                let mut array = BytesStart::new("Array");
-                array.push_attribute(("as", "points"));
-                w.write_event(Event::Start(array))?;
-                for p in points {
-                    let mut point = BytesStart::new("mxPoint");
-                    point.push_attribute(("x", fmt_num(p.x).as_str()));
-                    point.push_attribute(("y", fmt_num(p.y).as_str()));
-                    w.write_event(Event::Empty(point))?;
+                if let Some(offset) = offset {
+                    write_point(w, offset, Some("offset"))?;
                 }
-                w.write_event(Event::End(BytesEnd::new("Array")))?;
+                if !points.is_empty() {
+                    let mut array = BytesStart::new("Array");
+                    array.push_attribute(("as", "points"));
+                    w.write_event(Event::Start(array))?;
+                    for p in points {
+                        write_point(w, *p, None)?;
+                    }
+                    w.write_event(Event::End(BytesEnd::new("Array")))?;
+                }
                 w.write_event(Event::End(BytesEnd::new("mxGeometry")))?;
             }
         }
-        Geometry::EndLabel { at_source } => {
+        Geometry::EndLabel { at_source, offset } => {
             geo.push_attribute(("x", if at_source { "-1" } else { "1" }));
             geo.push_attribute(("relative", "1"));
             geo.push_attribute(("as", "geometry"));
             w.write_event(Event::Start(geo))?;
-            let mut offset = BytesStart::new("mxPoint");
-            offset.push_attribute(("as", "offset"));
-            w.write_event(Event::Empty(offset))?;
+            if let Some(offset) = offset {
+                write_point(w, offset, Some("offset"))?;
+            } else {
+                let mut empty = BytesStart::new("mxPoint");
+                empty.push_attribute(("as", "offset"));
+                w.write_event(Event::Empty(empty))?;
+            }
             w.write_event(Event::End(BytesEnd::new("mxGeometry")))?;
         }
     }

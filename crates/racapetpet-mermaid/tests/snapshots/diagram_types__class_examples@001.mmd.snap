@@ -8,87 +8,87 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/001.mmd
   <diagram id="page-1" name="Animal example">
     <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
-        <object label="" id="0" direction="TB">
+        <object label="" id="0" constants="{&quot;lineType&quot;:{&quot;dottedLine&quot;:1,&quot;line&quot;:0},&quot;relationType&quot;:{&quot;aggregation&quot;:0,&quot;composition&quot;:2,&quot;dependency&quot;:3,&quot;extension&quot;:1,&quot;lollipop&quot;:4,&quot;none&quot;:-1}}" direction="TB">
           <mxCell/>
         </object>
         <mxCell id="1" parent="0"/>
-        <object label="Animal" id="n-Animal" kind="uml.class" attributes="[{&quot;id&quot;:&quot;int age&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;+int age&quot;,&quot;visibility&quot;:&quot;+&quot;},{&quot;id&quot;:&quot;String gender&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;+String gender&quot;,&quot;visibility&quot;:&quot;+&quot;}]" methods="[{&quot;id&quot;:&quot;isMammal&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;text&quot;:&quot;+isMammal()&quot;,&quot;visibility&quot;:&quot;+&quot;},{&quot;id&quot;:&quot;mate&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;text&quot;:&quot;+mate()&quot;,&quot;visibility&quot;:&quot;+&quot;}]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="Animal" id="n-Animal" kind="uml.class" attributes="[{&quot;id&quot;:&quot;int age&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;+int age&quot;,&quot;visibility&quot;:&quot;+&quot;},{&quot;id&quot;:&quot;String gender&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;+String gender&quot;,&quot;visibility&quot;:&quot;+&quot;}]" cssClasses="default" domId="classId-Animal-0" methods="[{&quot;id&quot;:&quot;isMammal&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;text&quot;:&quot;+isMammal()&quot;,&quot;visibility&quot;:&quot;+&quot;},{&quot;id&quot;:&quot;mate&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;text&quot;:&quot;+mate()&quot;,&quot;visibility&quot;:&quot;+&quot;}]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="390.35" y="20" width="127.04" height="177" as="geometry"/>
           </mxCell>
         </object>
-        <mxCell id="n-Animal-s0r0" value="+int age" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Animal">
-          <mxGeometry x="0" y="26" width="127.04" height="35.75" as="geometry"/>
+        <mxCell id="n-Animal-s0r0" value="+int age" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Recursive Variable;fontSize=14;fontColor=#28253d;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Animal">
+          <mxGeometry x="0" y="58.5" width="127.04" height="21" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Animal-s0r1" value="+String gender" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Animal">
-          <mxGeometry x="0" y="61.75" width="127.04" height="35.75" as="geometry"/>
+        <mxCell id="n-Animal-s0r1" value="+String gender" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Recursive Variable;fontSize=14;fontColor=#28253d;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Animal">
+          <mxGeometry x="0" y="79.5" width="127.04" height="21" as="geometry"/>
         </mxCell>
         <mxCell id="n-Animal-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Animal">
-          <mxGeometry x="0" y="97.5" width="127.04" height="8" as="geometry"/>
+          <mxGeometry x="0" y="107" width="127.04" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Animal-s1r0" value="+isMammal()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Animal">
-          <mxGeometry x="0" y="105.5" width="127.04" height="35.75" as="geometry"/>
+        <mxCell id="n-Animal-s1r0" value="+isMammal()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Recursive Variable;fontSize=14;fontColor=#28253d;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Animal">
+          <mxGeometry x="0" y="124.5" width="127.04" height="21" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Animal-s1r1" value="+mate()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Animal">
-          <mxGeometry x="0" y="141.25" width="127.04" height="35.75" as="geometry"/>
+        <mxCell id="n-Animal-s1r1" value="+mate()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Recursive Variable;fontSize=14;fontColor=#28253d;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Animal">
+          <mxGeometry x="0" y="145.5" width="127.04" height="21" as="geometry"/>
         </mxCell>
-        <object label="Duck" id="n-Duck" kind="uml.class" attributes="[{&quot;id&quot;:&quot;String beakColor&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;+String beakColor&quot;,&quot;visibility&quot;:&quot;+&quot;}]" methods="[{&quot;id&quot;:&quot;swim&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;text&quot;:&quot;+swim()&quot;,&quot;visibility&quot;:&quot;+&quot;},{&quot;id&quot;:&quot;quack&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;text&quot;:&quot;+quack()&quot;,&quot;visibility&quot;:&quot;+&quot;}]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="Duck" id="n-Duck" kind="uml.class" attributes="[{&quot;id&quot;:&quot;String beakColor&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;+String beakColor&quot;,&quot;visibility&quot;:&quot;+&quot;}]" cssClasses="default" domId="classId-Duck-1" methods="[{&quot;id&quot;:&quot;swim&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;text&quot;:&quot;+swim()&quot;,&quot;visibility&quot;:&quot;+&quot;},{&quot;id&quot;:&quot;quack&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;text&quot;:&quot;+quack()&quot;,&quot;visibility&quot;:&quot;+&quot;}]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#2dd4bf;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="20" y="247" width="141.53" height="156" as="geometry"/>
           </mxCell>
         </object>
-        <mxCell id="n-Duck-s0r0" value="+String beakColor" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Duck">
-          <mxGeometry x="0" y="26" width="141.53" height="40.67" as="geometry"/>
+        <mxCell id="n-Duck-s0r0" value="+String beakColor" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Recursive Variable;fontSize=14;fontColor=#28253d;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Duck">
+          <mxGeometry x="0" y="58.5" width="141.53" height="21" as="geometry"/>
         </mxCell>
         <mxCell id="n-Duck-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Duck">
-          <mxGeometry x="0" y="66.67" width="141.53" height="8" as="geometry"/>
+          <mxGeometry x="0" y="86" width="141.53" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Duck-s1r0" value="+swim()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Duck">
-          <mxGeometry x="0" y="74.67" width="141.53" height="40.67" as="geometry"/>
+        <mxCell id="n-Duck-s1r0" value="+swim()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Recursive Variable;fontSize=14;fontColor=#28253d;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Duck">
+          <mxGeometry x="0" y="103.5" width="141.53" height="21" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Duck-s1r1" value="+quack()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Duck">
-          <mxGeometry x="0" y="115.33" width="141.53" height="40.67" as="geometry"/>
+        <mxCell id="n-Duck-s1r1" value="+quack()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Recursive Variable;fontSize=14;fontColor=#28253d;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Duck">
+          <mxGeometry x="0" y="124.5" width="141.53" height="21" as="geometry"/>
         </mxCell>
-        <object label="Fish" id="n-Fish" kind="uml.class" attributes="[{&quot;id&quot;:&quot;int sizeInFeet&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;-int sizeInFeet&quot;,&quot;visibility&quot;:&quot;-&quot;}]" methods="[{&quot;id&quot;:&quot;canEat&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;text&quot;:&quot;-canEat()&quot;,&quot;visibility&quot;:&quot;-&quot;}]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="Fish" id="n-Fish" kind="uml.class" attributes="[{&quot;id&quot;:&quot;int sizeInFeet&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;-int sizeInFeet&quot;,&quot;visibility&quot;:&quot;-&quot;}]" cssClasses="default" domId="classId-Fish-2" methods="[{&quot;id&quot;:&quot;canEat&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;text&quot;:&quot;-canEat()&quot;,&quot;visibility&quot;:&quot;-&quot;}]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="312.69" y="257.5" width="120.04" height="135" as="geometry"/>
           </mxCell>
         </object>
-        <mxCell id="n-Fish-s0r0" value="-int sizeInFeet" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Fish">
-          <mxGeometry x="0" y="26" width="120.04" height="50.5" as="geometry"/>
+        <mxCell id="n-Fish-s0r0" value="-int sizeInFeet" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Recursive Variable;fontSize=14;fontColor=#28253d;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Fish">
+          <mxGeometry x="0" y="58.5" width="120.04" height="21" as="geometry"/>
         </mxCell>
         <mxCell id="n-Fish-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Fish">
-          <mxGeometry x="0" y="76.5" width="120.04" height="8" as="geometry"/>
+          <mxGeometry x="0" y="86" width="120.04" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Fish-s1r0" value="-canEat()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Fish">
-          <mxGeometry x="0" y="84.5" width="120.04" height="50.5" as="geometry"/>
+        <mxCell id="n-Fish-s1r0" value="-canEat()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Recursive Variable;fontSize=14;fontColor=#28253d;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Fish">
+          <mxGeometry x="0" y="103.5" width="120.04" height="21" as="geometry"/>
         </mxCell>
-        <object label="Zebra" id="n-Zebra" kind="uml.class" attributes="[{&quot;id&quot;:&quot;bool is_wild&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;+bool is_wild&quot;,&quot;visibility&quot;:&quot;+&quot;}]" methods="[{&quot;id&quot;:&quot;run&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;text&quot;:&quot;+run()&quot;,&quot;visibility&quot;:&quot;+&quot;}]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="Zebra" id="n-Zebra" kind="uml.class" attributes="[{&quot;id&quot;:&quot;bool is_wild&quot;,&quot;memberType&quot;:&quot;attribute&quot;,&quot;text&quot;:&quot;+bool is_wild&quot;,&quot;visibility&quot;:&quot;+&quot;}]" cssClasses="default" domId="classId-Zebra-3" methods="[{&quot;id&quot;:&quot;run&quot;,&quot;memberType&quot;:&quot;method&quot;,&quot;text&quot;:&quot;+run()&quot;,&quot;visibility&quot;:&quot;+&quot;}]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ecfeff;strokeColor=#22d3ee;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="482.73" y="257.5" width="112.48" height="135" as="geometry"/>
           </mxCell>
         </object>
-        <mxCell id="n-Zebra-s0r0" value="+bool is_wild" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Zebra">
-          <mxGeometry x="0" y="26" width="112.48" height="50.5" as="geometry"/>
+        <mxCell id="n-Zebra-s0r0" value="+bool is_wild" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Recursive Variable;fontSize=14;fontColor=#28253d;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Zebra">
+          <mxGeometry x="0" y="58.5" width="112.48" height="21" as="geometry"/>
         </mxCell>
         <mxCell id="n-Zebra-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Zebra">
-          <mxGeometry x="0" y="76.5" width="112.48" height="8" as="geometry"/>
+          <mxGeometry x="0" y="86" width="112.48" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="n-Zebra-s1r0" value="+run()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="n-Zebra">
-          <mxGeometry x="0" y="84.5" width="112.48" height="50.5" as="geometry"/>
+        <mxCell id="n-Zebra-s1r0" value="+run()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Recursive Variable;fontSize=14;fontColor=#28253d;spacingLeft=12;spacingRight=0;" vertex="1" parent="n-Zebra">
+          <mxGeometry x="0" y="103.5" width="112.48" height="21" as="geometry"/>
         </mxCell>
         <object label="From Duck till Zebra" id="n-note0" kind="note">
-          <mxCell style="shape=note;size=14;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxCell style="shape=note;size=14;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#fff5ad;strokeColor=#facc15;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="204.73" y="92" width="135.63" height="33" as="geometry"/>
           </mxCell>
         </object>
         <object label="can fly&lt;br&gt;can swim&lt;br&gt;can dive&lt;br&gt;can help in debugging" id="n-note1" kind="note">
-          <mxCell style="shape=note;size=14;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxCell style="shape=note;size=14;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#fff5ad;strokeColor=#facc15;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="26.8" y="60.5" width="127.92" height="96" as="geometry"/>
           </mxCell>
         </object>
         <object label="" id="e-0" kind="uml.relation" end.source="extension" end.target="none" line="solid" relation="generalization">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=block;startFill=0;" edge="1" parent="1" source="n-Animal" target="n-Duck">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=block;startFill=0;exitX=0;exitY=0.7244;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.2426;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-Animal" target="n-Duck">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="272.32" y="222"/>
@@ -97,7 +97,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/001.mmd
           </mxCell>
         </object>
         <object label="" id="e-1" kind="uml.relation" end.source="extension" end.target="none" line="solid" relation="generalization">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=block;startFill=0;" edge="1" parent="1" source="n-Animal" target="n-Fish">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=block;startFill=0;exitX=0.0019;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-Animal" target="n-Fish">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="372.71" y="222"/>
@@ -106,7 +106,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/001.mmd
           </mxCell>
         </object>
         <object label="" id="e-2" kind="uml.relation" end.source="extension" end.target="none" line="solid" relation="generalization">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=block;startFill=0;" edge="1" parent="1" source="n-Animal" target="n-Zebra">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=block;startFill=0;exitX=1;exitY=0.9786;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-Animal" target="n-Zebra">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="538.97" y="222"/>
@@ -115,7 +115,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/001.mmd
           </mxCell>
         </object>
         <object label="" id="e-edgeNote1" kind="note.link">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-note1" target="n-Duck">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=none;startFill=0;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-note1" target="n-Duck">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="90.76" y="222"/>

@@ -9,11 +9,14 @@ use std::collections::{BTreeMap, HashMap};
 
 use racapetpet_ir::{
     Arrow, Diagram, DiagramKind, Edge, LifelineKind, LineStyle, Node, Point, Rect, Semantics,
-    Shape, Style, kinds,
+    Shape, Style, TextAlign, kinds,
 };
+use racapetpet_svg::Element;
+use racapetpet_svg::roxmltree::Node as XmlNode;
 use serde::Deserialize;
 
 use crate::props::{self, Rest};
+use crate::render::{self, Rendering, at};
 use crate::snapshot::{self, Snapshot};
 use crate::{Conversion, Error, css, label};
 
@@ -280,11 +283,15 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
     let routes: HashMap<&str, &snapshot::LayoutEdge> =
         layout.edges.iter().map(|e| (e.id.as_str(), e)).collect();
     let mut warnings = Vec::new();
+    let rendering = Rendering::of(snapshot, svg_key).unwrap_or_else(|e| {
+        warnings.push(format!("appearance: SVG unavailable ({e})"));
+        Rendering::empty()
+    });
     let mut diagram = Diagram::new(DiagramKind::Sequence);
     diagram.properties = props::extend(
         Semantics::new(kinds::GROUP),
         &semantic.rest,
-        &["type", "notes", "constants"],
+        &["type", "notes"],
     )
     .properties;
     if semantic.messages.iter().any(|m| m.kind == AUTONUMBER) {
@@ -377,7 +384,7 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
             ),
             None => Semantics::new(kinds::SEQ_FRAGMENT).with("operator", frame.kind.as_str()),
         };
-        lower_frame(frame, semantics, &mut diagram);
+        lower_frame(frame, semantics, &mut diagram, &rendering);
     }
 
     for (id, bounds) in semantic
@@ -419,38 +426,41 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
             Some(actor) => props::extend(semantics, &actor.rest, &["description"]),
             None => semantics,
         };
-        diagram.nodes.push(
-            Node::new(
-                id.as_str(),
-                Shape::Lifeline { kind, header },
-                label::plain(text, false),
-                *bounds,
-            )
-            .with_semantics(semantics),
-        );
+        let mut node = Node::new(
+            id.as_str(),
+            Shape::Lifeline { kind, header },
+            label::plain(text, false),
+            *bounds,
+        )
+        .with_semantics(semantics);
+        if let Some(element) = rendering.get(&format!("participant:{id}")) {
+            render::apply_node(&mut node, element);
+        }
+        diagram.nodes.push(node);
     }
     for (index, activation) in layout.activations.iter().enumerate() {
         if !lifelines.contains_key(activation.actor.as_str()) {
             continue;
         }
-        diagram.nodes.push(
-            Node::new(
-                format!("activation-{index}"),
-                Shape::Activation,
-                "",
-                Rect::new(
-                    activation.x,
-                    activation.y,
-                    activation.width,
-                    activation.height,
-                ),
-            )
-            .in_container(activation.actor.as_str())
-            .with_semantics(
-                Semantics::new(kinds::SEQ_ACTIVATION)
-                    .with("participant", activation.actor.as_str()),
+        let mut node = Node::new(
+            format!("activation-{index}"),
+            Shape::Activation,
+            "",
+            Rect::new(
+                activation.x,
+                activation.y,
+                activation.width,
+                activation.height,
             ),
+        )
+        .in_container(activation.actor.as_str())
+        .with_semantics(
+            Semantics::new(kinds::SEQ_ACTIVATION).with("participant", activation.actor.as_str()),
         );
+        if let Some(element) = rendering.get(&at("activation", activation.x, activation.y)) {
+            render::apply_node(&mut node, element);
+        }
+        diagram.nodes.push(node);
     }
 
     let mut number: Option<u32> = None;
@@ -484,15 +494,17 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
                     .with_opt("order", position);
                 let semantics = props::extend(semantics, &message.rest, &["activate"]);
                 let semantics = with_placement(semantics);
-                diagram.nodes.push(
-                    Node::new(
-                        format!("note-{}", message.id),
-                        Shape::Note,
-                        text,
-                        area.bounds(),
-                    )
-                    .with_semantics(scoped(semantics, scopes.get(&message.id))),
-                );
+                let mut node = Node::new(
+                    format!("note-{}", message.id),
+                    Shape::Note,
+                    text,
+                    area.bounds(),
+                )
+                .with_semantics(scoped(semantics, scopes.get(&message.id)));
+                if let Some(element) = rendering.get(&format!("i{}", message.id)) {
+                    render::apply_node(&mut node, element);
+                }
+                diagram.nodes.push(node);
             }
             continue;
         }
@@ -538,7 +550,20 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
             scopes.get(&message.id),
         );
         edge.label = (!text.is_empty()).then_some(text);
+        if let Some((start, end)) = route.ends() {
+            edge.source_point = Some(start);
+            edge.target_point = Some(end);
+        }
         edge.waypoints = message_waypoints(from == to, &route.points);
+        let key = format!("i{}", message.id);
+        let label_key = format!("{}{key}", render::LABEL);
+        render::apply_edge(&mut edge, rendering.get(&key), rendering.get(&label_key));
+        if edge.label.is_some() {
+            edge.label_position = rendering
+                .get(&label_key)
+                .and_then(|e| e.label()?.anchor)
+                .or_else(|| route.label.map(|b| Point::new(b.x, b.y + b.height / 2.0)));
+        }
         diagram.edges.push(edge);
     }
 
@@ -569,6 +594,82 @@ fn message_waypoints(self_message: bool, points: &[snapshot::Point]) -> Vec<Poin
     vec![Point::new(f64::midpoint(first.x, last.x), first.y)]
 }
 
+/// Rendered elements by what they draw: `participant:<id>`, `i<message id>` (messages and
+/// notes), `label:i<id>` (message text), `frame@x,y` and `activation@x,y` (no ids in the SVG).
+fn svg_key(node: XmlNode<'_, '_>) -> Option<String> {
+    let class = node.attribute("class").unwrap_or_default();
+    match node.attribute("data-et") {
+        Some("participant") => Some(format!("participant:{}", node.attribute("data-id")?)),
+        Some("message" | "note") => node.attribute("data-id").map(str::to_owned),
+        Some("control-structure") => frame_key(node),
+        _ if node.parent_element().and_then(|p| p.attribute("data-et"))
+            == Some("control-structure") =>
+        {
+            let frame = frame_key(node.parent_element()?)?;
+            let name = node.tag_name().name();
+            let index = |same: &dyn Fn(XmlNode<'_, '_>) -> bool| {
+                node.prev_sibling_element()
+                    .into_iter()
+                    .flat_map(|n| std::iter::successors(Some(n), XmlNode::prev_sibling_element))
+                    .filter(|n| same(*n))
+                    .count()
+            };
+            let has_class = |n: XmlNode<'_, '_>, c: &str| {
+                n.attribute("class")
+                    .is_some_and(|v| v.split_whitespace().any(|x| x == c))
+            };
+            let dashed = |n: XmlNode<'_, '_>| {
+                n.tag_name().name() == "line"
+                    && n.attribute("style")
+                        .is_some_and(|s| s.contains("dasharray"))
+            };
+            if name == "polygon" && has_class(node, "labelBox") {
+                Some(format!("{frame}/tab"))
+            } else if name == "text" && has_class(node, "loopText") {
+                Some(format!(
+                    "{frame}/text{}",
+                    index(&|n| has_class(n, "loopText"))
+                ))
+            } else if name == "text" && has_class(node, "sectionTitle") {
+                Some(format!(
+                    "{frame}/section{}",
+                    index(&|n| has_class(n, "sectionTitle"))
+                ))
+            } else if dashed(node) {
+                Some(format!("{frame}/sep{}", index(&dashed)))
+            } else {
+                None
+            }
+        }
+        _ if node.tag_name().name() == "text"
+            && class.split_whitespace().any(|c| c == "messageText") =>
+        {
+            let message = node.next_sibling_element()?;
+            (message.attribute("data-et") == Some("message")).then(|| {
+                format!(
+                    "{}{}",
+                    render::LABEL,
+                    message.attribute("data-id").unwrap_or_default()
+                )
+            })
+        }
+        _ if node.tag_name().name() == "rect" && class.starts_with("activation") => {
+            let n = |k: &str| node.attribute(k)?.parse::<f64>().ok();
+            Some(at("activation", n("x")?, n("y")?))
+        }
+        _ => None,
+    }
+}
+
+/// `frame@x,y`, from a control structure's first line.
+fn frame_key(node: XmlNode<'_, '_>) -> Option<String> {
+    let line = node
+        .children()
+        .find(|c| c.is_element() && c.tag_name().name() == "line")?;
+    let n = |k: &str| line.attribute(k)?.parse::<f64>().ok();
+    Some(at("frame", n("x1")?, n("y1")?))
+}
+
 /// Mermaid note `placement` number → name.
 fn with_placement(mut semantics: Semantics) -> Semantics {
     let name = match semantics
@@ -586,41 +687,60 @@ fn with_placement(mut semantics: Semantics) -> Semantics {
     semantics
 }
 
-fn lower_frame(frame: &Frame, semantics: Semantics, diagram: &mut Diagram) {
+fn lower_frame(frame: &Frame, semantics: Semantics, diagram: &mut Diagram, rendering: &Rendering) {
     let id = format!("frame-{}", frame.id);
-    let mut node = Node::new(
-        id.as_str(),
-        Shape::Frame,
-        frame.kind.as_str(),
-        Rect::new(frame.x, frame.y, frame.width, frame.height),
-    );
+    let key = at("frame", frame.x, frame.y);
+    let bounds = Rect::new(frame.x, frame.y, frame.width, frame.height);
+    let mut node = Node::new(id.as_str(), Shape::Frame, frame.kind.as_str(), bounds);
     node.style = Style::default();
     node.semantics = semantics;
-    diagram.nodes.push(node);
-    let tab = f64::from(u32::try_from(frame.kind.chars().count()).unwrap_or(u32::MAX))
-        .mul_add(7.0, 20.0)
-        .max(50.0);
-    if let Some(condition) = frame.label.as_deref().filter(|l| !l.trim().is_empty()) {
-        diagram.nodes.push(
-            Node::new(
-                format!("{id}-condition"),
-                Shape::Text,
-                format!("[{}]", label::plain(condition, false)),
-                Rect::new(
-                    frame.x + tab + 5.0,
-                    frame.y,
-                    (frame.width - tab - 10.0).max(20.0),
-                    20.0,
-                ),
-            )
-            .with_semantics(
-                Semantics::new(kinds::SEQ_OPERAND)
-                    .with("fragment", frame.id.as_str())
-                    .with("operand", 0usize)
-                    .with("condition", condition),
-            ),
-        );
+    if let Some(element) = rendering.get(&key) {
+        render::apply_frame(&mut node, element);
     }
+    // The tab as drawn: its size goes to draw.io's `width`/`height`.
+    let tab = rendering
+        .get(&format!("{key}/tab"))
+        .and_then(|e| e.drawing.bounds());
+    if let Some(tab) = tab {
+        let extra = node.style.extra.entry("drawio".to_owned()).or_default();
+        extra.insert("width".to_owned(), fmt(tab.width));
+        extra.insert("height".to_owned(), fmt(tab.height));
+    }
+    let tab_width = tab.map_or_else(|| default_tab(&frame.kind), |t| t.width);
+    diagram.nodes.push(node);
+    // Conditions are the frame's texts in order: the first operand's, then each section's.
+    let condition_text = |n: usize| rendering.get(&format!("{key}/text{n}"));
+    if let Some(condition) = frame.label.as_deref().filter(|l| !l.trim().is_empty()) {
+        let mut area = Rect::new(
+            frame.x + tab_width + 5.0,
+            frame.y,
+            (frame.width - tab_width - 10.0).max(20.0),
+            20.0,
+        );
+        let element = condition_text(0);
+        if let Some(anchor) = element.and_then(|e| e.label()?.anchor) {
+            area = centered_text(anchor, &bounds, tab_width);
+        }
+        let mut node = Node::new(
+            format!("{id}-condition"),
+            Shape::Text,
+            format!("[{}]", label::plain(condition, false)),
+            area,
+        )
+        .with_semantics(
+            Semantics::new(kinds::SEQ_OPERAND)
+                .with("fragment", frame.id.as_str())
+                .with("operand", 0usize)
+                .with("condition", condition),
+        );
+        if let Some(label) = element.and_then(Element::label) {
+            render::apply_font(&mut node.style, &label.font);
+            node.style.text_align = Some(TextAlign::Center);
+        }
+        diagram.nodes.push(node);
+    }
+    // Only labelled sections have a title in the SVG.
+    let mut titles = 0;
     for (index, section) in frame.sections.iter().enumerate() {
         let text = section
             .label
@@ -628,20 +748,67 @@ fn lower_frame(frame: &Frame, semantics: Semantics, diagram: &mut Diagram) {
             .filter(|l| !l.trim().is_empty())
             .map(|l| format!("[{}]", label::plain(l, false)))
             .unwrap_or_default();
-        diagram.nodes.push(
-            Node::new(
-                format!("{id}-section-{}", section.id),
-                Shape::Separator,
-                text,
-                Rect::new(frame.x, section.y - 1.0, frame.width, 2.0),
-            )
-            .with_semantics(
-                Semantics::new(kinds::SEQ_OPERAND)
-                    .with("fragment", frame.id.as_str())
-                    .with("operand", index + 1)
-                    .with_opt("condition", section.label.clone()),
-            ),
+        let mut node = Node::new(
+            format!("{id}-section-{}", section.id),
+            Shape::Separator,
+            text.as_str(),
+            Rect::new(frame.x, section.y - 1.0, frame.width, 2.0),
+        )
+        .with_semantics(
+            Semantics::new(kinds::SEQ_OPERAND)
+                .with("fragment", frame.id.as_str())
+                .with("operand", index + 1)
+                .with_opt("condition", section.label.clone()),
         );
+        if let Some(paint) = rendering
+            .get(&format!("{key}/sep{index}"))
+            .and_then(|e| e.paint.as_ref())
+        {
+            render::apply_paint(&mut node.style, paint, false);
+        }
+        let title = (!text.is_empty()).then(|| {
+            titles += 1;
+            rendering.get(&format!("{key}/section{}", titles - 1))
+        });
+        if let Some(label) = title.flatten().and_then(Element::label) {
+            render::apply_font(&mut node.style, &label.font);
+            if let Some(anchor) = label.anchor {
+                // The separator's label hangs below its line, centered on where it was drawn.
+                let below = anchor.y - section.y;
+                let extra = node.style.extra.entry("drawio".to_owned()).or_default();
+                extra.insert("align".to_owned(), "center".to_owned());
+                extra.insert(
+                    "spacingLeft".to_owned(),
+                    fmt(2.0 * (anchor.x - frame.x) - frame.width),
+                );
+                extra.insert("spacingTop".to_owned(), fmt((below - 10.0).max(0.0)));
+            }
+        }
+        diagram.nodes.push(node);
+    }
+}
+
+/// Tab width for an operator, sized to its text, when the SVG does not say.
+fn default_tab(operator: &str) -> f64 {
+    f64::from(u32::try_from(operator.chars().count()).unwrap_or(u32::MAX))
+        .mul_add(7.0, 20.0)
+        .max(50.0)
+}
+
+/// A one-line text box centered on `anchor`, kept clear of the frame's tab.
+fn centered_text(anchor: Point, frame: &Rect, tab: f64) -> Rect {
+    let half = (anchor.x - (frame.x + tab))
+        .min(frame.right() - anchor.x)
+        .max(10.0);
+    Rect::from_center(anchor.x, anchor.y, 2.0 * half, 20.0)
+}
+
+fn fmt(value: f64) -> String {
+    let rounded = (value * 100.0).round() / 100.0;
+    if rounded.fract() == 0.0 {
+        format!("{rounded:.0}")
+    } else {
+        format!("{rounded}")
     }
 }
 

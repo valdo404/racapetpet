@@ -13,7 +13,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/040.mmd
         </object>
         <mxCell id="1" parent="0"/>
         <object label="Lined process" id="n-A" kind="flow.node" classes="[]" shape="lin-rect">
-          <mxCell style="shape=stencil(nZXdcsIgEIWfJpdlAksMvbb2PTDSyhiJQ+JP377ExSjoYJI7djnAl7MbyGDZbuVBZSw3cq8y+MoYq7X5sKrq3NDlz5ikixzjLca8wFC2h156zZ2k1XJdK5xpO9vs1FlvOr9Em62y+rotrDJYVo0xbq1uTJuxb8ytZbX7tc3RbDA+yH51P9o3px7zgnsJPOMPI0TzWzj8B+HAPV3qP/Gldq4ycbyYJwzPdoO7ZS6I/fxprApiXdfD4hlmV0eLSoqTC0py6uU0MODCvMuUkxy8hIUSiAsBL44M2ZL1jenu4iFBWBnxDRqfAEYK/gYwLEKaMNQ+IdKSfLKQ8vav3RDLgggeQg4SCLtuBN8Uusg+4IRG9kXmMSDAk2j5WLJkZRlhi2TbcVLQZNOJ0VgTfgfx1G4iqqWImg1ImeRKVVJMqGREBpSwNJnry2K8Y8E9hC/B41x8DbkUvkOw+gc=);whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxCell style="shape=stencil(nZXdcoMgEIWfxssywmKk12n6HsTQhonBDJqfvn0xS0whDlXv2OUAn2cXzGDd7uVJZSw38qgy+MgYq7V5s6rq3NDlr5ikqxzjPca8wFC2p156z12k1XJbK5xpO9sc1FXvOr9Em72y+r4tbDJYV40xbq1uTJuxT8xtZXX4ts3Z7DA+yX51Pzo2lx7zhnsJPOMHI0TzWzj8P8KBe77Uf+KodqkycbxYJgzPdoOnZS6I/fxqrApiXddYqGGLBZZXZ4tKipMrSnLq5TSw4ca815STHLyEhRKIywEjR4ZsySrHdE/xkCCsjPgGjU8AIwX/BzAsRZow1L4g0pK8s5DyceMeiGVBBA8hBwmEvTeBbw5dZB9wQiP7IvMYEOBJtHwqWbKyjLBVsu04KWiy6cRkrBnXQby0m4hqKaJmA1ImuVKVFDMqGZEBJSxN5vqymO5Y8BqNPDVuED9ILoV/JNj8Ag==);whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=12;spacingLeft=24;spacingBottom=12;spacingRight=16;" vertex="1" parent="1">
             <mxGeometry x="20" y="20" width="160" height="45" as="geometry"/>
           </mxCell>
         </object>

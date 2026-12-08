@@ -12,33 +12,33 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/021.mmd
           <mxCell/>
         </object>
         <mxCell id="1" parent="0"/>
-        <object label="" id="n-root_start" kind="state.start" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="stateStart" wrappingWidth="120">
-          <mxCell style="ellipse;fillColor=#000000;html=1;" vertex="1" parent="1">
+        <object label="" id="n-root_start" kind="state.start" centerLabel="true" cssClasses="statediagram-state" domId="state-root_start-0" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="stateStart" wrappingWidth="120">
+          <mxCell style="ellipse;fillColor=#000000;html=1;strokeColor=#28253d;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="81" y="20" width="14" height="14" as="geometry"/>
           </mxCell>
         </object>
-        <object label="Still" id="n-Still" kind="state.state" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;" vertex="1" parent="1">
+        <object label="Still" id="n-Still" kind="state.state" centerLabel="true" cssClasses="notMoving statediagram-state" domId="state-Still-3" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
             <mxGeometry x="20" y="84" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
-        <object label="" id="n-root_end" kind="state.end" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="stateEnd" wrappingWidth="120">
-          <mxCell style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+        <object label="" id="n-root_end" kind="state.end" centerLabel="true" cssClasses="statediagram-state" domId="state-root_end-5" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="stateEnd" wrappingWidth="120">
+          <mxCell style="ellipse;html=1;shape=endState;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="71" y="345" width="14" height="14" as="geometry"/>
           </mxCell>
         </object>
-        <object label="Moving" id="n-Moving" kind="state.state" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontStyle=2;" vertex="1" parent="1">
+        <object label="Moving" id="n-Moving" kind="state.state" centerLabel="true" cssClasses="movement statediagram-state" domId="state-Moving-4" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontStyle=2;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
             <mxGeometry x="61.5" y="171" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
-        <object label="Crash" id="n-Crash" kind="state.state" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ff0000;strokeColor=#ffff00;strokeWidth=2;fontColor=#ffffff;fontStyle=3;" vertex="1" parent="1">
+        <object label="Crash" id="n-Crash" kind="state.state" centerLabel="true" cssClasses="movement badBadEvent statediagram-state" domId="state-Crash-5" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ff0000;strokeColor=#ffff00;strokeWidth=2;fontColor=#ffffff;fontStyle=3;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
             <mxGeometry x="61.5" y="258" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
-        <object label="" id="e-edge0" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-root_start" target="n-Still">
+        <object label="" id="e-edge0" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-root_start" target="n-Still">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="88" y="59"/>
@@ -46,8 +46,8 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/021.mmd
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="" id="e-edge1" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Still" target="n-root_end">
+        <object label="" id="e-edge1" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.3077;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0753;entryY=0.2361;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-Still" target="n-root_end">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="26.5" y="146"/>
@@ -59,8 +59,8 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/021.mmd
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="" id="e-edge2" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Still" target="n-Moving">
+        <object label="" id="e-edge2" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.3702;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-Still" target="n-Moving">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="88" y="146"/>
@@ -68,8 +68,8 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/021.mmd
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="" id="e-edge3" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Moving" target="n-Still">
+        <object label="" id="e-edge3" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5313;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.661;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-Moving" target="n-Still">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="139.5" y="146"/>
@@ -77,8 +77,8 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/021.mmd
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="" id="e-edge4" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Moving" target="n-Crash">
+        <object label="" id="e-edge4" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-Moving" target="n-Crash">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="129.5" y="233"/>
@@ -86,8 +86,8 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/021.mmd
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="" id="e-edge5" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Crash" target="n-root_end">
+        <object label="" id="e-edge5" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.9247;entryY=0.2361;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-Crash" target="n-root_end">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="129.5" y="320"/>

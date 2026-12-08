@@ -13,27 +13,27 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/094.mmd
         </object>
         <mxCell id="1" parent="0"/>
         <object label="one" id="n-ide1" kind="flow.group" classes="[]" collapsed="false">
-          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=1;fontColor=#000000;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="207" y="20" width="232" height="190" as="geometry"/>
           </mxCell>
         </object>
         <object label="c1" id="n-c1" kind="flow.node" classes="[]" shape="squareRect">
-          <mxCell style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=12;spacingLeft=16;spacingBottom=12;spacingRight=16;" vertex="1" parent="1">
             <mxGeometry x="20" y="45" width="152" height="45" as="geometry"/>
           </mxCell>
         </object>
         <object label="a2" id="n-a2" kind="flow.node" classes="[]" shape="squareRect">
-          <mxCell style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-ide1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=12;spacingLeft=16;spacingBottom=12;spacingRight=16;" vertex="1" parent="n-ide1">
             <mxGeometry x="35" y="120" width="152" height="45" as="geometry"/>
           </mxCell>
         </object>
         <object label="a1" id="n-a1" kind="flow.node" classes="[]" shape="squareRect">
-          <mxCell style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-ide1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=12;spacingLeft=16;spacingBottom=12;spacingRight=16;" vertex="1" parent="n-ide1">
             <mxGeometry x="45" y="25" width="152" height="45" as="geometry"/>
           </mxCell>
         </object>
         <object label="" id="e-L_c1_a2_0" kind="flow.link" arrow="--&gt;" classes="[]" length="1" stroke="normal" type="arrow_point">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-c1" target="n-a2">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=1;exitY=0.9545;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.3582;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-c1" target="n-a2">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="272.5" y="115"/>
@@ -42,7 +42,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/094.mmd
           </mxCell>
         </object>
         <object label="" id="e-L_a1_a2_0" kind="flow.link" arrow="--&gt;" classes="[]" length="1" stroke="normal" type="arrow_point">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-a1" target="n-a2">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5312;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-a1" target="n-a2">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="328" y="115"/>

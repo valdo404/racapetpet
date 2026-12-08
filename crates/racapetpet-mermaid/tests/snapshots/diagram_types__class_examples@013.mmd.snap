@@ -8,141 +8,142 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/013.mmd
   <diagram id="page-1" name="Page-1">
     <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="874" pageHeight="1100" math="0" shadow="0">
       <root>
-        <object label="" id="0" direction="TB">
+        <object label="" id="0" constants="{&quot;lineType&quot;:{&quot;dottedLine&quot;:1,&quot;line&quot;:0},&quot;relationType&quot;:{&quot;aggregation&quot;:0,&quot;composition&quot;:2,&quot;dependency&quot;:3,&quot;extension&quot;:1,&quot;lollipop&quot;:4,&quot;none&quot;:-1}}" direction="TB">
           <mxCell/>
         </object>
         <mxCell id="1" parent="0"/>
-        <object label="classA" id="n-classA" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="classA" id="n-classA" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-classA-0" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="20" y="20" width="60.4" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-classA-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-classA">
-          <mxGeometry x="0" y="34" width="60.4" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="60.4" height="8" as="geometry"/>
         </mxCell>
-        <object label="classB" id="n-classB" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="classB" id="n-classB" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-classB-1" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#2dd4bf;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="20" y="172" width="60.4" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-classB-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-classB">
-          <mxGeometry x="0" y="34" width="60.4" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="60.4" height="8" as="geometry"/>
         </mxCell>
-        <object label="classC" id="n-classC" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="classC" id="n-classC" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-classC-2" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="130.4" y="20" width="60.4" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-classC-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-classC">
-          <mxGeometry x="0" y="34" width="60.4" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="60.4" height="8" as="geometry"/>
         </mxCell>
-        <object label="classD" id="n-classD" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="classD" id="n-classD" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-classD-3" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ecfeff;strokeColor=#22d3ee;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="130.4" y="172" width="60.4" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-classD-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-classD">
-          <mxGeometry x="0" y="34" width="60.4" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="60.4" height="8" as="geometry"/>
         </mxCell>
-        <object label="classE" id="n-classE" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="classE" id="n-classE" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-classE-4" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#4ade80;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="240.8" y="20" width="60.4" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-classE-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-classE">
-          <mxGeometry x="0" y="34" width="60.4" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="60.4" height="8" as="geometry"/>
         </mxCell>
-        <object label="classF" id="n-classF" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="classF" id="n-classF" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-classF-5" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#a78bfa;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="240.8" y="172" width="60.4" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-classF-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-classF">
-          <mxGeometry x="0" y="34" width="60.4" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="60.4" height="8" as="geometry"/>
         </mxCell>
-        <object label="classG" id="n-classG" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="classG" id="n-classG" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-classG-6" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#f87171;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="351.2" y="20" width="60.4" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-classG-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-classG">
-          <mxGeometry x="0" y="34" width="60.4" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="60.4" height="8" as="geometry"/>
         </mxCell>
-        <object label="classH" id="n-classH" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="classH" id="n-classH" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-classH-7" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fefce8;strokeColor=#facc15;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="351.2" y="172" width="60.4" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-classH-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-classH">
-          <mxGeometry x="0" y="34" width="60.4" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="60.4" height="8" as="geometry"/>
         </mxCell>
-        <object label="classI" id="n-classI" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="classI" id="n-classI" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-classI-8" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#818cf8;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="463.7" y="20" width="56.2" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-classI-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-classI">
-          <mxGeometry x="0" y="34" width="56.2" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="56.2" height="8" as="geometry"/>
         </mxCell>
-        <object label="classJ" id="n-classJ" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="classJ" id="n-classJ" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-classJ-9" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f7fee7;strokeColor=#a3e635;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="461.6" y="172" width="60.4" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-classJ-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-classJ">
-          <mxGeometry x="0" y="34" width="60.4" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="60.4" height="8" as="geometry"/>
         </mxCell>
-        <object label="classK" id="n-classK" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="classK" id="n-classK" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-classK-10" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#38bdf8;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="572" y="20" width="60.4" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-classK-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-classK">
-          <mxGeometry x="0" y="34" width="60.4" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="60.4" height="8" as="geometry"/>
         </mxCell>
-        <object label="classL" id="n-classL" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="classL" id="n-classL" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-classL-11" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff1f2;strokeColor=#fb7185;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="572" y="172" width="60.4" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-classL-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-classL">
-          <mxGeometry x="0" y="34" width="60.4" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="60.4" height="8" as="geometry"/>
         </mxCell>
-        <object label="classM" id="n-classM" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="classM" id="n-classM" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-classM-12" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="682.4" y="20" width="60.4" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-classM-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-classM">
-          <mxGeometry x="0" y="34" width="60.4" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="60.4" height="8" as="geometry"/>
         </mxCell>
-        <object label="classN" id="n-classN" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="classN" id="n-classN" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-classN-13" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#2dd4bf;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="682.4" y="172" width="60.4" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-classN-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-classN">
-          <mxGeometry x="0" y="34" width="60.4" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="60.4" height="8" as="geometry"/>
         </mxCell>
-        <object label="classO" id="n-classO" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="classO" id="n-classO" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-classO-14" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="792.8" y="20" width="60.4" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-classO-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-classO">
-          <mxGeometry x="0" y="34" width="60.4" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="60.4" height="8" as="geometry"/>
         </mxCell>
-        <object label="classP" id="n-classP" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="classP" id="n-classP" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-classP-15" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ecfeff;strokeColor=#22d3ee;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="792.8" y="172" width="60.4" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-classP-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-classP">
-          <mxGeometry x="0" y="34" width="60.4" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="60.4" height="8" as="geometry"/>
         </mxCell>
         <object label="Inheritance" id="e-0" kind="uml.relation" end.source="none" end.target="extension" line="solid" relation="generalization">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-classA" target="n-classB">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;" edge="1" parent="1" source="n-classA" target="n-classB">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
                 <mxPoint x="50.2" y="136.5"/>
               </Array>
@@ -150,8 +151,9 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/013.mmd
           </mxCell>
         </object>
         <object label="Composition" id="e-1" kind="uml.relation" end.source="none" end.target="composition" line="solid" relation="composition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=diamondThin;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-classC" target="n-classD">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=diamondThin;endFill=1;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;" edge="1" parent="1" source="n-classC" target="n-classD">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
                 <mxPoint x="160.6" y="136.5"/>
               </Array>
@@ -159,8 +161,9 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/013.mmd
           </mxCell>
         </object>
         <object label="Aggregation" id="e-2" kind="uml.relation" end.source="none" end.target="aggregation" line="solid" relation="aggregation">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=diamondThin;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-classE" target="n-classF">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=diamondThin;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;" edge="1" parent="1" source="n-classE" target="n-classF">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
                 <mxPoint x="271" y="136.5"/>
               </Array>
@@ -168,8 +171,9 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/013.mmd
           </mxCell>
         </object>
         <object label="Association" id="e-3" kind="uml.relation" end.source="none" end.target="dependency" line="solid" relation="dependency">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-classG" target="n-classH">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;" edge="1" parent="1" source="n-classG" target="n-classH">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
                 <mxPoint x="381.4" y="136.5"/>
               </Array>
@@ -177,8 +181,9 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/013.mmd
           </mxCell>
         </object>
         <object label="Link(Solid)" id="e-4" kind="uml.relation" end.source="none" end.target="none" line="solid" relation="association">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-classI" target="n-classJ">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;" edge="1" parent="1" source="n-classI" target="n-classJ">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
                 <mxPoint x="491.8" y="136.5"/>
               </Array>
@@ -186,8 +191,9 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/013.mmd
           </mxCell>
         </object>
         <object label="Dependency" id="e-5" kind="uml.relation" end.source="none" end.target="dependency" line="dashed" relation="dependency">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=open;endFill=0;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-classK" target="n-classL">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=open;endFill=0;startArrow=none;startFill=0;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;dashPattern=2 2;" edge="1" parent="1" source="n-classK" target="n-classL">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
                 <mxPoint x="602.2" y="136.5"/>
               </Array>
@@ -195,8 +201,9 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/013.mmd
           </mxCell>
         </object>
         <object label="Realization" id="e-6" kind="uml.relation" end.source="none" end.target="extension" line="dashed" relation="realization">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=0;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-classM" target="n-classN">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=0;startArrow=none;startFill=0;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;dashPattern=2 2;" edge="1" parent="1" source="n-classM" target="n-classN">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
                 <mxPoint x="712.6" y="136.5"/>
               </Array>
@@ -204,8 +211,9 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/013.mmd
           </mxCell>
         </object>
         <object label="Link(Dashed)" id="e-7" kind="uml.relation" end.source="none" end.target="none" line="dashed" relation="dependency">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-classO" target="n-classP">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=0;startArrow=none;startFill=0;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;dashPattern=2 2;" edge="1" parent="1" source="n-classO" target="n-classP">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
                 <mxPoint x="823" y="136.5"/>
               </Array>

@@ -173,8 +173,34 @@ Bilan M1 (flowchart) :
   points de dagre), étiquettes ; liens invisibles omis.
 - Styles : `classDef` (dont `default`), `class`, `style`, `linkStyle` → couleurs (hex, `rgb()`,
   noms courants), épaisseur, gras/italique, contour en tirets.
-- Non repris : positions exactes des étiquettes de liens (draw.io les place au milieu), liens
-  `click`, icônes/images, labels markdown riches (seuls les marqueurs sont retirés).
+- Non repris à l'origine : positions exactes des étiquettes, `click`, icônes/images, labels
+  markdown riches. Repris depuis (voir « Fidélité du rendu » ci-dessous), sauf icônes/images.
+
+Fidélité du rendu (toutes familles Mermaid) : les détails de rendu font partie de la
+traduction. Deux sources, croisées :
+- Géométrie exacte depuis le layout merman : extrémités des liens épinglées
+  (`exitX/exitY/exitDx/exitDy/exitPerimeter=0`, idem `entry*`), points intermédiaires,
+  étiquette centrale et étiquettes d'extrémité à leur position (`offset` relatif au milieu du
+  tracé), rayon d'angle (`absoluteArcSize`), zone de texte (`spacing*` depuis `labelBounds`),
+  relations C4 depuis leurs points de départ/arrivée.
+- Apparence depuis le SVG rendu par merman, styles résolus par un moteur CSS maison
+  (`racapetpet-svg` : sélecteurs, spécificité, `!important`, style inline, attributs de
+  présentation, héritage, `em`/`%`) : couleurs du thème (hex, `rgb[a]`, `hsl[a]`, noms CSS,
+  alpha composé sur blanc), épaisseurs, motifs de tirets (motifs Mermaid « dimensionnés au
+  tracé » ramenés à leur unité), ombre, opacité, police (famille, taille, couleur, graisse,
+  style, alignement), fond d'étiquette, rayon CSS `rx`. Les labels HTML (`foreignObject`)
+  deviennent du HTML draw.io (gras, italique, liens, `span style`…), les textes SVG multi-lignes
+  aussi ; compartiments de classes et lignes d'attributs ER placés comme dessinés ; cadres de
+  séquence (onglet, conditions, séparateurs) et textes C4 ligne par ligne (tailles, graisses).
+- Tous les champs sources non mappés restent des propriétés (y compris ceux de présentation).
+- Approximations restantes : courbes (draw.io `curved=1` passe par les points, Mermaid trace
+  des B-splines « basis ») ; interligne HTML (Mermaid 1.5, draw.io ~1.2) ; colonnes des
+  attributs ER fusionnées en une ligne ; couleur de la ligne de vie séquence (draw.io n'a qu'un
+  `strokeColor` pour l'en-tête et la ligne) ; police « Recursive Variable » à installer côté
+  draw.io pour un rendu identique.
+- Outils : `cargo run -p racapetpet-mermaid --example svg -- f.mmd [layout]` (SVG ou snapshot
+  de référence), `--example coverage -- fixtures/*/*.mmd` (éléments sans apparence reprise),
+  `cargo run -p racapetpet-svg --example dump -- f.svg [attribut]`.
 
 ### 3.4 PlantUML (`racapetpet-plantuml`)
 

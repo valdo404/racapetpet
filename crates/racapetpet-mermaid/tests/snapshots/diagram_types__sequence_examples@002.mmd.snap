@@ -8,43 +8,44 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/sequence/002.mmd
   <diagram id="page-1" name="Page-1">
     <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
-        <object label="" id="0" autonumber="true">
+        <object label="" id="0" autonumber="true" constants="{&quot;placement&quot;:{&quot;leftOf&quot;:0,&quot;over&quot;:2,&quot;rightOf&quot;:1}}">
           <mxCell/>
         </object>
         <mxCell id="1" parent="0"/>
         <object label="Customer" id="n-Customer" kind="seq.participant" name="Customer" order="0" type="actor">
-          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;participant=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;participant=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;fillColor=#ffffff;strokeColor=#e879f9;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;" vertex="1" parent="1">
             <mxGeometry x="20" y="20" width="150" height="419" as="geometry"/>
           </mxCell>
         </object>
         <object label="Web app" id="n-Web" kind="seq.participant" name="Web" order="1" type="participant">
-          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;fillColor=#f0fdfa;strokeColor=#2dd4bf;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="220" y="20" width="150" height="419" as="geometry"/>
           </mxCell>
         </object>
         <object label="API gateway" id="n-API" kind="seq.participant" name="API" order="2" type="participant">
-          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;fillColor=#fff7ed;strokeColor=#fb923c;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="420" y="20" width="150" height="419" as="geometry"/>
           </mxCell>
         </object>
         <object label="Bank" id="n-Bank" kind="seq.participant" name="Bank" order="3" type="participant">
-          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;fillColor=#ecfeff;strokeColor=#22d3ee;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="620" y="20" width="150" height="419" as="geometry"/>
           </mxCell>
         </object>
         <object label="One order, one transaction" id="n-note-9" kind="note" order="9" participants="[&quot;Customer&quot;,&quot;Bank&quot;]" placement="over">
-          <mxCell style="shape=note;size=14;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxCell style="shape=note;size=14;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#fff5ad;strokeColor=#facc15;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="70" y="380" width="650" height="39" as="geometry"/>
           </mxCell>
         </object>
         <object label="" id="n-activation-0" kind="seq.activation" participant="API">
-          <mxCell style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;" vertex="1" parent="n-API">
+          <mxCell style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#fff7ed;strokeColor=#fb923c;" vertex="1" parent="n-API">
             <mxGeometry x="70" y="166" width="10" height="138" as="geometry"/>
           </mxCell>
         </object>
         <object label="1. Place order" id="e-msg-1" kind="seq.message" number="1" order="1" text="Place order" type="solid">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Customer" target="n-Web">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5067;exitY=0.2864;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.4533;entryY=0.2864;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#28253d;strokeWidth=1.5;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;" edge="1" parent="1" source="n-Customer" target="n-Web">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="-15" as="offset"/>
               <Array as="points">
                 <mxPoint x="192" y="140"/>
               </Array>
@@ -52,8 +53,9 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/sequence/002.mmd
           </mxCell>
         </object>
         <object label="2. POST /orders" id="e-msg-2" kind="seq.message" number="2" order="2" text="POST /orders" type="solid">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Web" target="n-API">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5067;exitY=0.3962;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.4533;entryY=0.3962;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#28253d;strokeWidth=1.5;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;" edge="1" parent="1" source="n-Web" target="n-API">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="-15" as="offset"/>
               <Array as="points">
                 <mxPoint x="392" y="186"/>
               </Array>
@@ -61,8 +63,9 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/sequence/002.mmd
           </mxCell>
         </object>
         <object label="3. Authorise payment" id="e-msg-4" kind="seq.message" number="3" order="4" text="Authorise payment" type="solid">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-API" target="n-Bank">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5333;exitY=0.506;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.4533;entryY=0.506;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#28253d;strokeWidth=1.5;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;" edge="1" parent="1" source="n-API" target="n-Bank">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="-15" as="offset"/>
               <Array as="points">
                 <mxPoint x="594" y="232"/>
               </Array>
@@ -70,8 +73,9 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/sequence/002.mmd
           </mxCell>
         </object>
         <object label="4. Approved" id="e-msg-5" kind="seq.message" number="4" order="5" text="Approved" type="dotted">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-Bank" target="n-API">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;exitX=0.4933;exitY=0.6158;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5733;entryY=0.6158;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#28253d;strokeWidth=1.5;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;dashPattern=3 3;" edge="1" parent="1" source="n-Bank" target="n-API">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="-15" as="offset"/>
               <Array as="points">
                 <mxPoint x="600" y="278"/>
               </Array>
@@ -79,8 +83,9 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/sequence/002.mmd
           </mxCell>
         </object>
         <object label="5. 201 Created" id="e-msg-6" kind="seq.message" number="5" order="6" text="201 Created" type="dotted">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-API" target="n-Web">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;exitX=0.4667;exitY=0.7255;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5467;entryY=0.7255;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#28253d;strokeWidth=1.5;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;dashPattern=3 3;" edge="1" parent="1" source="n-API" target="n-Web">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="-15" as="offset"/>
               <Array as="points">
                 <mxPoint x="396" y="324"/>
               </Array>
@@ -88,8 +93,9 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/sequence/002.mmd
           </mxCell>
         </object>
         <object label="6. Order confirmed" id="e-msg-8" kind="seq.message" number="6" order="8" text="Order confirmed" type="dotted">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-Web" target="n-Customer">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;exitX=0.4933;exitY=0.8353;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5467;entryY=0.8353;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#28253d;strokeWidth=1.5;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;dashPattern=3 3;" edge="1" parent="1" source="n-Web" target="n-Customer">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="-15" as="offset"/>
               <Array as="points">
                 <mxPoint x="198" y="370"/>
               </Array>

@@ -13,7 +13,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/052.mmd
         </object>
         <mxCell id="1" parent="0"/>
         <object label="Disk storage" id="n-A" kind="flow.node" classes="[]" shape="lin-cyl">
-          <mxCell style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=15;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxCell style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=58.3;spacingLeft=16;spacingBottom=30.86;spacingRight=16;" vertex="1" parent="1">
             <mxGeometry x="20" y="20" width="152" height="110.16" as="geometry"/>
           </mxCell>
         </object>

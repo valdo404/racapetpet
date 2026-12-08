@@ -8,25 +8,25 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/class/033.mmd
   <diagram id="page-1" name="Page-1">
     <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
-        <object label="" id="0" direction="TB">
+        <object label="" id="0" constants="{&quot;lineType&quot;:{&quot;dottedLine&quot;:1,&quot;line&quot;:0},&quot;relationType&quot;:{&quot;aggregation&quot;:0,&quot;composition&quot;:2,&quot;dependency&quot;:3,&quot;extension&quot;:1,&quot;lollipop&quot;:4,&quot;none&quot;:-1}}" direction="TB">
           <mxCell/>
         </object>
         <mxCell id="1" parent="0"/>
-        <object label="Animal" id="n-Animal" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ff99ff;strokeColor=#333333;strokeWidth=4;" vertex="1" parent="1">
+        <object label="Animal" id="n-Animal" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-Animal-0" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ff99ff;strokeColor=#333333;strokeWidth=4;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="20" y="20" width="63.2" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-Animal-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Animal">
-          <mxGeometry x="0" y="34" width="63.2" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="63.2" height="8" as="geometry"/>
         </mxCell>
-        <object label="Mineral" id="n-Mineral" kind="uml.class" attributes="[]" methods="[]">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#bbbbff;strokeColor=#ff6666;strokeWidth=2;fontColor=#ffffff;dashed=1;" vertex="1" parent="1">
+        <object label="Mineral" id="n-Mineral" kind="uml.class" attributes="[]" cssClasses="default" domId="classId-Mineral-1" methods="[]">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#bbbbff;strokeColor=#ff6666;strokeWidth=2;fontColor=#ffffff;dashed=1;fontFamily=Recursive Variable;fontSize=14;dashPattern=5 5;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="133.2" y="20" width="64.32" height="81" as="geometry"/>
           </mxCell>
         </object>
         <mxCell id="n-Mineral-div1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" vertex="1" parent="n-Mineral">
-          <mxGeometry x="0" y="34" width="64.32" height="8" as="geometry"/>
+          <mxGeometry x="0" y="59" width="64.32" height="8" as="geometry"/>
         </mxCell>
       </root>
     </mxGraphModel>

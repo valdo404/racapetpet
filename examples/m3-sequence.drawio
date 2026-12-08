@@ -3,58 +3,59 @@
   <diagram id="page-1" name="Page-1">
     <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
-        <object label="" id="0" autonumber="true">
+        <object label="" id="0" autonumber="true" constants="{&quot;placement&quot;:{&quot;leftOf&quot;:0,&quot;over&quot;:2,&quot;rightOf&quot;:1}}">
           <mxCell/>
         </object>
         <mxCell id="1" parent="0"/>
         <object label="alt" id="n-frame-7" kind="seq.fragment" conditions="[&quot;cached&quot;,&quot;fresh&quot;]" operator="alt" order="7">
-          <mxCell style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=none;width=50;height=20;" vertex="1" parent="1">
+          <mxCell style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=none;width=50;height=35;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;dashed=1;fontFamily=Recursive Variable;fontSize=16;align=center;dashPattern=2 2;" vertex="1" parent="1">
             <mxGeometry x="84" y="242" width="226" height="182" as="geometry"/>
           </mxCell>
         </object>
         <object label="[cached]" id="n-frame-7-condition" kind="seq.operand" condition="cached" fragment="7" operand="0">
-          <mxCell style="text;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-            <mxGeometry x="139" y="242" width="166" height="20" as="geometry"/>
+          <mxCell style="text;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;" vertex="1" parent="1">
+            <mxGeometry x="134" y="244.4" width="176" height="20" as="geometry"/>
           </mxCell>
         </object>
         <object label="[fresh]" id="n-frame-7-section-9" kind="seq.operand" condition="fresh" fragment="7" operand="1">
-          <mxCell style="line;strokeWidth=1;dashed=1;dashPattern=8 4;fillColor=none;labelPosition=center;verticalLabelPosition=bottom;align=left;verticalAlign=top;spacingLeft=6;html=1;" vertex="1" parent="1">
+          <mxCell style="line;strokeWidth=2;dashed=1;dashPattern=3 3;fillColor=none;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;spacingLeft=0;html=1;strokeColor=#28253d;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;spacingTop=2.4;" vertex="1" parent="1">
             <mxGeometry x="84" y="337" width="226" height="2" as="geometry"/>
           </mxCell>
         </object>
         <object label="User" id="n-User" kind="seq.participant" name="User" order="0" type="actor">
-          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;participant=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;participant=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;fillColor=#ffffff;strokeColor=#e879f9;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;" vertex="1" parent="1">
             <mxGeometry x="20" y="20" width="150" height="473" as="geometry"/>
           </mxCell>
         </object>
         <object label="API" id="n-API" kind="seq.participant" name="API" order="1" type="participant">
-          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;fillColor=#f0fdfa;strokeColor=#2dd4bf;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="220" y="20" width="150" height="473" as="geometry"/>
           </mxCell>
         </object>
         <object label="DB" id="n-DB" kind="seq.participant" name="DB" order="2" type="participant">
-          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;" vertex="1" parent="1">
+          <mxCell style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=74;fillColor=#fff7ed;strokeColor=#fb923c;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="420" y="20" width="150" height="473" as="geometry"/>
           </mxCell>
         </object>
         <object label="read replica" id="n-note-13" kind="note" order="13" participants="[&quot;API&quot;,&quot;DB&quot;]" placement="over">
-          <mxCell style="shape=note;size=14;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxCell style="shape=note;size=14;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#fff5ad;strokeColor=#facc15;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="270" y="434" width="250" height="39" as="geometry"/>
           </mxCell>
         </object>
         <object label="" id="n-activation-0" kind="seq.activation" participant="API">
-          <mxCell style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;" vertex="1" parent="n-API">
+          <mxCell style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#f0fdfa;strokeColor=#2dd4bf;" vertex="1" parent="n-API">
             <mxGeometry x="70" y="120" width="10" height="274" as="geometry"/>
           </mxCell>
         </object>
         <object label="" id="n-activation-1" kind="seq.activation" participant="DB">
-          <mxCell style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;" vertex="1" parent="n-DB">
+          <mxCell style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#fff7ed;strokeColor=#fb923c;" vertex="1" parent="n-DB">
             <mxGeometry x="70" y="168" width="10" height="44" as="geometry"/>
           </mxCell>
         </object>
         <object label="1. GET /orders" id="e-msg-1" kind="seq.message" activate="true" number="1" order="1" text="GET /orders" type="solid">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-User" target="n-API">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5067;exitY=0.2537;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.4267;entryY=0.2537;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#28253d;strokeWidth=1.5;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;" edge="1" parent="1" source="n-User" target="n-API">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="-15" as="offset"/>
               <Array as="points">
                 <mxPoint x="190" y="140"/>
               </Array>
@@ -62,8 +63,9 @@
           </mxCell>
         </object>
         <object label="2. SELECT" id="e-msg-3" kind="seq.message" activate="true" number="2" order="3" text="SELECT" type="solid">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-API" target="n-DB">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5333;exitY=0.351;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.4267;entryY=0.351;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#28253d;strokeWidth=1.5;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;" edge="1" parent="1" source="n-API" target="n-DB">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="-15" as="offset"/>
               <Array as="points">
                 <mxPoint x="392" y="186"/>
               </Array>
@@ -71,8 +73,9 @@
           </mxCell>
         </object>
         <object label="3. rows" id="e-msg-5" kind="seq.message" number="3" order="5" text="rows" type="dotted">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-DB" target="n-API">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;exitX=0.4667;exitY=0.4482;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5733;entryY=0.4482;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#28253d;strokeWidth=1.5;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;dashPattern=3 3;" edge="1" parent="1" source="n-DB" target="n-API">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="-15" as="offset"/>
               <Array as="points">
                 <mxPoint x="398" y="232"/>
               </Array>
@@ -80,8 +83,9 @@
           </mxCell>
         </object>
         <object label="4. 304" id="e-msg-8" kind="seq.message" fragment="7" number="4" operand="0" order="8" text="304" type="dotted">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-API" target="n-User">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;exitX=0.4667;exitY=0.6406;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5467;entryY=0.6406;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#28253d;strokeWidth=1.5;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;dashPattern=3 3;" edge="1" parent="1" source="n-API" target="n-User">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="-15" as="offset"/>
               <Array as="points">
                 <mxPoint x="196" y="323"/>
               </Array>
@@ -89,8 +93,9 @@
           </mxCell>
         </object>
         <object label="5. 200 JSON" id="e-msg-10" kind="seq.message" fragment="7" number="5" operand="1" order="10" text="200 JSON" type="dotted">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;" edge="1" parent="1" source="n-API" target="n-User">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;startArrow=none;startFill=0;dashed=1;exitX=0.4667;exitY=0.833;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5467;entryY=0.833;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#28253d;strokeWidth=1.5;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=16;align=center;dashPattern=3 3;" edge="1" parent="1" source="n-API" target="n-User">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="-15" as="offset"/>
               <Array as="points">
                 <mxPoint x="196" y="414"/>
               </Array>

@@ -8,17 +8,17 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/er/018.mmd
   <diagram id="page-1" name="Page-1">
     <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
-        <object label="" id="0" direction="TB">
+        <object label="" id="0" constants="{&quot;cardinality&quot;:{&quot;mdParent&quot;:&quot;MD_PARENT&quot;,&quot;oneOrMore&quot;:&quot;ONE_OR_MORE&quot;,&quot;onlyOne&quot;:&quot;ONLY_ONE&quot;,&quot;zeroOrMore&quot;:&quot;ZERO_OR_MORE&quot;,&quot;zeroOrOne&quot;:&quot;ZERO_OR_ONE&quot;},&quot;identification&quot;:{&quot;identifying&quot;:&quot;IDENTIFYING&quot;,&quot;nonIdentifying&quot;:&quot;NON_IDENTIFYING&quot;}}" direction="TB">
           <mxCell/>
         </object>
         <mxCell id="1" parent="0"/>
         <object label="title 1" id="n-id1" kind="group">
-          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#f9f9fb;strokeColor=#28253d;strokeWidth=1;fontColor=#000000;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="20" y="20" width="267.2" height="161" as="geometry"/>
           </mxCell>
         </object>
-        <object label="CUSTOMER" id="n-entity-CUSTOMER-0" kind="er.entity" attributes="[]" name="CUSTOMER" shape="erBox">
-          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;" vertex="1" parent="n-id1">
+        <object label="CUSTOMER" id="n-entity-CUSTOMER-0" kind="er.entity" attributes="[]" cssClasses="default" name="CUSTOMER" shape="erBox">
+          <mxCell style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;shadow=1;" vertex="1" parent="n-id1">
             <mxGeometry x="80" y="40" width="107.2" height="81" as="geometry"/>
           </mxCell>
         </object>

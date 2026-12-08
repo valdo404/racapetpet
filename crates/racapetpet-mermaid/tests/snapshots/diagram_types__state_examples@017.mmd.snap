@@ -12,78 +12,78 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/017.mmd
           <mxCell/>
         </object>
         <mxCell id="1" parent="0"/>
-        <object label="" id="n-root_start" kind="state.start" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="stateStart" wrappingWidth="120">
-          <mxCell style="ellipse;fillColor=#000000;html=1;" vertex="1" parent="1">
+        <object label="" id="n-root_start" kind="state.start" centerLabel="true" cssClasses="statediagram-state" domId="state-root_start-0" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="stateStart" wrappingWidth="120">
+          <mxCell style="ellipse;fillColor=#000000;html=1;strokeColor=#28253d;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="573" y="20" width="14" height="14" as="geometry"/>
           </mxCell>
         </object>
-        <object label="Active" id="n-Active" kind="state.composite" centerLabel="true" colorIndex="0" dir="TB" isGroup="true" padding="8" rx="10" ry="10" shape="roundedWithTitle" type="group" wrappingWidth="120">
-          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="Active" id="n-Active" kind="state.composite" centerLabel="true" colorIndex="0" cssClasses="statediagram-state statediagram-cluster" dir="TB" domId="state-Active-1" isGroup="true" look="neo" padding="8" rx="10" ry="10" shape="roundedWithTitle" type="group" wrappingWidth="120">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;" vertex="1" parent="1">
             <mxGeometry x="20" y="84" width="1120.01" height="484" as="geometry"/>
           </mxCell>
         </object>
-        <object label="" id="n-divider-id-1" kind="state.region" centerLabel="true" colorIndex="0" dir="TB" isGroup="true" padding="8" rx="10" ry="10" shape="divider" type="group" wrappingWidth="120">
-          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;dashed=1;" vertex="1" parent="n-Active">
+        <object label="" id="n-divider-id-1" kind="state.region" centerLabel="true" colorIndex="0" cssClasses="statediagram-state statediagram-cluster statediagram-cluster-alt" dir="TB" domId="state-divider-id-1-1" isGroup="true" look="neo" padding="8" rx="10" ry="10" shape="divider" type="group" wrappingWidth="120">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=2;dashed=1;dashPattern=10 10;" vertex="1" parent="n-Active">
             <mxGeometry x="35" y="37.5" width="311.63" height="409" as="geometry"/>
           </mxCell>
         </object>
-        <object label="" id="n-divider-id-2" kind="state.region" centerLabel="true" colorIndex="0" dir="TB" isGroup="true" padding="8" rx="10" ry="10" shape="divider" type="group" wrappingWidth="120">
-          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;dashed=1;" vertex="1" parent="n-Active">
+        <object label="" id="n-divider-id-2" kind="state.region" centerLabel="true" colorIndex="0" cssClasses="statediagram-state statediagram-cluster statediagram-cluster-alt" dir="TB" domId="state-divider-id-2-4" isGroup="true" look="neo" padding="8" rx="10" ry="10" shape="divider" type="group" wrappingWidth="120">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=2;dashed=1;dashPattern=10 10;" vertex="1" parent="n-Active">
             <mxGeometry x="396.63" y="37.5" width="313.31" height="409" as="geometry"/>
           </mxCell>
         </object>
-        <object label="" id="n-id-38dvt516gkfs-1" kind="state.region" centerLabel="true" colorIndex="0" dir="TB" isGroup="true" padding="8" rx="10" ry="10" shape="divider" type="group" wrappingWidth="120">
-          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;dashed=1;" vertex="1" parent="n-Active">
+        <object label="" id="n-id-38dvt516gkfs-1" kind="state.region" centerLabel="true" colorIndex="0" cssClasses="statediagram-state statediagram-cluster statediagram-cluster-alt" dir="TB" domId="state-id-38dvt516gkfs-1-7" isGroup="true" look="neo" padding="8" rx="10" ry="10" shape="divider" type="group" wrappingWidth="120">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#fdf4ff;strokeColor=#e879f9;strokeWidth=2;dashed=1;dashPattern=10 10;" vertex="1" parent="n-Active">
             <mxGeometry x="759.94" y="37.5" width="325.07" height="409" as="geometry"/>
           </mxCell>
         </object>
-        <object label="" id="n-divider-id-1_start" kind="state.start" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="stateStart" wrappingWidth="120">
-          <mxCell style="ellipse;fillColor=#000000;html=1;" vertex="1" parent="n-divider-id-1">
+        <object label="" id="n-divider-id-1_start" kind="state.start" centerLabel="true" cssClasses="statediagram-state" domId="state-divider-id-1_start-1" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="stateStart" wrappingWidth="120">
+          <mxCell style="ellipse;fillColor=#000000;html=1;strokeColor=#28253d;shadow=1;" vertex="1" parent="n-divider-id-1">
             <mxGeometry x="148.81" y="50" width="14" height="14" as="geometry"/>
           </mxCell>
         </object>
-        <object label="NumLockOff" id="n-NumLockOff" kind="state.state" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-divider-id-1">
+        <object label="NumLockOff" id="n-NumLockOff" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-NumLockOff-3" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-divider-id-1">
             <mxGeometry x="87.81" y="164" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
-        <object label="NumLockOn" id="n-NumLockOn" kind="state.state" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-divider-id-1">
+        <object label="NumLockOn" id="n-NumLockOn" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-NumLockOn-3" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-divider-id-1">
             <mxGeometry x="87.81" y="322" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
-        <object label="" id="n-divider-id-2_start" kind="state.start" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="stateStart" wrappingWidth="120">
-          <mxCell style="ellipse;fillColor=#000000;html=1;" vertex="1" parent="n-divider-id-2">
+        <object label="" id="n-divider-id-2_start" kind="state.start" centerLabel="true" cssClasses="statediagram-state" domId="state-divider-id-2_start-4" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="stateStart" wrappingWidth="120">
+          <mxCell style="ellipse;fillColor=#000000;html=1;strokeColor=#28253d;shadow=1;" vertex="1" parent="n-divider-id-2">
             <mxGeometry x="149.65" y="50" width="14" height="14" as="geometry"/>
           </mxCell>
         </object>
-        <object label="CapsLockOff" id="n-CapsLockOff" kind="state.state" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-divider-id-2">
+        <object label="CapsLockOff" id="n-CapsLockOff" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-CapsLockOff-6" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-divider-id-2">
             <mxGeometry x="88.65" y="164" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
-        <object label="CapsLockOn" id="n-CapsLockOn" kind="state.state" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-divider-id-2">
+        <object label="CapsLockOn" id="n-CapsLockOn" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-CapsLockOn-6" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-divider-id-2">
             <mxGeometry x="88.65" y="322" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
-        <object label="" id="n-id-38dvt516gkfs-1_start" kind="state.start" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="stateStart" wrappingWidth="120">
-          <mxCell style="ellipse;fillColor=#000000;html=1;" vertex="1" parent="n-id-38dvt516gkfs-1">
+        <object label="" id="n-id-38dvt516gkfs-1_start" kind="state.start" centerLabel="true" cssClasses="statediagram-state" domId="state-id-38dvt516gkfs-1_start-7" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="stateStart" wrappingWidth="120">
+          <mxCell style="ellipse;fillColor=#000000;html=1;strokeColor=#28253d;shadow=1;" vertex="1" parent="n-id-38dvt516gkfs-1">
             <mxGeometry x="155.53" y="50" width="14" height="14" as="geometry"/>
           </mxCell>
         </object>
-        <object label="ScrollLockOff" id="n-ScrollLockOff" kind="state.state" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-id-38dvt516gkfs-1">
+        <object label="ScrollLockOff" id="n-ScrollLockOff" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-ScrollLockOff-9" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-id-38dvt516gkfs-1">
             <mxGeometry x="94.53" y="164" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
-        <object label="ScrollLockOn" id="n-ScrollLockOn" kind="state.state" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-id-38dvt516gkfs-1">
+        <object label="ScrollLockOn" id="n-ScrollLockOn" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-ScrollLockOn-9" look="neo" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-id-38dvt516gkfs-1">
             <mxGeometry x="94.53" y="322" width="136" height="37" as="geometry"/>
           </mxCell>
         </object>
-        <object label="" id="e-edge0" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-root_start" target="n-Active">
+        <object label="" id="e-edge0" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-root_start" target="n-Active">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="580" y="59"/>
@@ -91,8 +91,8 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/017.mmd
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="" id="e-edge1" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-divider-id-1_start" target="n-NumLockOff">
+        <object label="" id="e-edge1" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-divider-id-1_start" target="n-NumLockOff">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="210.81" y="235.5"/>
@@ -100,26 +100,28 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/017.mmd
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="EvNumLockPressed" id="e-edge2" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-NumLockOff" target="n-NumLockOn">
+        <object label="EvNumLockPressed" id="e-edge2" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.386;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.386;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-NumLockOff" target="n-NumLockOn">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
                 <mxPoint x="144.6" y="383"/>
               </Array>
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="EvNumLockPressed" id="e-edge3" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-NumLockOn" target="n-NumLockOff">
+        <object label="EvNumLockPressed" id="e-edge3" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.614;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.614;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-NumLockOn" target="n-NumLockOff">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
                 <mxPoint x="277.02" y="383"/>
               </Array>
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="" id="e-edge4" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-divider-id-2_start" target="n-CapsLockOff">
+        <object label="" id="e-edge4" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-divider-id-2_start" target="n-CapsLockOff">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="573.28" y="235.5"/>
@@ -127,26 +129,28 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/017.mmd
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="EvCapsLockPressed" id="e-edge5" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-CapsLockOff" target="n-CapsLockOn">
+        <object label="EvCapsLockPressed" id="e-edge5" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.385;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.385;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-CapsLockOff" target="n-CapsLockOn">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
                 <mxPoint x="506.51" y="383"/>
               </Array>
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="EvCapsLockPressed" id="e-edge6" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-CapsLockOn" target="n-CapsLockOff">
+        <object label="EvCapsLockPressed" id="e-edge6" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.615;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.615;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-CapsLockOn" target="n-CapsLockOff">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
                 <mxPoint x="640.05" y="383"/>
               </Array>
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="" id="e-edge7" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-id-38dvt516gkfs-1_start" target="n-ScrollLockOff">
+        <object label="" id="e-edge7" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-id-38dvt516gkfs-1_start" target="n-ScrollLockOff">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="942.47" y="235.5"/>
@@ -154,18 +158,20 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/017.mmd
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="EvScrollLockPressed" id="e-edge8" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-ScrollLockOff" target="n-ScrollLockOn">
+        <object label="EvScrollLockPressed" id="e-edge8" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.3783;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.3783;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-ScrollLockOff" target="n-ScrollLockOn">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
                 <mxPoint x="871.78" y="383"/>
               </Array>
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="EvScrollLockPressed" id="e-edge9" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-ScrollLockOn" target="n-ScrollLockOff">
+        <object label="EvScrollLockPressed" id="e-edge9" kind="state.transition" arrowTypeEnd="arrow_barb_neo" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="neo" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.6217;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6217;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;labelBackgroundColor=#cccccc;" edge="1" parent="1" source="n-ScrollLockOn" target="n-ScrollLockOff">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
                 <mxPoint x="1013.16" y="383"/>
               </Array>

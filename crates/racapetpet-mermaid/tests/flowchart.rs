@@ -49,7 +49,22 @@ fn rich_flowchart_mapping() {
     let edge = |id: &str| d.edges.iter().find(|e| e.id.as_str() == id).unwrap();
     assert_eq!(edge("L_B_C_0").label.as_deref(), Some("yes"));
     assert_eq!(edge("L_B_D_0").line, LineStyle::Dashed);
-    assert_eq!(edge("L_C_E_0").style.stroke_width, Some(3.0));
+    // As Mermaid draws it (`edge-thickness-thick`: 3.5px).
+    assert_eq!(edge("L_C_E_0").style.stroke_width, Some(3.5));
+    // Exact geometry: ends on the outlines, label where merman put it.
+    let yes = edge("L_B_C_0");
+    assert!(yes.source_point.is_some() && yes.target_point.is_some());
+    assert!(yes.label_position.is_some());
+    // Appearance from the rendered SVG: theme font, rounded corners, label area.
+    let a = node("A");
+    assert_eq!(a.style.font_family.as_deref(), Some("Recursive Variable"));
+    assert_eq!(a.style.font_size, Some(14.0));
+    assert!(a.style.shadow);
+    assert!(a.label_bounds.is_some());
+    assert_eq!(
+        node("C").style.font_color.as_ref().unwrap().as_str(),
+        "#ffffff"
+    );
     assert_eq!(edge("L_D_E_0").head, Arrow::Circle);
     assert_eq!(edge("L_F_C_0").head, Arrow::Cross);
     assert_eq!(

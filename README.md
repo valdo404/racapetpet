@@ -9,8 +9,8 @@ native, editable draw.io shapes. See [PLAN.md](PLAN.md) for the design and miles
 |---|---|
 | `crates/racapetpet-ir` | Source-independent diagram IR: free-form semantics (open `kind`, stereotypes, typed properties) and drawing (shape, bounds, style) |
 | `crates/racapetpet-drawio` | IR → `.drawio` (`mxfile`) writer, plain or compressed; semantics kept as cell data, custom shapes as stencils |
-| `crates/racapetpet-svg` | Vector outlines of elements from a renderer's SVG (shapes without a native counterpart) |
-| `crates/racapetpet-mermaid` | Mermaid → IR, through merman's layout snapshot (flowchart, class, state, ER, sequence, C4) |
+| `crates/racapetpet-svg` | Reads a renderer's SVG as a browser would (own CSS cascade, colors, fonts, HTML labels): outlines, paint and text of each element |
+| `crates/racapetpet-mermaid` | Mermaid → IR (flowchart, class, state, ER, sequence, C4): exact geometry from merman's layout snapshot, appearance and rich text from merman's SVG |
 | `crates/racapetpet-cli` | `racapetpet` binary |
 | `examples/` | Sample inputs and outputs (kept up to date by tests) |
 | `specs/` | Reference submodules (PlantUML, Mermaid 12.4.1, draw.io, mxGraph) |

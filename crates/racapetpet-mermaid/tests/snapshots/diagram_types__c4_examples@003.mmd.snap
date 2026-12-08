@@ -12,99 +12,146 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/c4/003.mmd
           <mxCell/>
         </object>
         <mxCell id="1" parent="0"/>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Internet Banking&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[CONTAINER]&lt;/div&gt;" id="n-c1" kind="c4.boundary" type="container">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;dashed=1;arcSize=2;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;spacing=10;dashPattern=8 4;container=1;collapsible=0;" vertex="1" parent="1">
+        <object label="&lt;b&gt;Internet Banking&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 14px&quot;&gt;[CONTAINER]&lt;/span&gt;" id="n-c1" kind="c4.boundary" type="container">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;dashed=1;arcSize=5;fillColor=none;strokeColor=#444444;fontColor=#444444;labelBackgroundColor=none;align=center;verticalAlign=top;spacing=10;dashPattern=7 7;container=1;collapsible=0;strokeWidth=1;fontFamily=Open Sans;fontSize=16;absoluteArcSize=1;" vertex="1" parent="1">
             <mxGeometry x="20" y="520.99" width="632" height="724.89" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;E-Mail System&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[External Software System]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;The internal Microsoft Exchange system&lt;/font&gt;&lt;/div&gt;" id="n-email_system" kind="c4.system" description="The internal Microsoft Exchange system" external="true" tags="v1.0">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;" vertex="1" parent="1">
+        <object label="&lt;b&gt;E-Mail System&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Software System]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;The internal Microsoft Exchange&lt;br&gt;system&lt;/span&gt;" id="n-email_system" kind="c4.system" description="The internal Microsoft Exchange system" external="true" tags="v1.0">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#999999;fontColor=#ffffff;align=center;arcSize=24;strokeColor=#8a8a8a;strokeWidth=2;fontFamily=Open Sans;fontSize=14;absoluteArcSize=1;" vertex="1" parent="1">
             <mxGeometry x="20" y="20" width="216" height="98.21" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Customer&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Person]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;A customer of the bank, with personal bank accounts&lt;/font&gt;&lt;/div&gt;" id="n-customer" kind="c4.person" description="A customer of the bank, with personal bank accounts" external="false" tags="v1.0">
-          <mxCell style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;" vertex="1" parent="1">
+        <object label="&lt;b&gt;Customer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Person]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;A customer of the bank, with&lt;br&gt;personal bank accounts&lt;/span&gt;" id="n-customer" kind="c4.person" description="A customer of the bank, with personal bank accounts" external="false" tags="v1.0">
+          <mxCell style="html=1;fontSize=14;dashed=0;whiteSpace=wrap;fillColor=#08427b;strokeColor=#073b6f;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;strokeWidth=2;fontFamily=Open Sans;rounded=1;absoluteArcSize=1;arcSize=76.46;" vertex="1" parent="1">
             <mxGeometry x="336" y="20" width="216" height="184.15" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Mainframe Banking System&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[External Software System]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Stores all of the core banking information about customers, accounts, transactions, etc.&lt;/font&gt;&lt;/div&gt;" id="n-banking_system" kind="c4.system" description="Stores all of the core banking information about customers, accounts, transactions, etc." external="true">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;" vertex="1" parent="1">
+        <object label="&lt;b&gt;Mainframe Banking System&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Software System]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;Stores all of the core banking&lt;br&gt;information about customers,&lt;br&gt;accounts, transactions, etc.&lt;/span&gt;" id="n-banking_system" kind="c4.system" description="Stores all of the core banking information about customers, accounts, transactions, etc." external="true">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#999999;fontColor=#ffffff;align=center;arcSize=24;strokeColor=#8a8a8a;strokeWidth=2;fontFamily=Open Sans;fontSize=14;absoluteArcSize=1;" vertex="1" parent="1">
             <mxGeometry x="20" y="304.15" width="216" height="110.83" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Single-Page App&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Container]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Provides all the Internet banking functionality to customers via their web browser&lt;/font&gt;&lt;/div&gt;" id="n-spa" kind="c4.container" description="Provides all the Internet banking functionality to customers via their web browser" external="false">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;" vertex="1" parent="n-c1">
+        <object label="&lt;b&gt;Single-Page App&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Container: JavaScript, Angular]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;Provides all the Internet banking&lt;br&gt;functionality to customers via their&lt;br&gt;web browser&lt;/span&gt;" id="n-spa" kind="c4.container" description="Provides all the Internet banking functionality to customers via their web browser" external="false">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;labelBackgroundColor=none;fillColor=#438dd5;fontColor=#ffffff;align=center;arcSize=24;strokeColor=#3c7fc0;strokeWidth=2;fontFamily=Open Sans;absoluteArcSize=1;" vertex="1" parent="n-c1">
             <mxGeometry x="50" y="100" width="216" height="110.83" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Mobile App&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[External Container]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Provides a limited subset of the Internet banking functionality to customers via their mobile device&lt;/font&gt;&lt;/div&gt;" id="n-mobile_app" kind="c4.container" description="Provides a limited subset of the Internet banking functionality to customers via their mobile device" external="true">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#B3B3B3;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#8C8C8C;" vertex="1" parent="n-c1">
+        <object label="&lt;b&gt;Mobile App&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Container: C#, Xamarin]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;Provides a limited subset of the&lt;br&gt;Internet banking functionality to&lt;br&gt;customers via their mobile device&lt;/span&gt;" id="n-mobile_app" kind="c4.container" description="Provides a limited subset of the Internet banking functionality to customers via their mobile device" external="true">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;labelBackgroundColor=none;fillColor=#b3b3b3;fontColor=#ffffff;align=center;arcSize=24;strokeColor=#a6a6a6;strokeWidth=2;fontFamily=Open Sans;absoluteArcSize=1;" vertex="1" parent="n-c1">
             <mxGeometry x="366" y="100" width="216" height="110.83" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Web Application&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Container]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Delivers the static content and the Internet banking SPA&lt;/font&gt;&lt;/div&gt;" id="n-web_app" kind="c4.container" description="Delivers the static content and the Internet banking SPA" external="false">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;" vertex="1" parent="n-c1">
+        <object label="&lt;b&gt;Web Application&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Container: Java, Spring MVC]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;Delivers the static content and the&lt;br&gt;Internet banking SPA&lt;/span&gt;" id="n-web_app" kind="c4.container" description="Delivers the static content and the Internet banking SPA" external="false">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;labelBackgroundColor=none;fillColor=#438dd5;fontColor=#ffffff;align=center;arcSize=24;strokeColor=#3c7fc0;strokeWidth=2;fontFamily=Open Sans;absoluteArcSize=1;" vertex="1" parent="n-c1">
             <mxGeometry x="50" y="310.83" width="216" height="98.21" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Database&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Container]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Stores user registration information, hashed auth credentials, access logs, etc.&lt;/font&gt;&lt;/div&gt;" id="n-database" kind="c4.container" description="Stores user registration information, hashed auth credentials, access logs, etc." external="false" variant="db">
-          <mxCell style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#23A2D9;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;" vertex="1" parent="n-c1">
+        <object label="&lt;b&gt;Database&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Container: SQL Database]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;Stores user registration&lt;br&gt;information, hashed auth&lt;br&gt;credentials, access logs, etc.&lt;/span&gt;" id="n-database" kind="c4.container" description="Stores user registration information, hashed auth credentials, access logs, etc." external="false" variant="db">
+          <mxCell style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#438dd5;fontSize=14;fontColor=#ffffff;align=center;strokeColor=#3c7fc0;strokeWidth=2;fontFamily=Open Sans;" vertex="1" parent="n-c1">
             <mxGeometry x="366" y="310.83" width="216" height="138.34" as="geometry"/>
           </mxCell>
         </object>
-        <object label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;API Application&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[External Container]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;Provides Internet banking functionality via API&lt;/font&gt;&lt;/div&gt;" id="n-backend_api" kind="c4.container" description="Provides Internet banking functionality via API" external="true" variant="db">
-          <mxCell style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#B3B3B3;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#8C8C8C;" vertex="1" parent="n-c1">
+        <object label="&lt;b&gt;API Application&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10.5px&quot;&gt;[Container: Java, Docker Container]&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11.48px&quot;&gt;Provides Internet banking&lt;br&gt;functionality via API&lt;/span&gt;" id="n-backend_api" kind="c4.container" description="Provides Internet banking functionality via API" external="true" variant="db">
+          <mxCell style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#b3b3b3;fontSize=14;fontColor=#ffffff;align=center;strokeColor=#a6a6a6;strokeWidth=2;fontFamily=Open Sans;" vertex="1" parent="n-c1">
             <mxGeometry x="50" y="549.18" width="216" height="125.71" as="geometry"/>
           </mxCell>
         </object>
-        <object label="Uses&lt;br&gt;[HTTPS]" id="e-rel-customer-web_app-0" kind="c4.rel" direction="rel" prop.label="Uses" offsetX="90" offsetY="60" technology="HTTPS">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-customer" target="n-web_app">
-            <mxGeometry relative="1" as="geometry"/>
+        <object label="Uses&lt;br&gt;&lt;i&gt;[HTTPS]&lt;/i&gt;" id="e-rel-customer-web_app-0" kind="c4.rel" direction="rel" prop.label="Uses" offsetX="90" offsetY="60" technology="HTTPS">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=12;fontColor=#444444;strokeColor=#444444;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.3529;exitY=0.9985;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5786;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=1;fontFamily=Open Sans;align=center;" edge="1" parent="1" source="n-customer" target="n-web_app">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="104.75" y="68.5" as="offset"/>
+            </mxGeometry>
           </mxCell>
         </object>
-        <object label="Uses&lt;br&gt;[HTTPS]" id="e-rel-customer-spa-0" kind="c4.rel" direction="rel" prop.label="Uses" offsetY="-40" technology="HTTPS">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-customer" target="n-spa">
-            <mxGeometry relative="1" as="geometry"/>
+        <object label="Uses&lt;br&gt;&lt;i&gt;[HTTPS]&lt;/i&gt;" id="e-rel-customer-spa-0" kind="c4.rel" direction="rel" prop.label="Uses" offsetY="-40" technology="HTTPS">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=12;fontColor=#444444;strokeColor=#444444;endSize=14;startSize=14;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.2997;exitY=0.9985;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6209;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=1;fontFamily=Open Sans;align=center;" edge="1" parent="1" source="n-customer" target="n-spa">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="-4.53" y="-40.49" as="offset"/>
+              <Array as="points">
+                <mxPoint x="327" y="412.44"/>
+              </Array>
+            </mxGeometry>
           </mxCell>
         </object>
         <object label="Uses" id="e-rel-customer-mobile_app-0" kind="c4.rel" direction="rel" prop.label="Uses" offsetY="-30">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-customer" target="n-mobile_app">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=12;fontColor=#444444;strokeColor=#444444;endSize=14;startSize=14;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5377;exitY=0.9985;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.4773;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=1;fontFamily=Open Sans;align=center;" edge="1" parent="1" source="n-customer" target="n-mobile_app">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="16.07" y="-30.41" as="offset"/>
+              <Array as="points">
+                <mxPoint x="465.99" y="412.44"/>
+              </Array>
+            </mxGeometry>
           </mxCell>
         </object>
         <object label="Delivers" id="e-rel-web_app-spa-0" kind="c4.rel" direction="rel" prop.label="Delivers" offsetX="130">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-web_app" target="n-spa">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=12;fontColor=#444444;strokeColor=#444444;endSize=14;startSize=14;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=1;fontFamily=Open Sans;align=center;" edge="1" parent="1" source="n-web_app" target="n-spa">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="150" y="0" as="offset"/>
+              <Array as="points">
+                <mxPoint x="178" y="781.82"/>
+              </Array>
+            </mxGeometry>
           </mxCell>
         </object>
-        <object label="Uses&lt;br&gt;[async, JSON/HTTPS]" id="e-rel-spa-backend_api-0" kind="c4.rel" direction="rel" prop.label="Uses" technology="async, JSON/HTTPS">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-spa" target="n-backend_api">
-            <mxGeometry relative="1" as="geometry"/>
+        <object label="Uses&lt;br&gt;&lt;i&gt;[async, JSON/HTTPS]&lt;/i&gt;" id="e-rel-spa-backend_api-0" kind="c4.rel" direction="rel" prop.label="Uses" technology="async, JSON/HTTPS">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=12;fontColor=#444444;strokeColor=#444444;endSize=14;startSize=14;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=1;fontFamily=Open Sans;align=center;" edge="1" parent="1" source="n-spa" target="n-backend_api">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="31.5" y="8.5" as="offset"/>
+              <Array as="points">
+                <mxPoint x="178" y="900.99"/>
+              </Array>
+            </mxGeometry>
           </mxCell>
         </object>
-        <object label="Uses&lt;br&gt;[async, JSON/HTTPS]" id="e-rel-mobile_app-backend_api-0" kind="c4.rel" direction="rel" prop.label="Uses" technology="async, JSON/HTTPS">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-mobile_app" target="n-backend_api">
-            <mxGeometry relative="1" as="geometry"/>
+        <object label="Uses&lt;br&gt;&lt;i&gt;[async, JSON/HTTPS]&lt;/i&gt;" id="e-rel-mobile_app-backend_api-0" kind="c4.rel" direction="rel" prop.label="Uses" technology="async, JSON/HTTPS">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=12;fontColor=#444444;strokeColor=#444444;endSize=14;startSize=14;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.3224;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.7014;entryY=0.0107;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=1;fontFamily=Open Sans;align=center;" edge="1" parent="1" source="n-mobile_app" target="n-backend_api">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="13" y="-4" as="offset"/>
+              <Array as="points">
+                <mxPoint x="367.84" y="901.66"/>
+              </Array>
+            </mxGeometry>
           </mxCell>
         </object>
-        <object label="Reads from and writes to&lt;br&gt;[sync, JDBC]" id="e-rel-database-backend_api-0" kind="c4.rel" direction="rel_b" prop.label="Reads from and writes to" technology="sync, JDBC">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-database" target="n-backend_api">
-            <mxGeometry relative="1" as="geometry"/>
+        <object label="Reads from and writes to&lt;br&gt;&lt;i&gt;[sync, JDBC]&lt;/i&gt;" id="e-rel-database-backend_api-0" kind="c4.rel" direction="rel_b" prop.label="Reads from and writes to" technology="sync, JDBC">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=12;fontColor=#444444;strokeColor=#444444;endSize=14;startSize=14;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.0639;exitY=0.9415;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.8963;entryY=0.0492;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=1;fontFamily=Open Sans;align=center;" edge="1" parent="1" source="n-database" target="n-backend_api">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="57.72" y="1.29" as="offset"/>
+              <Array as="points">
+                <mxPoint x="348.72" y="1019.21"/>
+              </Array>
+            </mxGeometry>
           </mxCell>
         </object>
         <object label="Sends e-mails to" id="e-rel-email_system-customer-0" kind="c4.rel" direction="rel" prop.label="Sends e-mails to" offsetX="-45">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-email_system" target="n-customer">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=12;fontColor=#444444;strokeColor=#444444;endSize=14;startSize=14;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=1;exitY=0.6496;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.2822;entryY=0.4653;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=1;fontFamily=Open Sans;align=center;" edge="1" parent="1" source="n-email_system" target="n-customer">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="-3.69" y="-2.15" as="offset"/>
+              <Array as="points">
+                <mxPoint x="296.36" y="94.73"/>
+              </Array>
+            </mxGeometry>
           </mxCell>
         </object>
-        <object label="Sends e-mails using&lt;br&gt;[sync, SMTP]" id="e-rel-backend_api-email_system-0" kind="c4.rel" direction="rel" prop.label="Sends e-mails using" offsetY="-60" technology="sync, SMTP">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-backend_api" target="n-email_system">
-            <mxGeometry relative="1" as="geometry"/>
+        <object label="Sends e-mails using&lt;br&gt;&lt;i&gt;[sync, SMTP]&lt;/i&gt;" id="e-rel-backend_api-email_system-0" kind="c4.rel" direction="rel" prop.label="Sends e-mails using" offsetY="-60" technology="sync, SMTP">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=12;fontColor=#444444;strokeColor=#444444;endSize=14;startSize=14;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.4863;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5107;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=1;fontFamily=Open Sans;align=center;" edge="1" parent="1" source="n-backend_api" target="n-email_system">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="41.92" y="-51.24" as="offset"/>
+              <Array as="points">
+                <mxPoint x="158.27" y="594.19"/>
+              </Array>
+            </mxGeometry>
           </mxCell>
         </object>
-        <object label="Uses&lt;br&gt;[sync/async, XML/HTTPS]" id="e-rel-backend_api-banking_system-0" kind="c4.rel" direction="rel" prop.label="Uses" offsetX="-140" offsetY="-50" technology="sync/async, XML/HTTPS">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=10;fontColor=#404040;strokeColor=#828282;endSize=14;startSize=14;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-backend_api" target="n-banking_system">
-            <mxGeometry relative="1" as="geometry"/>
+        <object label="Uses&lt;br&gt;&lt;i&gt;[sync/async, XML/HTTPS]&lt;/i&gt;" id="e-rel-backend_api-banking_system-0" kind="c4.rel" direction="rel" prop.label="Uses" offsetX="-140" offsetY="-50" technology="sync/async, XML/HTTPS">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;fontSize=12;fontColor=#444444;strokeColor=#444444;endSize=14;startSize=14;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.4812;exitY=0.0001;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5166;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=1;fontFamily=Open Sans;align=center;" edge="1" parent="1" source="n-backend_api" target="n-banking_system">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="-109.02" y="-41.16" as="offset"/>
+              <Array as="points">
+                <mxPoint x="158.05" y="742.58"/>
+              </Array>
+            </mxGeometry>
           </mxCell>
         </object>
       </root>

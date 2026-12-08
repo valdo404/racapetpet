@@ -9,7 +9,8 @@ use racapetpet_ir::{
 use serde::Deserialize;
 
 use crate::props::{self, Rest};
-use crate::snapshot::{GraphLayout, LayoutNode, Snapshot, inner_points};
+use crate::render::{self, Rendering};
+use crate::snapshot::{GraphLayout, LayoutNode, Snapshot};
 use crate::{Conversion, Error, css, label};
 
 #[derive(Debug, Deserialize)]
@@ -80,7 +81,10 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
     let mut diagram = Diagram::new(DiagramKind::State);
     diagram.properties =
         props::extend(Semantics::new(kinds::GROUP), &semantic.rest, &["type"]).properties;
-    let mut drawings = None;
+    let rendering = Rendering::of(snapshot, render::node_key("state-")).unwrap_or_else(|e| {
+        warnings.push(format!("appearance: SVG unavailable ({e})"));
+        Rendering::empty()
+    });
 
     // A note and its state are wrapped in a `noteGroup` cluster: not drawn, its children are
     // lifted to its parent.
@@ -126,12 +130,10 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
             "rect" | "rectWithTitle" => (Shape::RoundedRectangle, text()),
             other => {
                 // Drawn from merman's SVG, as in flowcharts.
-                let drawings =
-                    drawings.get_or_insert_with(|| snapshot.drawings().unwrap_or_default());
                 let mut custom = CustomShape::named(other);
                 let bounds = layout_node.bounds();
-                custom.outline = drawings
-                    .get(&sem.id)
+                custom.outline = rendering
+                    .drawing(&sem.id)
                     .map(|d| d.centered(bounds.width, bounds.height));
                 if custom.outline.is_none() {
                     warnings.push(format!(
@@ -156,7 +158,10 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
         let semantics = Semantics::new(kind_of(&sem.shape))
             .with("shape", sem.shape.as_str())
             .with_opt("description", sem.description.clone());
-        node.semantics = props::extend(semantics, &sem.rest, &["domId", "cssClasses"]);
+        node.semantics = props::extend(semantics, &sem.rest, &[]);
+        if let Some(element) = rendering.node(&sem.id) {
+            render::apply_node(&mut node, element);
+        }
         diagram.nodes.push(node);
     }
 
@@ -172,20 +177,10 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
             .filter(|l| !l.trim().is_empty())
             .map(|l| label::plain(l, false));
         if let Some(route) = routes.get(sem.id.as_str()) {
-            edge.waypoints = inner_points(&route.points);
+            route.place(&mut edge);
         }
-        edge.semantics = props::extend(
-            Semantics::new(kinds::STATE_TRANSITION),
-            &sem.rest,
-            &[
-                "classes",
-                "arrowhead",
-                "arrowTypeEnd",
-                "style",
-                "labelStyle",
-                "thickness",
-            ],
-        );
+        render::apply_edge(&mut edge, rendering.node(&sem.id), rendering.label(&sem.id));
+        edge.semantics = props::extend(Semantics::new(kinds::STATE_TRANSITION), &sem.rest, &[]);
         diagram.edges.push(edge);
     }
     // Note links exist only in the layout.
@@ -199,11 +194,12 @@ pub(crate) fn lower(snapshot: &Snapshot) -> Result<Conversion, Error> {
         };
         let drawn = |id: &str| diagram.nodes.iter().any(|n| n.id.as_str() == id);
         if drawn(from) && drawn(to) {
-            let edge = Edge::new(route.id.as_str(), from.as_str(), to.as_str())
+            let mut edge = Edge::new(route.id.as_str(), from.as_str(), to.as_str())
                 .with_arrows(Arrow::None, Arrow::None)
                 .with_line(LineStyle::Dashed)
-                .with_waypoints(inner_points(&route.points))
                 .with_semantics(Semantics::new(kinds::NOTE_LINK));
+            route.place(&mut edge);
+            render::apply_edge(&mut edge, rendering.get(&route.id), None);
             diagram.edges.push(edge);
         }
     }

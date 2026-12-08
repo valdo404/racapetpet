@@ -12,53 +12,53 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/004.mmd
           <mxCell/>
         </object>
         <mxCell id="1" parent="0"/>
-        <object label="" id="n-root_start" kind="state.start" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="stateStart" wrappingWidth="120">
-          <mxCell style="ellipse;fillColor=#000000;html=1;" vertex="1" parent="1">
+        <object label="" id="n-root_start" kind="state.start" centerLabel="true" cssClasses="statediagram-state" domId="state-root_start-0" look="classic" minWidth="120" padding="8" rx="10" ry="10" shape="stateStart" wrappingWidth="120">
+          <mxCell style="ellipse;fillColor=#333333;html=1;strokeColor=#333333;" vertex="1" parent="1">
             <mxGeometry x="146.26" y="20" width="14" height="14" as="geometry"/>
           </mxCell>
         </object>
-        <object label="Draft" id="n-Draft" kind="state.state" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="Draft" id="n-Draft" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-Draft-6" look="classic" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ececff;strokeColor=#9370db;strokeWidth=1;fontColor=#131300;fontFamily=trebuchet ms;fontSize=16;align=center;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
             <mxGeometry x="85.26" y="84" width="136" height="40" as="geometry"/>
           </mxCell>
         </object>
-        <object label="Submitted" id="n-Submitted" kind="state.state" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="Submitted" id="n-Submitted" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-Submitted-4" look="classic" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ececff;strokeColor=#9370db;strokeWidth=1;fontColor=#131300;fontFamily=trebuchet ms;fontSize=16;align=center;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
             <mxGeometry x="20" y="198" width="136" height="40" as="geometry"/>
           </mxCell>
         </object>
-        <object label="Review" id="n-Review" kind="state.composite" centerLabel="true" colorIndex="0" dir="TB" isGroup="true" padding="8" rx="10" ry="10" shape="roundedWithTitle" type="group" wrappingWidth="120">
-          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="Review" id="n-Review" kind="state.composite" centerLabel="true" colorIndex="0" cssClasses="statediagram-state statediagram-cluster" dir="TB" domId="state-Review-6" isGroup="true" look="classic" padding="8" rx="10" ry="10" shape="roundedWithTitle" type="group" wrappingWidth="120">
+          <mxCell style="swimlane;startSize=23;container=1;collapsible=0;whiteSpace=wrap;html=1;fillColor=#ececff;strokeColor=#9370db;strokeWidth=1;fontColor=#131300;fontFamily=trebuchet ms;fontSize=16;align=center;" vertex="1" parent="1">
             <mxGeometry x="50.26" y="288" width="206" height="319" as="geometry"/>
           </mxCell>
         </object>
-        <object label="Published" id="n-Published" kind="state.state" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <object label="Published" id="n-Published" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-Published-7" look="classic" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ececff;strokeColor=#9370db;strokeWidth=1;fontColor=#131300;fontFamily=trebuchet ms;fontSize=16;align=center;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
             <mxGeometry x="85.26" y="681" width="136" height="40" as="geometry"/>
           </mxCell>
         </object>
-        <object label="" id="n-root_end" kind="state.end" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="stateEnd" wrappingWidth="120">
-          <mxCell style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+        <object label="" id="n-root_end" kind="state.end" centerLabel="true" cssClasses="statediagram-state" domId="state-root_end-7" look="classic" minWidth="120" padding="8" rx="10" ry="10" shape="stateEnd" wrappingWidth="120">
+          <mxCell style="ellipse;html=1;shape=endState;fillColor=#ececff;strokeColor=none;" vertex="1" parent="1">
             <mxGeometry x="146.26" y="771" width="14" height="14" as="geometry"/>
           </mxCell>
         </object>
-        <object label="" id="n-Review_start" kind="state.start" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="stateStart" wrappingWidth="120">
-          <mxCell style="ellipse;fillColor=#000000;html=1;" vertex="1" parent="n-Review">
+        <object label="" id="n-Review_start" kind="state.start" centerLabel="true" cssClasses="statediagram-state" domId="state-Review_start-2" look="classic" minWidth="120" padding="8" rx="10" ry="10" shape="stateStart" wrappingWidth="120">
+          <mxCell style="ellipse;fillColor=#333333;html=1;strokeColor=#333333;" vertex="1" parent="n-Review">
             <mxGeometry x="96" y="37.5" width="14" height="14" as="geometry"/>
           </mxCell>
         </object>
-        <object label="Screening" id="n-Screening" kind="state.state" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-Review">
+        <object label="Screening" id="n-Screening" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-Screening-3" look="classic" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ececff;strokeColor=#9370db;strokeWidth=1;fontColor=#131300;fontFamily=trebuchet ms;fontSize=16;align=center;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-Review">
             <mxGeometry x="35" y="126.5" width="136" height="40" as="geometry"/>
           </mxCell>
         </object>
-        <object label="Decision" id="n-Decision" kind="state.state" centerLabel="true" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
-          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="n-Review">
+        <object label="Decision" id="n-Decision" kind="state.state" centerLabel="true" cssClasses="statediagram-state" domId="state-Decision-3" look="classic" minWidth="120" padding="8" rx="10" ry="10" shape="rect" wrappingWidth="120">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ececff;strokeColor=#9370db;strokeWidth=1;fontColor=#131300;fontFamily=trebuchet ms;fontSize=16;align=center;absoluteArcSize=1;arcSize=10;" vertex="1" parent="n-Review">
             <mxGeometry x="35" y="241.5" width="136" height="40" as="geometry"/>
           </mxCell>
         </object>
-        <object label="" id="e-edge0" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-root_start" target="n-Draft">
+        <object label="" id="e-edge0" kind="state.transition" arrowTypeEnd="arrow_barb" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="classic" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="n-root_start" target="n-Draft">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="153.26" y="59"/>
@@ -66,17 +66,18 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/004.mmd
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="submit" id="e-edge1" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Draft" target="n-Submitted">
+        <object label="submit" id="e-edge1" kind="state.transition" arrowTypeEnd="arrow_barb" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="classic" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.3316;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#333333;strokeWidth=1;fontColor=#333333;fontFamily=trebuchet ms;fontSize=16;align=center;labelBackgroundColor=#ededed;" edge="1" parent="1" source="n-Draft" target="n-Submitted">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="-7.25" y="6.33" as="offset"/>
               <Array as="points">
                 <mxPoint x="88" y="161"/>
               </Array>
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="" id="e-edge2" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Review_start" target="n-Screening">
+        <object label="" id="e-edge2" kind="state.transition" arrowTypeEnd="arrow_barb" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="classic" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="n-Review_start" target="n-Screening">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="153.26" y="377"/>
@@ -84,8 +85,8 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/004.mmd
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="" id="e-edge3" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Screening" target="n-Decision">
+        <object label="" id="e-edge3" kind="state.transition" arrowTypeEnd="arrow_barb" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="classic" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="n-Screening" target="n-Decision">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="153.26" y="492"/>
@@ -93,8 +94,8 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/004.mmd
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="" id="e-edge4" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Submitted" target="n-Review">
+        <object label="" id="e-edge4" kind="state.transition" arrowTypeEnd="arrow_barb" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="classic" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.2261;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="n-Submitted" target="n-Review">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="88" y="263"/>
@@ -102,18 +103,20 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/004.mmd
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="approved" id="e-edge5" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Review" target="n-Published">
+        <object label="approved" id="e-edge5" kind="state.transition" arrowTypeEnd="arrow_barb" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="classic" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#333333;strokeWidth=1;fontColor=#333333;fontFamily=trebuchet ms;fontSize=16;align=center;labelBackgroundColor=#ededed;" edge="1" parent="1" source="n-Review" target="n-Published">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="0" as="offset"/>
               <Array as="points">
                 <mxPoint x="153.26" y="644"/>
               </Array>
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="rejected" id="e-edge6" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Review" target="n-Draft">
+        <object label="rejected" id="e-edge6" kind="state.transition" arrowTypeEnd="arrow_barb" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="classic" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.7739;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6684;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#333333;strokeWidth=1;fontColor=#333333;fontFamily=trebuchet ms;fontSize=16;align=center;labelBackgroundColor=#ededed;" edge="1" parent="1" source="n-Review" target="n-Draft">
             <mxGeometry relative="1" as="geometry">
+              <mxPoint x="0" y="20.86" as="offset"/>
               <Array as="points">
                 <mxPoint x="218.52" y="263"/>
                 <mxPoint x="218.52" y="218"/>
@@ -122,8 +125,8 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/state/004.mmd
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="" id="e-edge7" kind="state.transition">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1" source="n-Published" target="n-root_end">
+        <object label="" id="e-edge7" kind="state.transition" arrowTypeEnd="arrow_barb" arrowhead="normal" arrowheadStyle="fill: #333" classes="transition" labelType="text" labelpos="c" look="classic" style="fill:none" thickness="normal">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=open;endFill=0;startArrow=none;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="n-Published" target="n-root_end">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="153.26" y="746"/>

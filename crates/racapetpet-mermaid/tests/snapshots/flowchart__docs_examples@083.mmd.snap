@@ -13,27 +13,27 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/083.mmd
         </object>
         <mxCell id="1" parent="0"/>
         <object label="A" id="n-A" kind="flow.node" classes="[]" shape="squareRect">
-          <mxCell style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=12;spacingLeft=16;spacingBottom=12;spacingRight=16;" vertex="1" parent="1">
             <mxGeometry x="30" y="20" width="152" height="45" as="geometry"/>
           </mxCell>
         </object>
         <object label="B" id="n-B" kind="flow.node" classes="[]" shape="squareRect">
-          <mxCell style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=12;spacingLeft=16;spacingBottom=12;spacingRight=16;" vertex="1" parent="1">
             <mxGeometry x="232" y="20" width="152" height="45" as="geometry"/>
           </mxCell>
         </object>
         <object label="C" id="n-C" kind="flow.node" classes="[]" shape="squareRect">
-          <mxCell style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=12;spacingLeft=16;spacingBottom=12;spacingRight=16;" vertex="1" parent="1">
             <mxGeometry x="20" y="115" width="152" height="45" as="geometry"/>
           </mxCell>
         </object>
         <object label="D" id="n-D" kind="flow.node" classes="[]" shape="squareRect">
-          <mxCell style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#28253d;strokeWidth=2;fontColor=#28253d;fontFamily=Recursive Variable;fontSize=14;align=center;shadow=1;spacing=0;spacingTop=12;spacingLeft=16;spacingBottom=12;spacingRight=16;" vertex="1" parent="1">
             <mxGeometry x="242" y="115" width="152" height="45" as="geometry"/>
           </mxCell>
         </object>
         <object label="" id="e-L_A_C_0" kind="flow.link" arrow="--&gt;" classes="[]" length="1" stroke="normal" type="arrow_point">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-A" target="n-C">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.4377;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.4688;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-A" target="n-C">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="86" y="90"/>
@@ -42,7 +42,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/083.mmd
           </mxCell>
         </object>
         <object label="" id="e-L_A_D_0" kind="flow.link" arrow="--&gt;" classes="[]" length="1" stroke="normal" type="arrow_point">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-A" target="n-D">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.8459;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.1852;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-A" target="n-D">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="217" y="90"/>
@@ -51,7 +51,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/083.mmd
           </mxCell>
         </object>
         <object label="" id="e-L_B_C_0" kind="flow.link" arrow="--&gt;" classes="[]" length="1" stroke="normal" type="arrow_point">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-B" target="n-C">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.1541;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.8148;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-B" target="n-C">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="197" y="90"/>
@@ -60,7 +60,7 @@ input_file: crates/racapetpet-mermaid/tests/fixtures/flowchart/083.mmd
           </mxCell>
         </object>
         <object label="" id="e-L_B_D_0" kind="flow.link" arrow="--&gt;" classes="[]" length="1" stroke="normal" type="arrow_point">
-          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;" edge="1" parent="1" source="n-B" target="n-D">
+          <mxCell style="edgeStyle=none;rounded=0;html=1;curved=1;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.5623;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5312;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="n-B" target="n-D">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
                 <mxPoint x="328" y="90"/>
